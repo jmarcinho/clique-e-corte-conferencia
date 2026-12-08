@@ -2,20 +2,1180 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Conferência de peças — Clique e Corte</title>
+<meta name="theme-color" content="#1f6170">
+<title>Conferência de peças</title>
+<!--
+  A CONFERÊNCIA DE PEÇAS (o pedido nº 560, D631 — a etapa 1 de
+  pesquisas/conferencia_de_pecas/PROPOSTA.md). A página que confere as
+  peças pelo QR das etiquetas, no celular (a câmera) ou no PC (a pistola,
+  que digita): ao carregar o caminhão e ao chegar na obra, a lista
+  esvazia até o zero. Uma página só, sem servidor: a lista da obra chega
+  no link (#obra=…, comprimida), no arquivo da obra ou, no PC, dentro da
+  página (window.IKO_PAGINA.obra — o Abrir no navegador da janela Produção
+  CNC); fica guardada neste aparelho (localStorage, cc.*) e nada sai dele —
+  só o resumo do fim, que quem confere manda pelo WhatsApp.
+
+  Fora do SketchUp: sem a ponte e sem a base.css (as cores da base copiadas
+  aqui, os cantos de 2px). Os textos pelo IkoIdioma.t desta página; as
+  traduções chegam no window.IKO_PAGINA.textos (o plugin põe no lugar
+  marcado embaixo — Conferencia.pagina).
+-->
 <style>
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f4f4f2; color: #2b2b2b; }
-  main { max-width: 32rem; margin: 18vh auto 0; padding: 0 1.5rem; }
-  h1 { font-size: 1.4rem; font-weight: 600; margin: 0 0 .75rem; }
-  p { line-height: 1.5; color: #5a5a5a; margin: 0; }
+  :root {
+    --fundo: #f2f3f3; --painel: #ffffff; --linha: #dfe2e3; --linha-forte: #c3c8cb;
+    --texto: #23272a; --suave: #6b7277; --acento: #1f6170; --acento-claro: #e2eff1;
+    --erro: #a3302a; --erro-claro: #f8e3df; --ok: #2f7146; --ok-claro: #e3f1e7;
+    --aviso: #875a00; --aviso-claro: #f8efd9; --topo: #e4e7e8; --topo-linha: #d3d8da;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--fundo); color: var(--texto); }
+  body { font: 16px/1.4 "Bahnschrift", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         -webkit-text-size-adjust: 100%; padding-bottom: env(safe-area-inset-bottom); }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  .topo { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; min-height: 52px;
+          padding: 6px 12px; padding-top: max(6px, env(safe-area-inset-top)); background: var(--topo);
+          border-bottom: 1px solid var(--topo-linha); }
+  .topo .voltar { width: 40px; height: 40px; border: 1px solid var(--linha-forte); border-radius: 2px; background: var(--painel);
+                  font-size: 20px; line-height: 1; }
+  .topo .tit { flex: 1; min-width: 0; }
+  .topo .tit b { display: block; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topo .tit span { display: block; font-size: 12.5px; color: var(--suave); white-space: nowrap; overflow: hidden;
+                    text-overflow: ellipsis; }
+  .topo .marca { font-size: 12px; color: var(--suave); }
+  main { max-width: 720px; margin: 0 auto; padding: 14px 12px 28px; }
+  .cartao { background: var(--painel); border: 1px solid var(--linha); border-radius: 2px; padding: 14px; margin-bottom: 12px; }
+  .cartao h2 { margin: 0 0 4px; font-size: 19px; }
+  .cartao p { margin: 6px 0 0; }
+  .suave { color: var(--suave); font-size: 14px; }
+  .botao { display: block; width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--linha-forte);
+           border-radius: 2px; background: var(--painel); text-align: center; font-size: 16px; }
+  :focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+  .campo:focus, .folha textarea:focus { outline: none; border-color: var(--acento); box-shadow: 0 0 0 2px var(--acento-claro); }
+  .botao + .botao { margin-top: 8px; }
+  .botao.principal { background: var(--acento); border-color: var(--acento); color: #fff; font-weight: 600; text-align: center; }
+  .botao.grande { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; }
+  .botao.grande b { font-size: 18px; }
+  .botao.grande small { color: var(--suave); font-size: 13.5px; text-align: right; }
+  .botao.feito small { color: var(--ok); font-weight: 600; }
+  .linha-botoes { display: flex; gap: 8px; flex-wrap: wrap; }
+  .linha-botoes button { flex: 1 1 0; min-height: 44px; padding: 6px 10px; border: 1px solid var(--linha-forte); border-radius: 2px;
+                         background: var(--painel); font-size: 15px; }
+  .linha-botoes button.on { background: var(--texto); border-color: var(--texto); color: #fff; }
+  .linha-botoes button.principal { background: var(--acento); border-color: var(--acento); color: #fff; font-weight: 600; }
+  .link { background: none; border: 0; padding: 0; color: var(--acento); text-decoration: underline; font-size: 14px; }
+  /* o que falta: o número grande (a meta é o zero) */
+  .falta { display: flex; align-items: baseline; gap: 10px; margin: 2px 0 10px; }
+  .falta .n { font-size: 56px; font-weight: 700; line-height: 1; }
+  .falta .n.zero { color: var(--ok); }
+  .falta .de { font-size: 15px; color: var(--suave); }
+  /* a câmera */
+  .camera { position: relative; background: #000; border-radius: 2px; overflow: hidden; aspect-ratio: 4 / 3; margin-bottom: 8px; }
+  .camera video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .camera .mira { position: absolute; left: 50%; top: 50%; width: 62%; aspect-ratio: 1; transform: translate(-50%, -50%);
+                  border: 2px solid rgba(255, 255, 255, .85); border-radius: 2px; box-shadow: 0 0 0 999px rgba(0, 0, 0, .25); }
+  .camera .parada { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px;
+                    color: #fff; text-align: center; font-size: 15px; }
+  /* a resposta de cada bipada */
+  .resposta { border-radius: 2px; padding: 12px 14px; margin: 10px 0; border: 1px solid var(--linha); background: var(--painel); }
+  .resposta .t { font-size: 20px; font-weight: 700; }
+  .resposta .p { margin-top: 4px; font-size: 16px; }
+  .resposta .m { margin-top: 2px; font-size: 14px; color: var(--suave); }
+  .resposta.ok { background: var(--ok-claro); border-color: var(--ok); }
+  .resposta.ok .t { color: var(--ok); }
+  .resposta.aviso { background: var(--aviso-claro); border-color: var(--aviso); }
+  .resposta.aviso .t { color: var(--aviso); }
+  .resposta.erro { background: var(--erro-claro); border-color: var(--erro); }
+  .resposta.erro .t { color: var(--erro); }
+  .resposta .linha-botoes { margin-top: 10px; }
+  /* os módulos e as peças */
+  .modulo { background: var(--painel); border: 1px solid var(--linha); border-radius: 2px; margin-bottom: 8px; }
+  .modulo > button { display: flex; width: 100%; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px; border: 0;
+                     background: none; text-align: left; }
+  .modulo > button .nome { flex: 1; min-width: 0; }
+  .modulo > button .nome b { display: block; }
+  .modulo > button .nome span { display: block; font-size: 13px; color: var(--suave); }
+  .modulo > button .conta { font-size: 14px; color: var(--suave); white-space: nowrap; }
+  .modulo.completo > button .conta { color: var(--ok); font-weight: 600; }
+  .pecas { border-top: 1px solid var(--linha); }
+  .peca { display: flex; width: 100%; align-items: center; gap: 10px; min-height: 46px; padding: 6px 12px; border: 0;
+          border-bottom: 1px solid var(--linha); background: none; text-align: left; font-size: 15px; }
+  .peca:last-child { border-bottom: 0; }
+  .peca .num { min-width: 40px; font-weight: 700; }
+  .peca .nome { flex: 1; min-width: 0; }
+  .peca .nome small { display: block; color: var(--suave); font-size: 12.5px; }
+  .peca .estado { font-size: 13px; white-space: nowrap; }
+  .peca.conferida { color: var(--suave); }
+  .peca.conferida .estado { color: var(--ok); }
+  .peca.avariada .estado { color: var(--erro); font-weight: 600; }
+  .titulo-lista { margin: 18px 0 8px; font-size: 15px; font-weight: 700; }
+  /* o fim */
+  .fim { border-radius: 2px; padding: 16px; margin-bottom: 12px; border: 1px solid var(--linha); }
+  .fim h2 { margin: 0; font-size: 24px; }
+  .fim p { margin: 6px 0 0; }
+  .fim.ok { background: var(--ok-claro); border-color: var(--ok); }
+  .fim.ok h2 { color: var(--ok); }
+  .fim.erro { background: var(--erro-claro); border-color: var(--erro); }
+  .fim.erro h2 { color: var(--erro); }
+  .fotos { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .fotos img { width: 72px; height: 72px; object-fit: cover; border-radius: 2px; border: 1px solid var(--linha); }
+  /* a janela de cima (a avariada, o digitar, o nome, o confirmar) */
+  .folha { position: fixed; inset: 0; z-index: 20; display: flex; align-items: flex-end; justify-content: center;
+           background: rgba(20, 24, 26, .45); }
+  .folha > div { width: 100%; max-width: 560px; max-height: 92vh; overflow: auto; background: var(--painel); border-radius: 2px 2px 0 0;
+                 padding: 16px 14px; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .folha h3 { margin: 0 0 10px; font-size: 18px; }
+  .folha label { display: block; margin: 10px 0 4px; font-size: 14px; color: var(--suave); }
+  .folha input[type=text], .folha input[type=search], .folha textarea, .campo {
+    width: 100%; min-height: 46px; padding: 8px 10px; border: 1px solid #959ba0; border-radius: 2px; background: #fff; font-size: 17px; }
+  .folha textarea { min-height: 70px; resize: vertical; }
+  .opcoes { display: flex; flex-wrap: wrap; gap: 6px; }
+  .opcoes button { min-height: 40px; padding: 6px 12px; border: 1px solid var(--linha-forte); border-radius: 2px; background: var(--painel);
+                   font-size: 15px; }
+  .opcoes button.on { background: var(--texto); border-color: var(--texto); color: #fff; }
+  .folha .linha-botoes { margin-top: 14px; }
+  .erro-txt { color: var(--erro); font-size: 14px; margin-top: 6px; }
+  .escondido { display: none !important; }
 </style>
+<script>window.IKO_PAGINA = {"textos":{"en":{"Este link é da versão %{v} da obra; o aparelho já tem a versão %{atual}, que vale.":"This link is version %{v} of the job; the device already has version %{atual}, which is the valid one.","O aparelho está sem espaço para guardar a obra: a conferência vale só enquanto esta página estiver aberta.":"The device has no space to keep the job: the check only lasts while this page is open.","chapa %{c} de %{t}, a %{o}ª do corte":"sheet %{c} of %{t}, cut no. %{o}","Lista nova: versão %{v}":"New list: version %{v}","As peças conferidas na versão %{de} continuam conferidas; as que mudaram voltaram para a lista.":"The parts checked in version %{de} stay checked; the ones that changed went back to the list.","O aparelho está sem espaço":"The device is out of space","A conferência não ficou guardada: não feche esta página até terminar.":"The check was not saved: do not close this page until you finish.","Não é uma etiqueta da conferência":"Not a check label","Leia o QR da etiqueta da peça.":"Read the QR on the part label.","É de outra obra":"It is from another job","Peça %{n} da obra %{codigo} (%{projeto}).":"Part %{n} of job %{codigo} (%{projeto}).","Peça %{n} da obra %{codigo}.":"Part %{n} of job %{codigo}.","Separe: não vai neste caminhão.":"Set it aside: it does not go on this truck.","Separe: não é desta obra.":"Set it aside: it is not from this job.","Etiqueta mais nova que a lista":"Label newer than the list","A etiqueta é da versão %{v}; esta lista é da versão %{atual}. Peça à marcenaria o link novo da obra.":"The label is from version %{v}; this list is version %{atual}. Ask the workshop for the new job link.","Não é desta lista":"Not from this list","Peça %{n} da versão %{v}: o módulo dela não está nesta lista.":"Part %{n} of version %{v}: its cabinet is not on this list.","Etiqueta antiga":"Old label","A peça %{n} mudou depois desta etiqueta (versão %{v}). Imprima a etiqueta nova e confira a peça.":"Part %{n} changed after this label (version %{v}). Print the new label and check the part.","Não é desta obra":"Not from this job","O número %{n} não está na lista: confira o número digitado.":"Number %{n} is not on the list: check the number typed.","Avariada às %{h}":"Damaged at %{h}","Já conferida às %{h}":"Already checked at %{h}","Não conta duas vezes.":"It does not count twice.","Conferida":"Checked","Etiqueta da versão %{v}: a peça não mudou, vale.":"Label from version %{v}: the part did not change, it counts.","Este navegador não abre a câmera aqui. Use a pistola ou o Digitar nº.":"This browser does not open the camera here. Use the scanner gun or Type no.","A câmera não abriu (o navegador precisa da permissão). Use a pistola ou o Digitar nº.":"The camera did not open (the browser needs permission). Use the scanner gun or Type no.","Sem lanterna":"No flashlight","Este aparelho não acende a lanterna pela página.":"This device does not turn on the flashlight from the page.","Digitar o número da peça":"Type the part number","O número grande da etiqueta (ou o código inteiro, como K7Q2-2-45).":"The big number on the label (or the whole code, like K7Q2-2-45).","Conferir":"Check","Cancelar":"Cancel","Quem confere?":"Who is checking?","O nome vai no resumo do fim. Fica guardado neste aparelho.":"The name goes in the final summary. It stays saved on this device.","Continuar":"Continue","Lascou":"Chipped","Riscou":"Scratched","Medida errada":"Wrong size","Furação errada":"Wrong drilling","Fita soltando":"Edge band coming off","Outro":"Other","Peça %{n} avariada":"Part %{n} damaged","O que aconteceu":"What happened","Mais alguma coisa (opcional)":"Anything else (optional)","Trocar a foto":"Change the photo","Tirar a foto":"Take the photo","Não está avariada":"Not damaged","Guardar":"Save","Escolha o que aconteceu.":"Choose what happened.","Avariada: %{motivo}":"Damaged: %{motivo}","Vai para as pendências do resumo.":"It goes to the pending list of the summary.","Peça %{n}":"Part %{n}","Conferir sem bipar":"Check without scanning","Desfazer a conferida":"Undo the check","Ver a avaria":"See the damage","Avariada":"Damaged","Fechar":"Close","Carregar o caminhão":"Load the truck","Chegou na obra":"Arrived at the site","Que peça é esta?":"Which part is this?","Conferência de peças: %{projeto} (obra %{codigo}, versão %{v})":"Parts check: %{projeto} (job %{codigo}, version %{v})","por %{nome}":"by %{nome}","Conferidas: %{ok} de %{total} peças":"Checked: %{ok} of %{total} parts","Faltam %{n}:":"Missing %{n}:","e mais %{n}":"and %{n} more","Avariada:":"Damaged:","Avariadas %{n}:":"Damaged %{n}:","Tudo conferido.":"All checked.","Voltar":"Back","Conferência de peças":"Parts check","Abra a obra":"Open the job","Toque no link da obra que a marcenaria mandou pelo WhatsApp, ou abra aqui o arquivo da obra.":"Tap the job link the workshop sent by WhatsApp, or open the job file here.","Abrir o arquivo da obra":"Open the job file","Obras neste aparelho":"Jobs on this device","obra %{codigo} · versão %{v}":"job %{codigo} · version %{v}","%{n} peças de %{m} módulos":"%{n} parts from %{m} cabinets","começar":"start","faltam %{n} de %{total}":"%{n} of %{total} missing","tudo conferido":"all checked","Quem confere: %{nome}":"Checked by: %{nome}","Outra obra":"Another job","obra %{codigo}":"job %{codigo}","faltam de %{total}":"missing of %{total}","falta nenhuma de %{total}":"none of %{total} missing","1 avariada (nas pendências)":"1 damaged (in the pending list)","%{n} avariadas (nas pendências)":"%{n} damaged (in the pending list)","Bipe a etiqueta: a página diz que peça é, de que módulo e onde vai. Nada é conferido aqui.":"Scan the label: the page tells which part it is, its cabinet and where it goes. Nothing is checked here.","Lanterna":"Flashlight","Digitar nº":"Type no.","Terminar":"Finish","Os módulos":"The cabinets","tudo":"all","avariada":"damaged","Não feche o caminhão":"Do not close the truck","Faltam peças na obra":"Parts missing at the site","Falta 1 peça de %{total}.":"1 part of %{total} is missing.","Faltam %{n} peças de %{total}.":"%{n} parts of %{total} are missing.","Tudo conferido":"All checked","%{total} peças, às %{h}":"%{total} parts, at %{h}","1 avariada: está nas pendências do resumo.":"1 damaged: it is in the pending list of the summary.","%{n} avariadas: estão nas pendências do resumo.":"%{n} damaged: they are in the pending list of the summary.","Mandar o resumo à marcenaria":"Send the summary to the workshop","Voltar a conferir":"Back to checking","Onde procurar":"Where to look","chapa %{c} de %{t}":"sheet %{c} of %{t}","a %{o}ª do corte":"cut no. %{o}","Pendências: as avariadas":"Pending: the damaged ones","Recomeçar esta conferência":"Start this check over","Recomeçar a conferência?":"Start the check over?","As peças conferidas e as avariadas de %{momento} voltam para a lista.":"The checked and the damaged parts of %{momento} go back to the list.","Recomeçar":"Start over","Este arquivo não é o arquivo da obra.":"This file is not the job file.","Este navegador é antigo para a conferência: atualize o navegador do celular e abra o link de novo.":"This browser is too old for the check: update the phone browser and open the link again.","O link da obra veio cortado. Peça à marcenaria para mandar de novo (ou o arquivo da obra).":"The job link came cut off. Ask the workshop to send it again (or the job file).","Esta é a peça %{n} da obra %{codigo}. Para conferir, abra antes o link da obra que a marcenaria mandou.":"This is part %{n} of job %{codigo}. To check it, first open the job link the workshop sent."},"es":{"Este link é da versão %{v} da obra; o aparelho já tem a versão %{atual}, que vale.":"Este enlace es de la versión %{v} de la obra; el aparato ya tiene la versión %{atual}, que es la que vale.","O aparelho está sem espaço para guardar a obra: a conferência vale só enquanto esta página estiver aberta.":"El aparato no tiene espacio para guardar la obra: la verificación vale solo mientras esta página esté abierta.","chapa %{c} de %{t}, a %{o}ª do corte":"tablero %{c} de %{t}, la %{o}ª del corte","Lista nova: versão %{v}":"Lista nueva: versión %{v}","As peças conferidas na versão %{de} continuam conferidas; as que mudaram voltaram para a lista.":"Las piezas verificadas en la versión %{de} siguen verificadas; las que cambiaron volvieron a la lista.","O aparelho está sem espaço":"El aparato está sin espacio","A conferência não ficou guardada: não feche esta página até terminar.":"La verificación no quedó guardada: no cierre esta página hasta terminar.","Não é uma etiqueta da conferência":"No es una etiqueta de la verificación","Leia o QR da etiqueta da peça.":"Lea el QR de la etiqueta de la pieza.","É de outra obra":"Es de otra obra","Peça %{n} da obra %{codigo} (%{projeto}).":"Pieza %{n} de la obra %{codigo} (%{projeto}).","Peça %{n} da obra %{codigo}.":"Pieza %{n} de la obra %{codigo}.","Separe: não vai neste caminhão.":"Sepárela: no va en este camión.","Separe: não é desta obra.":"Sepárela: no es de esta obra.","Etiqueta mais nova que a lista":"Etiqueta más nueva que la lista","A etiqueta é da versão %{v}; esta lista é da versão %{atual}. Peça à marcenaria o link novo da obra.":"La etiqueta es de la versión %{v}; esta lista es de la versión %{atual}. Pida a la carpintería el enlace nuevo de la obra.","Não é desta lista":"No es de esta lista","Peça %{n} da versão %{v}: o módulo dela não está nesta lista.":"Pieza %{n} de la versión %{v}: su módulo no está en esta lista.","Etiqueta antiga":"Etiqueta antigua","A peça %{n} mudou depois desta etiqueta (versão %{v}). Imprima a etiqueta nova e confira a peça.":"La pieza %{n} cambió después de esta etiqueta (versión %{v}). Imprima la etiqueta nueva y verifique la pieza.","Não é desta obra":"No es de esta obra","O número %{n} não está na lista: confira o número digitado.":"El número %{n} no está en la lista: revise el número escrito.","Avariada às %{h}":"Dañada a las %{h}","Já conferida às %{h}":"Ya verificada a las %{h}","Não conta duas vezes.":"No cuenta dos veces.","Conferida":"Verificada","Etiqueta da versão %{v}: a peça não mudou, vale.":"Etiqueta de la versión %{v}: la pieza no cambió, vale.","Este navegador não abre a câmera aqui. Use a pistola ou o Digitar nº.":"Este navegador no abre la cámara aquí. Use la pistola o Escribir nº.","A câmera não abriu (o navegador precisa da permissão). Use a pistola ou o Digitar nº.":"La cámara no abrió (el navegador necesita el permiso). Use la pistola o Escribir nº.","Sem lanterna":"Sin linterna","Este aparelho não acende a lanterna pela página.":"Este aparato no enciende la linterna desde la página.","Digitar o número da peça":"Escribir el número de la pieza","O número grande da etiqueta (ou o código inteiro, como K7Q2-2-45).":"El número grande de la etiqueta (o el código entero, como K7Q2-2-45).","Conferir":"Verificar","Cancelar":"Cancelar","Quem confere?":"¿Quién verifica?","O nome vai no resumo do fim. Fica guardado neste aparelho.":"El nombre va en el resumen del final. Queda guardado en este aparato.","Continuar":"Continuar","Lascou":"Astillada","Riscou":"Rayada","Medida errada":"Medida errada","Furação errada":"Perforación errada","Fita soltando":"Canto despegándose","Outro":"Otro","Peça %{n} avariada":"Pieza %{n} dañada","O que aconteceu":"Qué pasó","Mais alguma coisa (opcional)":"Algo más (opcional)","Trocar a foto":"Cambiar la foto","Tirar a foto":"Sacar la foto","Não está avariada":"No está dañada","Guardar":"Guardar","Escolha o que aconteceu.":"Elija lo que pasó.","Avariada: %{motivo}":"Dañada: %{motivo}","Vai para as pendências do resumo.":"Va a los pendientes del resumen.","Peça %{n}":"Pieza %{n}","Conferir sem bipar":"Verificar sin leer","Desfazer a conferida":"Deshacer la verificada","Ver a avaria":"Ver el daño","Avariada":"Dañada","Fechar":"Cerrar","Carregar o caminhão":"Cargar el camión","Chegou na obra":"Llegó a la obra","Que peça é esta?":"¿Qué pieza es esta?","Conferência de peças: %{projeto} (obra %{codigo}, versão %{v})":"Verificación de piezas: %{projeto} (obra %{codigo}, versión %{v})","por %{nome}":"por %{nome}","Conferidas: %{ok} de %{total} peças":"Verificadas: %{ok} de %{total} piezas","Faltam %{n}:":"Faltan %{n}:","e mais %{n}":"y %{n} más","Avariada:":"Dañada:","Avariadas %{n}:":"Dañadas %{n}:","Tudo conferido.":"Todo verificado.","Voltar":"Volver","Conferência de peças":"Verificación de piezas","Abra a obra":"Abra la obra","Toque no link da obra que a marcenaria mandou pelo WhatsApp, ou abra aqui o arquivo da obra.":"Toque el enlace de la obra que la carpintería mandó por WhatsApp, o abra aquí el archivo de la obra.","Abrir o arquivo da obra":"Abrir el archivo de la obra","Obras neste aparelho":"Obras en este aparato","obra %{codigo} · versão %{v}":"obra %{codigo} · versión %{v}","%{n} peças de %{m} módulos":"%{n} piezas de %{m} módulos","começar":"empezar","faltam %{n} de %{total}":"faltan %{n} de %{total}","tudo conferido":"todo verificado","Quem confere: %{nome}":"Verifica: %{nome}","Outra obra":"Otra obra","obra %{codigo}":"obra %{codigo}","faltam de %{total}":"faltan de %{total}","falta nenhuma de %{total}":"no falta ninguna de %{total}","1 avariada (nas pendências)":"1 dañada (en los pendientes)","%{n} avariadas (nas pendências)":"%{n} dañadas (en los pendientes)","Bipe a etiqueta: a página diz que peça é, de que módulo e onde vai. Nada é conferido aqui.":"Lea la etiqueta: la página dice qué pieza es, de qué módulo y dónde va. Aquí no se verifica nada.","Lanterna":"Linterna","Digitar nº":"Escribir nº","Terminar":"Terminar","Os módulos":"Los módulos","tudo":"todo","avariada":"dañada","Não feche o caminhão":"No cierre el camión","Faltam peças na obra":"Faltan piezas en la obra","Falta 1 peça de %{total}.":"Falta 1 pieza de %{total}.","Faltam %{n} peças de %{total}.":"Faltan %{n} piezas de %{total}.","Tudo conferido":"Todo verificado","%{total} peças, às %{h}":"%{total} piezas, a las %{h}","1 avariada: está nas pendências do resumo.":"1 dañada: está en los pendientes del resumen.","%{n} avariadas: estão nas pendências do resumo.":"%{n} dañadas: están en los pendientes del resumen.","Mandar o resumo à marcenaria":"Mandar el resumen a la carpintería","Voltar a conferir":"Volver a verificar","Onde procurar":"Dónde buscar","chapa %{c} de %{t}":"tablero %{c} de %{t}","a %{o}ª do corte":"la %{o}ª del corte","Pendências: as avariadas":"Pendientes: las dañadas","Recomeçar esta conferência":"Recomenzar esta verificación","Recomeçar a conferência?":"¿Recomenzar la verificación?","As peças conferidas e as avariadas de %{momento} voltam para a lista.":"Las piezas verificadas y las dañadas de %{momento} vuelven a la lista.","Recomeçar":"Recomenzar","Este arquivo não é o arquivo da obra.":"Este archivo no es el archivo de la obra.","Este navegador é antigo para a conferência: atualize o navegador do celular e abra o link de novo.":"Este navegador es antiguo para la verificación: actualice el navegador del celular y abra el enlace de nuevo.","O link da obra veio cortado. Peça à marcenaria para mandar de novo (ou o arquivo da obra).":"El enlace de la obra llegó cortado. Pida a la carpintería que lo mande de nuevo (o el archivo de la obra).","Esta é a peça %{n} da obra %{codigo}. Para conferir, abra antes o link da obra que a marcenaria mandou.":"Esta es la pieza %{n} de la obra %{codigo}. Para verificar, abra antes el enlace de la obra que mandó la carpintería."}},"marca":"Clique e Corte"};</script>
+<script src="conferencia_qr.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
 </head>
 <body>
-<main>
-  <h1>Conferência de peças</h1>
-  <p>A página da conferência está sendo preparada. Em breve, o QR das etiquetas do Clique e Corte abre aqui.</p>
-</main>
+<div class="topo" id="topo"></div>
+<main id="tela"></main>
+<input type="file" id="arquivo" class="escondido" accept=".txt,text/plain">
+<input type="file" id="foto" class="escondido" accept="image/*" capture="environment">
+<script>
+(function () {
+  'use strict';
+  const PAG = window.IKO_PAGINA || {};
+  const $ = (s) => document.querySelector(s);
+  function el(tag, cls, txt) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt !== undefined && txt !== null) e.textContent = txt;
+    return e;
+  }
+
+  // ------------------------------------------------------------ os textos (o idioma da obra ou o do aparelho)
+  const IkoIdioma = {
+    codigo: 'pt-BR',
+    dic: null,
+    usar(cod) {
+      const textos = PAG.textos || {};
+      const achar = (c) => Object.keys(textos).find((k) => k.toLowerCase() === String(c || '').toLowerCase()) ||
+        Object.keys(textos).find((k) => k.slice(0, 2).toLowerCase() === String(c || '').slice(0, 2).toLowerCase());
+      const k = achar(cod);
+      this.dic = k ? textos[k] : null;
+      this.codigo = k || 'pt-BR';
+      document.documentElement.lang = this.codigo;
+    },
+    t(texto, vars) {
+      let s = (this.dic && this.dic[texto]) || texto;
+      if (vars) s = s.replace(/%\{(\w+)\}/g, (m, k) => (vars[k] !== undefined && vars[k] !== null ? String(vars[k]) : m));
+      return s;
+    }
+  };
+  IkoIdioma.usar(navigator.language || 'pt-BR');
+  window.IkoIdioma = IkoIdioma;
+
+  // ------------------------------------------------------------ o que fica neste aparelho
+  const guardado = {
+    ler(k, padrao) {
+      try {
+        const v = localStorage.getItem('cc.' + k);
+        return v ? JSON.parse(v) : padrao;
+      } catch (e) { return padrao; }
+    },
+    gravar(k, v) {
+      try { localStorage.setItem('cc.' + k, JSON.stringify(v)); return true; } catch (e) { return false; }
+    },
+    tirar(k) { try { localStorage.removeItem('cc.' + k); } catch (e) { /* nada */ } }
+  };
+
+  // ------------------------------------------------------------ a lista da obra
+  const LETRAS = 'ACDEFHJKMNPQRTUVWXY23456789';
+  const DA_ETIQUETA = new RegExp('([' + LETRAS + ']{4})-(\\d{1,4})-(\\d{1,5})\\s*$');
+  const MOMENTOS = ['carregar', 'obra'];
+  let obra = null;        // os dados da obra (a última versão recebida)
+  let momento = null;     // carregar | obra | qual (o Que peça é esta?)
+  let conf = null;        // { ok: { n: hora }, av: { n: { motivo, texto, hora, foto } }, inicio, fim }
+  let resposta = null;    // a última bipada
+  let abertos = {};       // os módulos abertos na lista
+  let tela = 'inicio';
+  let aviso = null;       // o recado do início (o link estragado, a versão velha)
+
+  function hora(d) {
+    const x = d ? new Date(d) : new Date();
+    return String(x.getHours()).padStart(2, '0') + ':' + String(x.getMinutes()).padStart(2, '0');
+  }
+  function dia(d) {
+    const x = d ? new Date(d) : new Date();
+    return String(x.getDate()).padStart(2, '0') + '/' + String(x.getMonth() + 1).padStart(2, '0');
+  }
+  function num(v) {
+    try { return Number(v).toLocaleString(IkoIdioma.codigo, { maximumFractionDigits: 1, useGrouping: false }); } catch (e) { return String(v); }
+  }
+
+  // Os dados do link ou do arquivo: o base64 do link (- e _) do JSON comprimido
+  async function abrirComprimido(txt) {
+    let b = String(txt || '').trim().replace(/-/g, '+').replace(/_/g, '/');
+    b += '='.repeat((4 - (b.length % 4)) % 4);
+    const bin = atob(b);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    if (typeof DecompressionStream === 'undefined') throw new Error('sem DecompressionStream');
+    const fluxo = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
+    const d = JSON.parse(await new Response(fluxo).text());
+    if (!d || !d.obra || !Array.isArray(d.pecas)) throw new Error('sem a lista');
+    return d;
+  }
+
+  // Guarda a obra recebida (a versão mais nova fica; a mais velha, só o recado)
+  function receber(d) {
+    const lista = guardado.ler('obras', {});
+    const antes = guardado.ler('obra.' + d.obra, null);
+    if (antes && Number(antes.versao) > Number(d.versao)) {
+      aviso = IkoIdioma.t('Este link é da versão %{v} da obra; o aparelho já tem a versão %{atual}, que vale.', { v: d.versao, atual: antes.versao });
+      return antes;
+    }
+    if (!guardado.gravar('obra.' + d.obra, d)) {
+      aviso = IkoIdioma.t('O aparelho está sem espaço para guardar a obra: a conferência vale só enquanto esta página estiver aberta.');
+    }
+    lista[d.obra] = { v: d.versao, projeto: d.projeto, empresa: d.empresa, recebida: new Date().toISOString() };
+    guardado.gravar('obras', lista);
+    return d;
+  }
+
+  function escolher(d) {
+    obra = d;
+    if (d) {
+      guardado.gravar('atual', d.obra);
+      if (d.idioma) IkoIdioma.usar(d.idioma);
+    }
+    momento = null;
+    conf = null;
+    resposta = null;
+    abertos = {};
+  }
+
+  const daObra = (codigo) => guardado.ler('obra.' + codigo, null);
+
+  // ------------------------------------------------------------ as peças
+  const P = { n: 0, nome: 1, mod: 2, c: 3, l: 4, e: 5, mat: 6, chapa: 7, chapas: 8, ordem: 9 };
+  const pecas = () => (obra ? obra.pecas : []);
+  const pelaPosicao = (pos) => pecas()[pos - 1] || null;
+  const peloNumero = (n) => pecas().find((p) => p[P.n] === n) || null;
+  const modulo = (p) => (obra.modulos[p[P.mod]] || ['', '', '']);
+  const medidas = (p) => num(p[P.c]) + ' × ' + num(p[P.l]) + ' × ' + num(p[P.e]) + ' mm';
+  function linhaDoModulo(p) {
+    const m = modulo(p);
+    return (m[0] ? m[0] + ' · ' : '') + m[1];
+  }
+  function ondeCortou(p) {
+    if (!p[P.chapa]) return '';
+    return IkoIdioma.t('chapa %{c} de %{t}, a %{o}ª do corte', { c: p[P.chapa], t: p[P.chapas], o: p[P.ordem] });
+  }
+
+  // ------------------------------------------------------------ a conferência (cada momento, em cada versão)
+  const chave = () => 'conf.' + obra.obra + '.' + obra.versao + '.' + momento;
+  function abrirConf(m) {
+    momento = m;
+    resposta = null;
+    abertos = {};
+    if (m === 'qual') { conf = null; return; }
+    conf = guardado.ler('conf.' + obra.obra + '.' + obra.versao + '.' + m, null);
+    if (conf) return;
+    conf = daVersaoAntes(m) || { ok: {}, av: {}, inicio: null, fim: null };
+    if (conf.de) {
+      gravarConf();
+      resposta = { tipo: 'aviso', t: IkoIdioma.t('Lista nova: versão %{v}', { v: obra.versao }),
+                   p: IkoIdioma.t('As peças conferidas na versão %{de} continuam conferidas; as que mudaram voltaram para a lista.', { de: conf.de }) };
+    }
+  }
+  // A conferência da versão de antes (a mais nova que o aparelho tem) passa
+  // para esta: a peça que não mudou segue conferida (ou avariada, com a
+  // foto); a que mudou volta para a lista
+  function daVersaoAntes(m) {
+    const vs = Object.keys(obra.antigas || {}).map(Number).sort((a, z) => z - a);
+    for (const v of vs) {
+      const base = 'conf.' + obra.obra + '.' + v + '.' + m;
+      const velha = guardado.ler(base, null);
+      if (!velha) continue;
+      const mapa = obra.antigas[String(v)];
+      const para = (n) => { const pos = mapa[Number(n) - 1]; const p = pos > 0 ? pelaPosicao(pos) : null; return p ? p[P.n] : null; };
+      const nova = { ok: {}, av: {}, inicio: velha.inicio, fim: null, de: v };
+      Object.keys(velha.ok || {}).forEach((n) => { const k = para(n); if (k) nova.ok[k] = velha.ok[n]; });
+      Object.keys(velha.av || {}).forEach((n) => {
+        const k = para(n);
+        if (!k) return;
+        nova.av[k] = velha.av[n];
+        const f = guardado.ler('foto.' + base + '.' + n, null);
+        if (f) guardado.gravar('foto.conf.' + obra.obra + '.' + obra.versao + '.' + m + '.' + k, f);
+      });
+      return nova;
+    }
+    return null;
+  }
+  function gravarConf() {
+    if (!conf || momento === 'qual') return;
+    if (!guardado.gravar(chave(), conf)) {
+      resposta = { tipo: 'erro', t: IkoIdioma.t('O aparelho está sem espaço'), p: IkoIdioma.t('A conferência não ficou guardada: não feche esta página até terminar.') };
+    }
+  }
+  function confDe(m) {
+    return guardado.ler('conf.' + obra.obra + '.' + obra.versao + '.' + m, null);
+  }
+  const estado = (p) => (conf.av[p[P.n]] ? 'av' : conf.ok[p[P.n]] ? 'ok' : null);
+  function contas(c) {
+    const x = c || conf;
+    let ok = 0, av = 0;
+    pecas().forEach((p) => { if (x.av[p[P.n]]) av++; else if (x.ok[p[P.n]]) ok++; });
+    return { ok: ok, av: av, falta: pecas().length - ok - av, total: pecas().length };
+  }
+
+  // ------------------------------------------------------------ cada bipada
+  // texto: o que a câmera, a pistola ou o Digitar leu — o link inteiro, só
+  // o K7Q2-2-45 ou só o número (desta obra e desta versão)
+  function bipar(texto) {
+    const t = String(texto || '').trim().toUpperCase();
+    if (!t || !obra) return;
+    const m = t.match(DA_ETIQUETA);
+    let codigo, v, n;
+    let velha = null; // (a etiqueta de uma versão de antes, da peça que não mudou)
+    if (m) { codigo = m[1]; v = Number(m[2]); n = Number(m[3]); }
+    else if (/^\d{1,5}$/.test(t)) { codigo = obra.obra; v = Number(obra.versao); n = Number(t); }
+    else {
+      responder({ tipo: 'erro', som: 'erro', t: IkoIdioma.t('Não é uma etiqueta da conferência'), p: IkoIdioma.t('Leia o QR da etiqueta da peça.') });
+      return;
+    }
+    if (codigo !== obra.obra) {
+      const outra = daObra(codigo);
+      responder({ tipo: 'erro', som: 'erro', t: IkoIdioma.t('É de outra obra'),
+                  p: outra ? IkoIdioma.t('Peça %{n} da obra %{codigo} (%{projeto}).', { n: n, codigo: codigo, projeto: outra.projeto })
+                    : IkoIdioma.t('Peça %{n} da obra %{codigo}.', { n: n, codigo: codigo }),
+                  m: momento === 'carregar' ? IkoIdioma.t('Separe: não vai neste caminhão.') : IkoIdioma.t('Separe: não é desta obra.') });
+      return;
+    }
+    let p = null;
+    if (v === Number(obra.versao)) p = peloNumero(n);
+    else if (v > Number(obra.versao)) {
+      responder({ tipo: 'aviso', som: 'erro', t: IkoIdioma.t('Etiqueta mais nova que a lista'),
+                  p: IkoIdioma.t('A etiqueta é da versão %{v}; esta lista é da versão %{atual}. Peça à marcenaria o link novo da obra.', { v: v, atual: obra.versao }) });
+      return;
+    } else {
+      const mapa = obra.antigas && obra.antigas[String(v)];
+      const pos = mapa ? mapa[n - 1] : undefined;
+      if (pos === -1) {
+        responder({ tipo: 'erro', som: 'erro', t: IkoIdioma.t('Não é desta lista'),
+                    p: IkoIdioma.t('Peça %{n} da versão %{v}: o módulo dela não está nesta lista.', { n: n, v: v }) });
+        return;
+      }
+      if (!pos) {
+        responder({ tipo: 'aviso', som: 'erro', t: IkoIdioma.t('Etiqueta antiga'),
+                    p: IkoIdioma.t('A peça %{n} mudou depois desta etiqueta (versão %{v}). Imprima a etiqueta nova e confira a peça.', { n: n, v: v }) });
+        return;
+      }
+      p = pelaPosicao(pos);
+      velha = v;
+    }
+    if (!p) {
+      responder({ tipo: 'erro', som: 'erro', t: IkoIdioma.t('Não é desta obra'),
+                  p: IkoIdioma.t('O número %{n} não está na lista: confira o número digitado.', { n: n }) });
+      return;
+    }
+    if (momento === 'qual' || !conf) {
+      responder({ tipo: 'ok', som: 'ok', peca: p, qual: true, t: p[P.n] + ' · ' + p[P.nome] });
+      return;
+    }
+    const k = p[P.n];
+    if (conf.av[k]) {
+      responder({ tipo: 'aviso', som: 'erro', peca: p, t: IkoIdioma.t('Avariada às %{h}', { h: conf.av[k].hora }), m: conf.av[k].motivo });
+      return;
+    }
+    if (conf.ok[k]) {
+      responder({ tipo: 'aviso', som: 'erro', peca: p, t: IkoIdioma.t('Já conferida às %{h}', { h: conf.ok[k] }), m: IkoIdioma.t('Não conta duas vezes.') });
+      return;
+    }
+    conf.ok[k] = hora();
+    if (!conf.inicio) conf.inicio = new Date().toISOString();
+    conf.fim = null;
+    gravarConf();
+    responder({ tipo: 'ok', som: 'ok', peca: p, t: IkoIdioma.t('Conferida'),
+                m: velha ? IkoIdioma.t('Etiqueta da versão %{v}: a peça não mudou, vale.', { v: velha }) : null });
+  }
+
+  function responder(r) {
+    resposta = r;
+    tocar(r.som);
+    desenhar();
+  }
+
+  // ------------------------------------------------------------ o som e a vibração
+  let audio = null;
+  function tocar(tipo) {
+    try {
+      if (navigator.vibrate) navigator.vibrate(tipo === 'ok' ? 60 : [90, 70, 90]);
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      const notas = tipo === 'ok' ? [[1046, 0, 0.09]] : [[330, 0, 0.14], [330, 0.2, 0.14]];
+      notas.forEach(([f, ini, dur]) => {
+        const o = audio.createOscillator();
+        const g = audio.createGain();
+        o.frequency.value = f;
+        o.type = tipo === 'ok' ? 'sine' : 'square';
+        g.gain.value = 0.15;
+        o.connect(g); g.connect(audio.destination);
+        o.start(audio.currentTime + ini);
+        o.stop(audio.currentTime + ini + dur);
+      });
+    } catch (e) { /* sem som */ }
+  }
+
+  // ------------------------------------------------------------ a câmera
+  // O BarcodeDetector do navegador (o Android) ou o leitor da página
+  // (conferencia_qr.js — o iPhone): o centro da imagem, a cada ~180 ms. A
+  // mesma etiqueta parada na frente da câmera conta uma vez só (2,5 s)
+  const cam = { fluxo: null, video: null, detector: null, rodando: false, lanterna: false, ultima: '', quando: 0, erro: null, tela: null };
+  // (o mesmo vídeo em cada desenho da tela: tirado e posto de volta na mesma
+  // vez, ele não para — a câmera não pisca a cada bipada)
+  function videoDaCamera() {
+    if (!cam.elemento) {
+      cam.elemento = el('video');
+      cam.elemento.setAttribute('playsinline', '');
+      cam.elemento.setAttribute('aria-hidden', 'true');
+      cam.elemento.muted = true;
+    }
+    return cam.elemento;
+  }
+  async function ligarCamera(video) {
+    cam.erro = null;
+    cam.video = video;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      cam.erro = IkoIdioma.t('Este navegador não abre a câmera aqui. Use a pistola ou o Digitar nº.');
+      return false;
+    }
+    try {
+      if (!cam.fluxo) {
+        cam.fluxo = await navigator.mediaDevices.getUserMedia({ audio: false,
+          video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } } });
+      }
+      if (video.srcObject !== cam.fluxo) video.srcObject = cam.fluxo;
+      if (video.paused) await video.play();
+    } catch (e) {
+      cam.fluxo = null;
+      cam.erro = IkoIdioma.t('A câmera não abriu (o navegador precisa da permissão). Use a pistola ou o Digitar nº.');
+      return false;
+    }
+    if (cam.detector === null && 'BarcodeDetector' in window) {
+      try {
+        const formatos = await window.BarcodeDetector.getSupportedFormats();
+        cam.detector = formatos.includes('qr_code') ? new window.BarcodeDetector({ formats: ['qr_code'] }) : false;
+      } catch (e) { cam.detector = false; }
+    }
+    if (!cam.rodando) { cam.rodando = true; procurar(); }
+    return true;
+  }
+  function desligarCamera() {
+    cam.rodando = false;
+    if (cam.fluxo) cam.fluxo.getTracks().forEach((t) => t.stop());
+    cam.fluxo = null;
+    if (cam.elemento) cam.elemento.srcObject = null;
+    cam.lanterna = false;
+  }
+  async function procurar() {
+    if (!cam.rodando) return;
+    const v = cam.video;
+    try {
+      if (v && v.readyState >= 2 && v.videoWidth && !document.hidden) {
+        const lado = Math.floor(Math.min(v.videoWidth, v.videoHeight) * 0.8);
+        const escala = Math.min(1, 640 / lado);
+        const t = Math.round(lado * escala);
+        cam.tela = cam.tela || document.createElement('canvas');
+        cam.tela.width = t; cam.tela.height = t;
+        const ctx = cam.tela.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(v, (v.videoWidth - lado) / 2, (v.videoHeight - lado) / 2, lado, lado, 0, 0, t, t);
+        let txt = null;
+        if (cam.detector) {
+          const achados = await cam.detector.detect(cam.tela);
+          if (achados && achados.length) txt = achados[0].rawValue;
+        } else if (window.IkoQR) {
+          txt = window.IkoQR.ler(ctx.getImageData(0, 0, t, t));
+        }
+        const agora = Date.now();
+        if (txt && (txt !== cam.ultima || agora - cam.quando > 2500)) {
+          cam.ultima = txt;
+          cam.quando = agora;
+          bipar(txt);
+        } else if (txt) cam.quando = agora;
+      }
+    } catch (e) { /* a próxima imagem */ }
+    setTimeout(procurar, 180);
+  }
+  async function trocarLanterna() {
+    const trilha = cam.fluxo && cam.fluxo.getVideoTracks()[0];
+    if (!trilha) return;
+    try {
+      cam.lanterna = !cam.lanterna;
+      await trilha.applyConstraints({ advanced: [{ torch: cam.lanterna }] });
+    } catch (e) {
+      cam.lanterna = false;
+      resposta = { tipo: 'aviso', t: IkoIdioma.t('Sem lanterna'), p: IkoIdioma.t('Este aparelho não acende a lanterna pela página.') };
+    }
+    desenhar();
+  }
+  const temLanterna = () => {
+    const trilha = cam.fluxo && cam.fluxo.getVideoTracks()[0];
+    try { return !!(trilha && trilha.getCapabilities && trilha.getCapabilities().torch); } catch (e) { return false; }
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) desligarCamera();
+    else if (tela === 'conferir') desenhar();
+  });
+
+  // ------------------------------------------------------------ a pistola (ela digita o QR e dá o Enter)
+  let digitado = '';
+  let ultimaTecla = 0;
+  let semEnter = null;
+  document.addEventListener('keydown', (e) => {
+    if (tela !== 'conferir' || $('.folha')) return;
+    const alvo = e.target;
+    if (alvo && (alvo.tagName === 'INPUT' || alvo.tagName === 'TEXTAREA')) return;
+    const agora = Date.now();
+    if (agora - ultimaTecla > 400) digitado = '';
+    ultimaTecla = agora;
+    clearTimeout(semEnter);
+    if (e.key === 'Enter' || e.key === 'Tab') {
+      // (o número da peça digitado no teclado também: 45 e o Enter)
+      if (digitado.length >= 3 || /^\d+$/.test(digitado)) { e.preventDefault(); const t = digitado; digitado = ''; bipar(t); }
+      return;
+    }
+    if (e.key.length === 1) {
+      digitado += e.key;
+      // (a pistola sem o Enter: o fim da etiqueta e uma pausa)
+      semEnter = setTimeout(() => { if (DA_ETIQUETA.test(digitado.toUpperCase())) { const t = digitado; digitado = ''; bipar(t); } }, 250);
+    }
+  });
+
+  // ------------------------------------------------------------ as janelas de cima
+  function folha(montar) {
+    fecharFolha();
+    const f = el('div', 'folha');
+    const d = el('div');
+    f.append(d);
+    f.addEventListener('click', (e) => { if (e.target === f) fecharFolha(); });
+    montar(d);
+    document.body.append(f);
+    // (só o campo do número e o do nome: na avariada o teclado não sobe antes do motivo)
+    const campo = d.querySelector('.campo');
+    if (campo) setTimeout(() => campo.focus(), 50);
+  }
+  function fecharFolha() {
+    const f = $('.folha');
+    if (f) f.remove();
+  }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharFolha(); });
+
+  function digitar() {
+    folha((d) => {
+      d.append(el('h3', null, IkoIdioma.t('Digitar o número da peça')));
+      d.append(el('p', 'suave', IkoIdioma.t('O número grande da etiqueta (ou o código inteiro, como K7Q2-2-45).')));
+      const c = el('input', 'campo');
+      c.type = 'text';
+      c.inputMode = 'numeric';
+      c.autocomplete = 'off';
+      d.append(c);
+      const b = el('div', 'linha-botoes');
+      const ok = el('button', 'principal', IkoIdioma.t('Conferir'));
+      const ir = () => { const t = c.value; fecharFolha(); bipar(t); };
+      ok.addEventListener('click', ir);
+      c.addEventListener('keydown', (e) => { if (e.key === 'Enter') ir(); });
+      const cancelar = el('button', null, IkoIdioma.t('Cancelar'));
+      cancelar.addEventListener('click', fecharFolha);
+      b.append(cancelar, ok);
+      d.append(b);
+    });
+  }
+
+  function pedirNome(depois) {
+    folha((d) => {
+      d.append(el('h3', null, IkoIdioma.t('Quem confere?')));
+      d.append(el('p', 'suave', IkoIdioma.t('O nome vai no resumo do fim. Fica guardado neste aparelho.')));
+      const c = el('input', 'campo');
+      c.type = 'text';
+      c.value = guardado.ler('nome', '');
+      c.autocomplete = 'name';
+      d.append(c);
+      const b = el('div', 'linha-botoes');
+      const ok = el('button', 'principal', IkoIdioma.t('Continuar'));
+      const ir = () => { guardado.gravar('nome', c.value.trim()); fecharFolha(); if (depois) depois(); else desenhar(); };
+      ok.addEventListener('click', ir);
+      c.addEventListener('keydown', (e) => { if (e.key === 'Enter') ir(); });
+      b.append(ok);
+      d.append(b);
+    });
+  }
+
+  function confirmar(titulo, texto, botao, fazer) {
+    folha((d) => {
+      d.append(el('h3', null, titulo));
+      if (texto) d.append(el('p', 'suave', texto));
+      const b = el('div', 'linha-botoes');
+      const cancelar = el('button', null, IkoIdioma.t('Cancelar'));
+      cancelar.addEventListener('click', fecharFolha);
+      const ok = el('button', 'principal', botao);
+      ok.addEventListener('click', () => { fecharFolha(); fazer(); });
+      b.append(cancelar, ok);
+      d.append(b);
+    });
+  }
+
+  // A avariada: o motivo, o que mais e a foto. Ela sai do que falta e vai
+  // para as pendências do resumo
+  const MOTIVOS = () => [IkoIdioma.t('Lascou'), IkoIdioma.t('Riscou'), IkoIdioma.t('Medida errada'), IkoIdioma.t('Furação errada'),
+    IkoIdioma.t('Fita soltando'), IkoIdioma.t('Outro')];
+  function avariar(p) {
+    const k = p[P.n];
+    const antes = conf.av[k] || {};
+    let motivo = antes.motivo || '';
+    let foto = fotoDe(k);
+    folha((d) => {
+      d.append(el('h3', null, IkoIdioma.t('Peça %{n} avariada', { n: k })));
+      d.append(el('p', 'suave', p[P.nome] + ' · ' + linhaDoModulo(p)));
+      d.append(el('label', null, IkoIdioma.t('O que aconteceu')));
+      const ops = el('div', 'opcoes');
+      MOTIVOS().forEach((m) => {
+        const b = el('button', m === motivo ? 'on' : null, m);
+        b.type = 'button';
+        b.addEventListener('click', () => { motivo = m; ops.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); });
+        ops.append(b);
+      });
+      d.append(ops);
+      d.append(el('label', null, IkoIdioma.t('Mais alguma coisa (opcional)')));
+      const txt = el('textarea');
+      txt.value = antes.texto || '';
+      d.append(txt);
+      const fotos = el('div', 'fotos');
+      const mostrarFoto = () => {
+        fotos.textContent = '';
+        if (foto) { const i = el('img'); i.src = foto; i.alt = ''; fotos.append(i); }
+      };
+      mostrarFoto();
+      const bFoto = el('button', 'botao', foto ? IkoIdioma.t('Trocar a foto') : IkoIdioma.t('Tirar a foto'));
+      bFoto.type = 'button';
+      bFoto.style.marginTop = '12px';
+      bFoto.addEventListener('click', () => {
+        tirarFoto((url) => { foto = url; bFoto.textContent = IkoIdioma.t('Trocar a foto'); mostrarFoto(); });
+      });
+      d.append(bFoto, fotos);
+      const erro = el('div', 'erro-txt');
+      d.append(erro);
+      const b = el('div', 'linha-botoes');
+      const cancelar = el('button', null, IkoIdioma.t('Cancelar'));
+      cancelar.addEventListener('click', fecharFolha);
+      b.append(cancelar);
+      if (conf.av[k]) {
+        const tirar = el('button', null, IkoIdioma.t('Não está avariada'));
+        tirar.addEventListener('click', () => {
+          delete conf.av[k];
+          guardado.tirar('foto.' + chave() + '.' + k);
+          gravarConf();
+          fecharFolha();
+          resposta = null;
+          desenhar();
+        });
+        b.append(tirar);
+      }
+      const ok = el('button', 'principal', IkoIdioma.t('Guardar'));
+      ok.addEventListener('click', () => {
+        if (!motivo) { erro.textContent = IkoIdioma.t('Escolha o que aconteceu.'); return; }
+        delete conf.ok[k];
+        conf.av[k] = { motivo: motivo, texto: txt.value.trim(), hora: hora(), foto: !!foto };
+        if (!conf.inicio) conf.inicio = new Date().toISOString();
+        conf.fim = null;
+        if (foto && !guardado.gravar('foto.' + chave() + '.' + k, foto)) fotosNaMemoria[chave() + '.' + k] = foto;
+        gravarConf();
+        fecharFolha();
+        resposta = { tipo: 'aviso', peca: p, t: IkoIdioma.t('Avariada: %{motivo}', { motivo: motivo }), m: IkoIdioma.t('Vai para as pendências do resumo.') };
+        desenhar();
+      });
+      b.append(ok);
+      d.append(b);
+    });
+  }
+  const fotosNaMemoria = {};
+  function fotoDe(k) {
+    return fotosNaMemoria[chave() + '.' + k] || guardado.ler('foto.' + chave() + '.' + k, null);
+  }
+  // A foto pequena (800 px, JPEG): cabe no aparelho e no WhatsApp
+  let depoisDaFoto = null;
+  function tirarFoto(depois) {
+    depoisDaFoto = depois;
+    const i = $('#foto');
+    i.value = '';
+    i.click();
+  }
+  $('#foto').addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f || !depoisDaFoto) return;
+    const img = new Image();
+    const url = URL.createObjectURL(f);
+    img.onload = () => {
+      const s = Math.min(1, 800 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * s);
+      c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      depoisDaFoto(c.toDataURL('image/jpeg', 0.7));
+    };
+    img.src = url;
+  });
+
+  // A peça tocada na lista: conferir sem bipar (a etiqueta rasgada), avariada, desfazer
+  function tocarPeca(p) {
+    const k = p[P.n];
+    folha((d) => {
+      d.append(el('h3', null, IkoIdioma.t('Peça %{n}', { n: k }) + ' · ' + p[P.nome]));
+      d.append(el('p', 'suave', linhaDoModulo(p) + ' · ' + medidas(p)));
+      const b = el('div');
+      b.style.marginTop = '12px';
+      const botao = (txt, fazer, cls) => {
+        const x = el('button', 'botao' + (cls ? ' ' + cls : ''), txt);
+        x.addEventListener('click', fazer);
+        b.append(x);
+      };
+      if (!conf.ok[k] && !conf.av[k]) {
+        botao(IkoIdioma.t('Conferir sem bipar'), () => { fecharFolha(); bipar(obra.obra + '-' + obra.versao + '-' + k); }, 'principal');
+      }
+      if (conf.ok[k]) {
+        botao(IkoIdioma.t('Desfazer a conferida'), () => { delete conf.ok[k]; gravarConf(); fecharFolha(); resposta = null; desenhar(); });
+      }
+      botao(conf.av[k] ? IkoIdioma.t('Ver a avaria') : IkoIdioma.t('Avariada'), () => avariar(p));
+      botao(IkoIdioma.t('Fechar'), fecharFolha);
+      d.append(b);
+    });
+  }
+
+  // ------------------------------------------------------------ o resumo (o WhatsApp da marcenaria)
+  function nomeDoMomento(m) {
+    return m === 'carregar' ? IkoIdioma.t('Carregar o caminhão') : m === 'obra' ? IkoIdioma.t('Chegou na obra') : IkoIdioma.t('Que peça é esta?');
+  }
+  function resumo() {
+    const c = contas();
+    const nome = guardado.ler('nome', '');
+    const linhas = [];
+    linhas.push(IkoIdioma.t('Conferência de peças: %{projeto} (obra %{codigo}, versão %{v})', { projeto: obra.projeto, codigo: obra.obra, v: obra.versao }));
+    linhas.push(nomeDoMomento(momento) + ' · ' + dia() + ' ' + hora() + (nome ? ' · ' + IkoIdioma.t('por %{nome}', { nome: nome }) : ''));
+    linhas.push(IkoIdioma.t('Conferidas: %{ok} de %{total} peças', { ok: c.ok, total: c.total }));
+    const falta = pecas().filter((p) => !estado(p));
+    if (falta.length) {
+      linhas.push('');
+      linhas.push(IkoIdioma.t('Faltam %{n}:', { n: falta.length }));
+      // (a lista longa fica curta no WhatsApp: as 60 primeiras)
+      falta.slice(0, 60).forEach((p) => linhas.push('- ' + p[P.n] + ' ' + p[P.nome] + ' (' + (modulo(p)[0] || modulo(p)[1]) + ')' +
+        (p[P.chapa] ? ' · ' + ondeCortou(p) : '')));
+      if (falta.length > 60) linhas.push(IkoIdioma.t('e mais %{n}', { n: falta.length - 60 }));
+    }
+    const av = pecas().filter((p) => estado(p) === 'av');
+    if (av.length) {
+      linhas.push('');
+      linhas.push(av.length === 1 ? IkoIdioma.t('Avariada:') : IkoIdioma.t('Avariadas %{n}:', { n: av.length }));
+      av.forEach((p) => {
+        const a = conf.av[p[P.n]];
+        linhas.push('- ' + p[P.n] + ' ' + p[P.nome] + ' (' + (modulo(p)[0] || modulo(p)[1]) + '): ' + a.motivo + (a.texto ? ', ' + a.texto : ''));
+      });
+    }
+    if (!falta.length && !av.length) linhas.push(IkoIdioma.t('Tudo conferido.'));
+    return linhas.join('\n');
+  }
+  function arquivoDaFoto(url, nome) {
+    const [cab, b64] = url.split(',');
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new File([bytes], nome, { type: (cab.match(/data:([^;]+)/) || [])[1] || 'image/jpeg' });
+  }
+  async function mandar() {
+    const texto = resumo();
+    const fotos = pecas().filter((p) => estado(p) === 'av').map((p) => [p[P.n], fotoDe(p[P.n])]).filter((x) => x[1])
+      .map(([n, url]) => arquivoDaFoto(url, 'peca-' + n + '.jpg'));
+    // com as fotos: o compartilhar do celular (escolhe o WhatsApp e a conversa)
+    if (fotos.length && navigator.canShare && navigator.canShare({ files: fotos })) {
+      try { await navigator.share({ text: texto, files: fotos }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    const numero = String(obra.whatsapp || '').replace(/\D/g, '');
+    window.open('https://wa.me/' + numero + '?text=' + encodeURIComponent(texto), '_blank');
+  }
+
+  // ------------------------------------------------------------ as telas
+  function topo(titulo, sub, voltar) {
+    const t = $('#topo');
+    t.textContent = '';
+    if (voltar) {
+      const b = el('button', 'voltar', '‹');
+      b.setAttribute('aria-label', IkoIdioma.t('Voltar'));
+      b.addEventListener('click', voltar);
+      t.append(b);
+    }
+    const x = el('div', 'tit');
+    x.append(el('b', null, titulo));
+    if (sub) x.append(el('span', null, sub));
+    t.append(x);
+    if (!voltar) t.append(el('span', 'marca', PAG.marca || ''));
+  }
+
+  function desenhar() {
+    if (tela !== 'conferir') desligarCamera();
+    const m = $('#tela');
+    m.textContent = '';
+    if (!obra) telaInicio(m);
+    else if (tela === 'conferir') telaConferir(m);
+    else if (tela === 'fim') telaFim(m);
+    else telaObra(m);
+  }
+
+  function irPara(t) {
+    tela = t;
+    window.scrollTo(0, 0);
+    desenhar();
+  }
+
+  // O início: sem obra no aparelho (ou para trocar de obra)
+  function telaInicio(m) {
+    topo(IkoIdioma.t('Conferência de peças'), null, null);
+    if (aviso) { const a = el('div', 'resposta aviso'); a.append(el('div', 'p', aviso)); m.append(a); }
+    const c = el('div', 'cartao');
+    c.append(el('h2', null, IkoIdioma.t('Abra a obra')));
+    c.append(el('p', 'suave', IkoIdioma.t('Toque no link da obra que a marcenaria mandou pelo WhatsApp, ou abra aqui o arquivo da obra.')));
+    const b = el('button', 'botao principal', IkoIdioma.t('Abrir o arquivo da obra'));
+    b.style.marginTop = '12px';
+    b.addEventListener('click', () => { $('#arquivo').value = ''; $('#arquivo').click(); });
+    c.append(b);
+    m.append(c);
+    const lista = guardado.ler('obras', {});
+    const cods = Object.keys(lista).sort((a, z) => String(lista[z].recebida).localeCompare(String(lista[a].recebida)));
+    if (cods.length) {
+      m.append(el('div', 'titulo-lista', IkoIdioma.t('Obras neste aparelho')));
+      cods.forEach((cod) => {
+        const o = lista[cod];
+        const x = el('button', 'botao grande');
+        const nome = el('span');
+        nome.append(el('b', null, o.projeto || cod));
+        x.append(nome, el('small', null, IkoIdioma.t('obra %{codigo} · versão %{v}', { codigo: cod, v: o.v })));
+        x.addEventListener('click', () => { const d = daObra(cod); if (d) { aviso = null; escolher(d); irPara('obra'); } });
+        m.append(x);
+      });
+    }
+  }
+
+  // A obra: as duas conferências e o Que peça é esta?
+  function telaObra(m) {
+    topo(obra.projeto, IkoIdioma.t('obra %{codigo} · versão %{v}', { codigo: obra.obra, v: obra.versao }), () => { escolher(null); obra = null; irPara('inicio'); });
+    if (aviso) { const a = el('div', 'resposta aviso'); a.append(el('div', 'p', aviso)); m.append(a); }
+    if (resposta && resposta.peca) m.append(cartaoDaResposta());
+    const c = el('div', 'cartao');
+    c.append(el('h2', null, obra.projeto));
+    c.append(el('p', 'suave', IkoIdioma.t('%{n} peças de %{m} módulos', { n: pecas().length, m: obra.modulos.length }) +
+      (obra.empresa ? ' · ' + obra.empresa : '')));
+    m.append(c);
+    MOMENTOS.forEach((mm) => {
+      const x = confDe(mm);
+      const b = el('button', 'botao grande');
+      const t = el('span');
+      t.append(el('b', null, nomeDoMomento(mm)));
+      b.append(t);
+      let sub = IkoIdioma.t('começar');
+      if (x && (Object.keys(x.ok).length || Object.keys(x.av).length)) {
+        const k = contas(x);
+        sub = k.falta ? IkoIdioma.t('faltam %{n} de %{total}', { n: k.falta, total: k.total }) : IkoIdioma.t('tudo conferido');
+        if (!k.falta) b.classList.add('feito');
+      }
+      b.append(el('small', null, sub));
+      b.addEventListener('click', () => {
+        abrirConf(mm);
+        // (o nome é pedido uma vez: em branco, não pergunta de novo)
+        if (guardado.ler('nome', null) === null) pedirNome(() => irPara('conferir'));
+        else irPara('conferir');
+      });
+      m.append(b);
+    });
+    const q = el('button', 'botao', IkoIdioma.t('Que peça é esta?'));
+    q.style.marginTop = '8px';
+    q.addEventListener('click', () => { abrirConf('qual'); irPara('conferir'); });
+    m.append(q);
+    const pe = el('div', 'linha-botoes');
+    pe.style.marginTop = '16px';
+    const nome = guardado.ler('nome', '');
+    const bn = el('button', null, nome ? IkoIdioma.t('Quem confere: %{nome}', { nome: nome }) : IkoIdioma.t('Quem confere?'));
+    bn.addEventListener('click', () => pedirNome());
+    const bo = el('button', null, IkoIdioma.t('Outra obra'));
+    bo.addEventListener('click', () => { aviso = null; escolher(null); obra = null; irPara('inicio'); });
+    pe.append(bn, bo);
+    m.append(pe);
+  }
+
+  function cartaoDaResposta() {
+    const r = resposta;
+    const c = el('div', 'resposta ' + r.tipo);
+    c.setAttribute('role', 'status');
+    c.append(el('div', 't', r.t));
+    if (r.peca) {
+      const p = r.peca;
+      if (!r.qual) c.append(el('div', 'p', p[P.n] + ' · ' + p[P.nome]));
+      const mod = modulo(p);
+      c.append(el('div', 'm', linhaDoModulo(p)));
+      if (mod[2]) c.append(el('div', 'm', mod[2]));
+      c.append(el('div', 'm', medidas(p) + ' · ' + (obra.materiais[p[P.mat]] || '')));
+      if (r.qual && p[P.chapa]) c.append(el('div', 'm', ondeCortou(p)));
+      if (r.m) c.append(el('div', 'm', r.m));
+      if (conf && momento !== 'qual' && r.tipo !== 'erro') {
+        const b = el('div', 'linha-botoes');
+        const av = el('button', null, conf.av[p[P.n]] ? IkoIdioma.t('Ver a avaria') : IkoIdioma.t('Avariada'));
+        av.addEventListener('click', () => avariar(p));
+        b.append(av);
+        c.append(b);
+      }
+    } else {
+      if (r.p) c.append(el('div', 'p', r.p));
+      if (r.m) c.append(el('div', 'm', r.m));
+    }
+    return c;
+  }
+
+  // A conferência: o número do que falta, a câmera, a resposta e os módulos
+  function telaConferir(m) {
+    const qual = momento === 'qual';
+    topo(nomeDoMomento(momento), obra.projeto + ' · ' + IkoIdioma.t('obra %{codigo}', { codigo: obra.obra }), () => irPara('obra'));
+    if (!qual) {
+      const k = contas();
+      const f = el('div', 'falta');
+      f.append(el('span', 'n' + (k.falta ? '' : ' zero'), String(k.falta)));
+      const de = el('span', 'de', k.falta ? IkoIdioma.t('faltam de %{total}', { total: k.total }) : IkoIdioma.t('falta nenhuma de %{total}', { total: k.total }));
+      f.append(de);
+      m.append(f);
+      if (k.av) m.append(el('p', 'suave', k.av === 1 ? IkoIdioma.t('1 avariada (nas pendências)') : IkoIdioma.t('%{n} avariadas (nas pendências)', { n: k.av })));
+    } else {
+      m.append(el('p', 'suave', IkoIdioma.t('Bipe a etiqueta: a página diz que peça é, de que módulo e onde vai. Nada é conferido aqui.')));
+    }
+    // a câmera
+    const caixa = el('div', 'camera');
+    const video = videoDaCamera();
+    const mira = el('div', 'mira');
+    caixa.append(video, mira);
+    m.append(caixa);
+    const botoes = el('div', 'linha-botoes');
+    const bLuz = el('button', (cam.lanterna ? 'on' : '') + (temLanterna() ? '' : ' escondido'), IkoIdioma.t('Lanterna'));
+    bLuz.addEventListener('click', trocarLanterna);
+    const bDig = el('button', null, IkoIdioma.t('Digitar nº'));
+    bDig.addEventListener('click', digitar);
+    botoes.append(bLuz, bDig);
+    if (!qual) {
+      const bFim = el('button', 'principal', IkoIdioma.t('Terminar'));
+      bFim.addEventListener('click', () => { conf.fim = new Date().toISOString(); gravarConf(); irPara('fim'); });
+      botoes.append(bFim);
+    }
+    m.append(botoes);
+    ligarCamera(video).then((ok) => {
+      if (!ok) {
+        mira.remove();
+        const p = el('div', 'parada', cam.erro);
+        caixa.append(p);
+        caixa.style.aspectRatio = 'auto';
+        caixa.style.minHeight = '110px';
+      }
+      bLuz.classList.toggle('escondido', !temLanterna());
+    });
+    if (resposta) m.append(cartaoDaResposta());
+    if (qual) return;
+    // o que falta de cada módulo (o completo fecha em verde)
+    m.append(el('div', 'titulo-lista', IkoIdioma.t('Os módulos')));
+    obra.modulos.forEach((mod, i) => {
+      const doMod = pecas().filter((p) => p[P.mod] === i);
+      const falta = doMod.filter((p) => !estado(p)).length;
+      const caixaMod = el('div', 'modulo' + (falta ? '' : ' completo'));
+      const cab = el('button');
+      const nome = el('span', 'nome');
+      nome.append(el('b', null, (mod[0] ? mod[0] + ' · ' : '') + mod[1]));
+      if (mod[2]) nome.append(el('span', null, mod[2]));
+      cab.append(nome, el('span', 'conta', falta ? IkoIdioma.t('faltam %{n} de %{total}', { n: falta, total: doMod.length }) : '✓ ' + IkoIdioma.t('tudo')));
+      cab.addEventListener('click', () => { abertos[i] = !abertos[i]; desenhar(); });
+      caixaMod.append(cab);
+      if (abertos[i]) {
+        const lista = el('div', 'pecas');
+        doMod.slice().sort((a, z) => (estado(a) ? 1 : 0) - (estado(z) ? 1 : 0)).forEach((p) => {
+          const e = estado(p);
+          const linha = el('button', 'peca' + (e === 'ok' ? ' conferida' : e === 'av' ? ' avariada' : ''));
+          linha.append(el('span', 'num', String(p[P.n])));
+          const nm = el('span', 'nome', p[P.nome]);
+          nm.append(el('small', null, medidas(p)));
+          linha.append(nm);
+          linha.append(el('span', 'estado', e === 'ok' ? '✓ ' + conf.ok[p[P.n]] : e === 'av' ? IkoIdioma.t('avariada') : ''));
+          linha.addEventListener('click', () => tocarPeca(p));
+          lista.append(linha);
+        });
+        caixaMod.append(lista);
+      }
+      m.append(caixaMod);
+    });
+  }
+
+  // O fim: Não feche o caminhão (o que falta e onde procurar) ou Tudo conferido
+  function telaFim(m) {
+    topo(nomeDoMomento(momento), obra.projeto + ' · ' + IkoIdioma.t('obra %{codigo}', { codigo: obra.obra }), () => irPara('obra'));
+    const k = contas();
+    const nome = guardado.ler('nome', '');
+    const f = el('div', 'fim ' + (k.falta ? 'erro' : 'ok'));
+    if (k.falta) {
+      f.append(el('h2', null, momento === 'carregar' ? IkoIdioma.t('Não feche o caminhão') : IkoIdioma.t('Faltam peças na obra')));
+      f.append(el('p', null, k.falta === 1 ? IkoIdioma.t('Falta 1 peça de %{total}.', { total: k.total })
+        : IkoIdioma.t('Faltam %{n} peças de %{total}.', { n: k.falta, total: k.total })));
+    } else {
+      f.append(el('h2', null, IkoIdioma.t('Tudo conferido')));
+      f.append(el('p', null, IkoIdioma.t('%{total} peças, às %{h}', { total: k.total, h: hora(conf.fim) }) + (nome ? ' · ' + IkoIdioma.t('por %{nome}', { nome: nome }) : '')));
+    }
+    if (k.av) f.append(el('p', null, k.av === 1 ? IkoIdioma.t('1 avariada: está nas pendências do resumo.') : IkoIdioma.t('%{n} avariadas: estão nas pendências do resumo.', { n: k.av })));
+    m.append(f);
+    const b = el('div');
+    const bMandar = el('button', 'botao principal', IkoIdioma.t('Mandar o resumo à marcenaria'));
+    bMandar.addEventListener('click', mandar);
+    const bVoltar = el('button', 'botao', IkoIdioma.t('Voltar a conferir'));
+    bVoltar.addEventListener('click', () => irPara('conferir'));
+    b.append(bMandar, bVoltar);
+    m.append(b);
+    // o que falta, pela chapa e a ordem do corte (onde procurar); sem a chapa, pelo módulo
+    const falta = pecas().filter((p) => !estado(p));
+    if (falta.length) {
+      m.append(el('div', 'titulo-lista', IkoIdioma.t('Onde procurar')));
+      const grupos = {};
+      falta.forEach((p) => {
+        const g = p[P.chapa] ? (obra.materiais[p[P.mat]] || '') + ' · ' + IkoIdioma.t('chapa %{c} de %{t}', { c: p[P.chapa], t: p[P.chapas] })
+          : linhaDoModulo(p);
+        (grupos[g] = grupos[g] || []).push(p);
+      });
+      Object.keys(grupos).forEach((g) => {
+        const caixa = el('div', 'modulo');
+        const cab = el('button');
+        const nm = el('span', 'nome');
+        nm.append(el('b', null, g));
+        cab.append(nm, el('span', 'conta', String(grupos[g].length)));
+        caixa.append(cab);
+        const lista = el('div', 'pecas');
+        grupos[g].sort((a, z) => (a[P.ordem] || 0) - (z[P.ordem] || 0)).forEach((p) => {
+          const linha = el('button', 'peca');
+          linha.append(el('span', 'num', String(p[P.n])));
+          const t = el('span', 'nome', p[P.nome]);
+          t.append(el('small', null, linhaDoModulo(p) + ' · ' + medidas(p) + (p[P.ordem] ? ' · ' + IkoIdioma.t('a %{o}ª do corte', { o: p[P.ordem] }) : '')));
+          linha.append(t);
+          linha.addEventListener('click', () => tocarPeca(p));
+          lista.append(linha);
+        });
+        caixa.append(lista);
+        m.append(caixa);
+      });
+    }
+    const av = pecas().filter((p) => estado(p) === 'av');
+    if (av.length) {
+      m.append(el('div', 'titulo-lista', IkoIdioma.t('Pendências: as avariadas')));
+      av.forEach((p) => {
+        const a = conf.av[p[P.n]];
+        const c = el('div', 'cartao');
+        c.append(el('b', null, p[P.n] + ' · ' + p[P.nome]));
+        c.append(el('p', 'suave', linhaDoModulo(p) + ' · ' + a.motivo + (a.texto ? ': ' + a.texto : '')));
+        const ft = fotoDe(p[P.n]);
+        if (ft) { const fs = el('div', 'fotos'); const i = el('img'); i.src = ft; i.alt = ''; fs.append(i); c.append(fs); }
+        c.addEventListener('click', () => avariar(p));
+        m.append(c);
+      });
+    }
+    const re = el('button', 'link', IkoIdioma.t('Recomeçar esta conferência'));
+    re.style.marginTop = '18px';
+    re.addEventListener('click', () => confirmar(IkoIdioma.t('Recomeçar a conferência?'),
+      IkoIdioma.t('As peças conferidas e as avariadas de %{momento} voltam para a lista.', { momento: nomeDoMomento(momento) }),
+      IkoIdioma.t('Recomeçar'), () => {
+        Object.keys(conf.av).forEach((n) => guardado.tirar('foto.' + chave() + '.' + n));
+        conf = { ok: {}, av: {}, inicio: null, fim: null };
+        gravarConf();
+        resposta = null;
+        irPara('conferir');
+      }));
+    m.append(re);
+  }
+
+  // ------------------------------------------------------------ o arquivo da obra
+  $('#arquivo').addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = async () => {
+      const achado = String(r.result || '').match(/obra=([A-Za-z0-9_-]+)/);
+      if (!achado) { aviso = IkoIdioma.t('Este arquivo não é o arquivo da obra.'); desenhar(); return; }
+      await abrirLista(achado[1]);
+    };
+    r.readAsText(f);
+  });
+
+  async function abrirLista(comprimido) {
+    try {
+      aviso = null;
+      const d = receber(await abrirComprimido(comprimido));
+      escolher(d);
+      irPara('obra');
+      return true;
+    } catch (e) {
+      aviso = typeof DecompressionStream === 'undefined'
+        ? IkoIdioma.t('Este navegador é antigo para a conferência: atualize o navegador do celular e abra o link de novo.')
+        : IkoIdioma.t('O link da obra veio cortado. Peça à marcenaria para mandar de novo (ou o arquivo da obra).');
+      obra = null;
+      irPara('inicio');
+      return false;
+    }
+  }
+
+  // ------------------------------------------------------------ o começo: o link, a etiqueta ou a obra guardada
+  async function comecar() {
+    const hash = decodeURIComponent(location.hash.replace(/^#/, ''));
+    const doLink = hash.match(/^obra=([A-Za-z0-9_-]+)/);
+    if (doLink) {
+      // (a lista sai do endereço: fica só neste aparelho)
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* nada */ }
+      await abrirLista(doLink[1]);
+      return;
+    }
+    if (PAG.obra && !hash) {
+      if (await abrirLista(PAG.obra)) return;
+    }
+    const atual = guardado.ler('atual', null);
+    const etiqueta = hash.toUpperCase().match(DA_ETIQUETA);
+    if (etiqueta) {
+      // a etiqueta lida pela câmera do celular (fora da página): que peça é
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* nada */ }
+      const d = daObra(etiqueta[1]);
+      if (!d) {
+        aviso = IkoIdioma.t('Esta é a peça %{n} da obra %{codigo}. Para conferir, abra antes o link da obra que a marcenaria mandou.',
+          { n: Number(etiqueta[3]), codigo: etiqueta[1] });
+        irPara('inicio');
+        return;
+      }
+      escolher(d);
+      abrirConf('qual');
+      bipar(etiqueta[0]);
+      momento = null;
+      irPara('obra');
+      return;
+    }
+    const d = atual ? daObra(atual) : null;
+    if (d) { escolher(d); irPara('obra'); } else irPara('inicio');
+  }
+  window.addEventListener('hashchange', comecar);
+  if (location.protocol === 'https:' && 'serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => { /* a página funciona sem */ });
+  }
+  comecar();
+})();
+</script>
 </body>
 </html>
