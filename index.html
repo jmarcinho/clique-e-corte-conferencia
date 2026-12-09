@@ -17,6 +17,18 @@
   CNC); fica guardada neste aparelho (localStorage, cc.*) e nada sai dele —
   só o resumo do fim, que quem confere manda pelo WhatsApp.
 
+  OS MÓDULOS MONTADOS (o pedido nº 573 — a etapa 2: a PROPOSTA, Os três
+  jeitos de sair da fábrica e A montagem parcial e a carga dividida). Com
+  algum módulo de caixa montada ou montado (o jeito dele vem nos dados),
+  o momento Montar na fábrica (a bancada: cada peça entra no módulo ou na
+  gaveta dela; a unidade só fecha completa; as soltas ficam para o
+  caminhão); no caminhão e na obra, o módulo e a gaveta fechados são uma
+  bipada só (a etiqueta deles, K7Q2-2-M3G2), e o que não passou pela
+  bancada pergunta como vai. A carga dividida, decidida na hora: cada carga
+  se fecha (guarda o que foi nela, sem o alarme) e a última confere tudo.
+  O resumo da bancada e o do caminhão levam o link do que foi feito
+  (#conf=…), para o celular seguinte (o do caminhão, o da obra).
+
   Fora do SketchUp: sem a ponte e sem a base.css (as cores da base copiadas
   aqui, os cantos de 2px). Os textos pelo IkoIdioma.t desta página; as
   traduções chegam no window.IKO_PAGINA.textos (o plugin põe no lugar
@@ -138,8 +150,15 @@
   .folha .linha-botoes { margin-top: 14px; }
   .erro-txt { color: var(--erro); font-size: 14px; margin-top: 6px; }
   .escondido { display: none !important; }
+  /* (o nº 573) a bancada, as unidades e as cargas */
+  .falta .carga { margin-left: auto; padding: 2px 10px; border-radius: 2px; background: var(--acento-claro); color: var(--acento);
+                  font-size: 14px; font-weight: 700; }
+  .resposta .faltam { margin-top: 8px; border-top: 1px solid var(--linha); }
+  .resposta .faltam .peca { min-height: 34px; padding: 4px 0; font-size: 14px; }
+  .peca .estado.no { color: var(--suave); }
+  .peca.unidade .num { color: var(--acento); }
 </style>
-<script>window.IKO_PAGINA = {"textos":{"en":{"Este link é da versão %{v} da obra; o aparelho já tem a versão %{atual}, que vale.":"This link is version %{v} of the job; the device already has version %{atual}, which is the valid one.","O aparelho está sem espaço para guardar a obra: a conferência vale só enquanto esta página estiver aberta.":"The device has no space to keep the job: the check only lasts while this page is open.","chapa %{c} de %{t}, a %{o}ª do corte":"sheet %{c} of %{t}, cut no. %{o}","chapa %{c} de %{t}":"sheet %{c} of %{t}","Lista nova: versão %{v}":"New list: version %{v}","As peças conferidas na versão %{de} continuam conferidas; as que mudaram voltaram para a lista.":"The parts checked in version %{de} stay checked; the ones that changed went back to the list.","O aparelho está sem espaço":"The device is out of space","A conferência não ficou guardada: não feche esta página até terminar.":"The check was not saved: do not close this page until you finish.","Não é uma etiqueta da conferência":"Not a check label","Leia o QR da etiqueta da peça.":"Read the QR on the part label.","É de outra obra":"It is from another job","Peça %{n} da obra %{codigo} (%{projeto}).":"Part %{n} of job %{codigo} (%{projeto}).","Peça %{n} da obra %{codigo}.":"Part %{n} of job %{codigo}.","Separe: não vai neste caminhão.":"Set it aside: it does not go on this truck.","Separe: não é desta obra.":"Set it aside: it is not from this job.","Etiqueta mais nova que a lista":"Label newer than the list","A etiqueta é da versão %{v}; esta lista é da versão %{atual}. Peça à marcenaria o link novo da obra.":"The label is from version %{v}; this list is version %{atual}. Ask the workshop for the new job link.","Não é desta lista":"Not from this list","Peça %{n} da versão %{v}: o módulo dela não está nesta lista.":"Part %{n} of version %{v}: its cabinet is not on this list.","Etiqueta antiga":"Old label","A peça %{n} mudou depois desta etiqueta (versão %{v}). Imprima a etiqueta nova e confira a peça.":"Part %{n} changed after this label (version %{v}). Print the new label and check the part.","Não é desta obra":"Not from this job","O número %{n} não está na lista: confira o número digitado.":"Number %{n} is not on the list: check the number typed.","Avariada às %{h}":"Damaged at %{h}","Já conferida às %{h}":"Already checked at %{h}","Não conta duas vezes.":"It does not count twice.","Conferida":"Checked","Etiqueta da versão %{v}: a peça não mudou, vale.":"Label from version %{v}: the part did not change, it counts.","Este navegador não abre a câmera aqui. Use a pistola ou o Digitar nº.":"This browser does not open the camera here. Use the scanner gun or Type no.","A câmera não abriu (o navegador precisa da permissão). Use a pistola ou o Digitar nº.":"The camera did not open (the browser needs permission). Use the scanner gun or Type no.","Sem lanterna":"No flashlight","Este aparelho não acende a lanterna pela página.":"This device does not turn on the flashlight from the page.","Digitar o número da peça":"Type the part number","O número grande da etiqueta (ou o código inteiro, como K7Q2-2-45).":"The big number on the label (or the whole code, like K7Q2-2-45).","Conferir":"Check","Cancelar":"Cancel","Quem confere?":"Who is checking?","O nome vai no resumo do fim. Fica guardado neste aparelho.":"The name goes in the final summary. It stays saved on this device.","Continuar":"Continue","Lascou":"Chipped","Riscou":"Scratched","Medida errada":"Wrong size","Furação errada":"Wrong drilling","Fita soltando":"Edge band coming off","Outro":"Other","Peça %{n} avariada":"Part %{n} damaged","O que aconteceu":"What happened","Mais alguma coisa (opcional)":"Anything else (optional)","Trocar a foto":"Change the photo","Tirar a foto":"Take the photo","Não está avariada":"Not damaged","Guardar":"Save","Escolha o que aconteceu.":"Choose what happened.","Avariada: %{motivo}":"Damaged: %{motivo}","Vai para as pendências do resumo.":"It goes to the pending list of the summary.","Peça %{n}":"Part %{n}","Conferir sem bipar":"Check without scanning","Desfazer a conferida":"Undo the check","Ver a avaria":"See the damage","Avariada":"Damaged","Fechar":"Close","Carregar o caminhão":"Load the truck","Chegou na obra":"Arrived at the site","Que peça é esta?":"Which part is this?","Conferência de peças: %{projeto} (obra %{codigo}, versão %{v})":"Parts check: %{projeto} (job %{codigo}, version %{v})","por %{nome}":"by %{nome}","Conferidas: %{ok} de %{total} peças":"Checked: %{ok} of %{total} parts","Faltam %{n}:":"Missing %{n}:","e mais %{n}":"and %{n} more","Avariada:":"Damaged:","Avariadas %{n}:":"Damaged %{n}:","Tudo conferido.":"All checked.","Voltar":"Back","Conferência de peças":"Parts check","Abra a obra":"Open the job","Toque no link da obra que a marcenaria mandou pelo WhatsApp, ou abra aqui o arquivo da obra.":"Tap the job link the workshop sent by WhatsApp, or open the job file here.","Abrir o arquivo da obra":"Open the job file","Obras neste aparelho":"Jobs on this device","obra %{codigo} · versão %{v}":"job %{codigo} · version %{v}","%{n} peças de %{m} módulos":"%{n} parts from %{m} cabinets","começar":"start","faltam %{n} de %{total}":"%{n} of %{total} missing","tudo conferido":"all checked","Quem confere: %{nome}":"Checked by: %{nome}","Outra obra":"Another job","obra %{codigo}":"job %{codigo}","faltam de %{total}":"missing of %{total}","falta nenhuma de %{total}":"none of %{total} missing","1 avariada (nas pendências)":"1 damaged (in the pending list)","%{n} avariadas (nas pendências)":"%{n} damaged (in the pending list)","Bipe a etiqueta: a página diz que peça é, de que módulo e onde vai. Nada é conferido aqui.":"Scan the label: the page tells which part it is, its cabinet and where it goes. Nothing is checked here.","Lanterna":"Flashlight","Digitar nº":"Type no.","Terminar":"Finish","Os módulos":"The cabinets","tudo":"all","avariada":"damaged","Não feche o caminhão":"Do not close the truck","Faltam peças na obra":"Parts missing at the site","Falta 1 peça de %{total}.":"1 part of %{total} is missing.","Faltam %{n} peças de %{total}.":"%{n} parts of %{total} are missing.","Tudo conferido":"All checked","%{total} peças, às %{h}":"%{total} parts, at %{h}","1 avariada: está nas pendências do resumo.":"1 damaged: it is in the pending list of the summary.","%{n} avariadas: estão nas pendências do resumo.":"%{n} damaged: they are in the pending list of the summary.","Mandar o resumo à marcenaria":"Send the summary to the workshop","Voltar a conferir":"Back to checking","Onde procurar":"Where to look","a %{o}ª do corte":"cut no. %{o}","Pendências: as avariadas":"Pending: the damaged ones","Recomeçar esta conferência":"Start this check over","Recomeçar a conferência?":"Start the check over?","As peças conferidas e as avariadas de %{momento} voltam para a lista.":"The checked and the damaged parts of %{momento} go back to the list.","Recomeçar":"Start over","Este arquivo não é o arquivo da obra.":"This file is not the job file.","Este navegador é antigo para a conferência: atualize o navegador do celular e abra o link de novo.":"This browser is too old for the check: update the phone browser and open the link again.","O link da obra veio cortado. Peça à marcenaria para mandar de novo (ou o arquivo da obra).":"The job link came cut off. Ask the workshop to send it again (or the job file).","Esta é a peça %{n} da obra %{codigo}. Para conferir, abra antes o link da obra que a marcenaria mandou.":"This is part %{n} of job %{codigo}. To check it, first open the job link the workshop sent."},"es":{"Este link é da versão %{v} da obra; o aparelho já tem a versão %{atual}, que vale.":"Este enlace es de la versión %{v} de la obra; el aparato ya tiene la versión %{atual}, que es la que vale.","O aparelho está sem espaço para guardar a obra: a conferência vale só enquanto esta página estiver aberta.":"El aparato no tiene espacio para guardar la obra: la verificación vale solo mientras esta página esté abierta.","chapa %{c} de %{t}, a %{o}ª do corte":"tablero %{c} de %{t}, la %{o}ª del corte","chapa %{c} de %{t}":"tablero %{c} de %{t}","Lista nova: versão %{v}":"Lista nueva: versión %{v}","As peças conferidas na versão %{de} continuam conferidas; as que mudaram voltaram para a lista.":"Las piezas verificadas en la versión %{de} siguen verificadas; las que cambiaron volvieron a la lista.","O aparelho está sem espaço":"El aparato está sin espacio","A conferência não ficou guardada: não feche esta página até terminar.":"La verificación no quedó guardada: no cierre esta página hasta terminar.","Não é uma etiqueta da conferência":"No es una etiqueta de la verificación","Leia o QR da etiqueta da peça.":"Lea el QR de la etiqueta de la pieza.","É de outra obra":"Es de otra obra","Peça %{n} da obra %{codigo} (%{projeto}).":"Pieza %{n} de la obra %{codigo} (%{projeto}).","Peça %{n} da obra %{codigo}.":"Pieza %{n} de la obra %{codigo}.","Separe: não vai neste caminhão.":"Sepárela: no va en este camión.","Separe: não é desta obra.":"Sepárela: no es de esta obra.","Etiqueta mais nova que a lista":"Etiqueta más nueva que la lista","A etiqueta é da versão %{v}; esta lista é da versão %{atual}. Peça à marcenaria o link novo da obra.":"La etiqueta es de la versión %{v}; esta lista es de la versión %{atual}. Pida a la carpintería el enlace nuevo de la obra.","Não é desta lista":"No es de esta lista","Peça %{n} da versão %{v}: o módulo dela não está nesta lista.":"Pieza %{n} de la versión %{v}: su módulo no está en esta lista.","Etiqueta antiga":"Etiqueta antigua","A peça %{n} mudou depois desta etiqueta (versão %{v}). Imprima a etiqueta nova e confira a peça.":"La pieza %{n} cambió después de esta etiqueta (versión %{v}). Imprima la etiqueta nueva y verifique la pieza.","Não é desta obra":"No es de esta obra","O número %{n} não está na lista: confira o número digitado.":"El número %{n} no está en la lista: revise el número escrito.","Avariada às %{h}":"Dañada a las %{h}","Já conferida às %{h}":"Ya verificada a las %{h}","Não conta duas vezes.":"No cuenta dos veces.","Conferida":"Verificada","Etiqueta da versão %{v}: a peça não mudou, vale.":"Etiqueta de la versión %{v}: la pieza no cambió, vale.","Este navegador não abre a câmera aqui. Use a pistola ou o Digitar nº.":"Este navegador no abre la cámara aquí. Use la pistola o Escribir nº.","A câmera não abriu (o navegador precisa da permissão). Use a pistola ou o Digitar nº.":"La cámara no abrió (el navegador necesita el permiso). Use la pistola o Escribir nº.","Sem lanterna":"Sin linterna","Este aparelho não acende a lanterna pela página.":"Este aparato no enciende la linterna desde la página.","Digitar o número da peça":"Escribir el número de la pieza","O número grande da etiqueta (ou o código inteiro, como K7Q2-2-45).":"El número grande de la etiqueta (o el código entero, como K7Q2-2-45).","Conferir":"Verificar","Cancelar":"Cancelar","Quem confere?":"¿Quién verifica?","O nome vai no resumo do fim. Fica guardado neste aparelho.":"El nombre va en el resumen del final. Queda guardado en este aparato.","Continuar":"Continuar","Lascou":"Astillada","Riscou":"Rayada","Medida errada":"Medida errada","Furação errada":"Perforación errada","Fita soltando":"Canto despegándose","Outro":"Otro","Peça %{n} avariada":"Pieza %{n} dañada","O que aconteceu":"Qué pasó","Mais alguma coisa (opcional)":"Algo más (opcional)","Trocar a foto":"Cambiar la foto","Tirar a foto":"Sacar la foto","Não está avariada":"No está dañada","Guardar":"Guardar","Escolha o que aconteceu.":"Elija lo que pasó.","Avariada: %{motivo}":"Dañada: %{motivo}","Vai para as pendências do resumo.":"Va a los pendientes del resumen.","Peça %{n}":"Pieza %{n}","Conferir sem bipar":"Verificar sin leer","Desfazer a conferida":"Deshacer la verificada","Ver a avaria":"Ver el daño","Avariada":"Dañada","Fechar":"Cerrar","Carregar o caminhão":"Cargar el camión","Chegou na obra":"Llegó a la obra","Que peça é esta?":"¿Qué pieza es esta?","Conferência de peças: %{projeto} (obra %{codigo}, versão %{v})":"Verificación de piezas: %{projeto} (obra %{codigo}, versión %{v})","por %{nome}":"por %{nome}","Conferidas: %{ok} de %{total} peças":"Verificadas: %{ok} de %{total} piezas","Faltam %{n}:":"Faltan %{n}:","e mais %{n}":"y %{n} más","Avariada:":"Dañada:","Avariadas %{n}:":"Dañadas %{n}:","Tudo conferido.":"Todo verificado.","Voltar":"Volver","Conferência de peças":"Verificación de piezas","Abra a obra":"Abra la obra","Toque no link da obra que a marcenaria mandou pelo WhatsApp, ou abra aqui o arquivo da obra.":"Toque el enlace de la obra que la carpintería mandó por WhatsApp, o abra aquí el archivo de la obra.","Abrir o arquivo da obra":"Abrir el archivo de la obra","Obras neste aparelho":"Obras en este aparato","obra %{codigo} · versão %{v}":"obra %{codigo} · versión %{v}","%{n} peças de %{m} módulos":"%{n} piezas de %{m} módulos","começar":"empezar","faltam %{n} de %{total}":"faltan %{n} de %{total}","tudo conferido":"todo verificado","Quem confere: %{nome}":"Verifica: %{nome}","Outra obra":"Otra obra","obra %{codigo}":"obra %{codigo}","faltam de %{total}":"faltan de %{total}","falta nenhuma de %{total}":"no falta ninguna de %{total}","1 avariada (nas pendências)":"1 dañada (en los pendientes)","%{n} avariadas (nas pendências)":"%{n} dañadas (en los pendientes)","Bipe a etiqueta: a página diz que peça é, de que módulo e onde vai. Nada é conferido aqui.":"Lea la etiqueta: la página dice qué pieza es, de qué módulo y dónde va. Aquí no se verifica nada.","Lanterna":"Linterna","Digitar nº":"Escribir nº","Terminar":"Terminar","Os módulos":"Los módulos","tudo":"todo","avariada":"dañada","Não feche o caminhão":"No cierre el camión","Faltam peças na obra":"Faltan piezas en la obra","Falta 1 peça de %{total}.":"Falta 1 pieza de %{total}.","Faltam %{n} peças de %{total}.":"Faltan %{n} piezas de %{total}.","Tudo conferido":"Todo verificado","%{total} peças, às %{h}":"%{total} piezas, a las %{h}","1 avariada: está nas pendências do resumo.":"1 dañada: está en los pendientes del resumen.","%{n} avariadas: estão nas pendências do resumo.":"%{n} dañadas: están en los pendientes del resumen.","Mandar o resumo à marcenaria":"Mandar el resumen a la carpintería","Voltar a conferir":"Volver a verificar","Onde procurar":"Dónde buscar","a %{o}ª do corte":"la %{o}ª del corte","Pendências: as avariadas":"Pendientes: las dañadas","Recomeçar esta conferência":"Recomenzar esta verificación","Recomeçar a conferência?":"¿Recomenzar la verificación?","As peças conferidas e as avariadas de %{momento} voltam para a lista.":"Las piezas verificadas y las dañadas de %{momento} vuelven a la lista.","Recomeçar":"Recomenzar","Este arquivo não é o arquivo da obra.":"Este archivo no es el archivo de la obra.","Este navegador é antigo para a conferência: atualize o navegador do celular e abra o link de novo.":"Este navegador es antiguo para la verificación: actualice el navegador del celular y abra el enlace de nuevo.","O link da obra veio cortado. Peça à marcenaria para mandar de novo (ou o arquivo da obra).":"El enlace de la obra llegó cortado. Pida a la carpintería que lo mande de nuevo (o el archivo de la obra).","Esta é a peça %{n} da obra %{codigo}. Para conferir, abra antes o link da obra que a marcenaria mandou.":"Esta es la pieza %{n} de la obra %{codigo}. Para verificar, abra antes el enlace de la obra que mandó la carpintería."}},"marca":"Clique e Corte"};</script>
+<script>window.IKO_PAGINA = {"textos":{"en":{"Este link é da versão %{v} da obra; o aparelho já tem a versão %{atual}, que vale.":"This link is version %{v} of the job; the device already has version %{atual}, which is the valid one.","O aparelho está sem espaço para guardar a obra: a conferência vale só enquanto esta página estiver aberta.":"The device has no space to keep the job: the check only lasts while this page is open.","chapa %{c} de %{t}, a %{o}ª do corte":"sheet %{c} of %{t}, cut no. %{o}","chapa %{c} de %{t}":"sheet %{c} of %{t}","montado":"assembled","caixa montada":"assembled box","em peças":"in parts","%{m} · gaveta %{k}":"%{m} · drawer %{k}","%{m} · gaveta %{k} de %{t}":"%{m} · drawer %{k} of %{t}","O %{m} sai em peças":"%{m} leaves in parts","Não passa pela bancada: a peça se confere no Carregar o caminhão.":"It does not go through the bench: the part is checked in Load the truck.","Já entrou às %{h}":"Already went in at %{h}","Não conta duas vezes.":"It does not count twice.","É do %{m}, não do %{aberto}":"It belongs to %{m}, not %{aberto}","Separe: não entra no módulo aberto. Para montar o %{m}, bipe a etiqueta dele.":"Set it aside: it does not go in the open cabinet. To assemble %{m}, scan its label.","Vai solta":"Goes loose","Não entra":"Does not go in","O %{m} já está fechado: a peça vai solta no caminhão.":"%{m} is already closed: the part goes loose on the truck.","O que leva esta peça no %{m} já está completo ou fechado.":"What takes this part in %{m} is already complete or closed.","Vai dentro: %{u}":"Goes inside: %{u}","Entrou: %{u}":"Went in: %{u}","Etiqueta da versão %{v}: a peça não mudou, vale.":"Label from version %{v}: the part did not change, it counts.","A solta bipada na bancada vai dentro do módulo.":"The loose part scanned at the bench goes inside the cabinet.","A gaveta %{k} vai dentro do %{m}":"Drawer %{k} goes inside %{m}","No caminhão, ela vai com o módulo.":"On the truck, it goes with the cabinet.","Gaveta fechada às %{h}":"Drawer closed at %{h}","Módulo fechado às %{h}":"Cabinet closed at %{h}","Vai dentro do %{m}.":"Goes inside %{m}.","Montando: %{u}":"Assembling: %{u}","Bipe cada peça ao pegar para montar.":"Scan each part as you pick it up to assemble.","Completa: bipe a etiqueta de novo para fechar.":"Complete: scan the label again to close.","Não feche: falta 1 peça":"Do not close: 1 part missing","Não feche: faltam %{n} peças":"Do not close: %{n} parts missing","1 solta":"1 loose","%{n} soltas":"%{n} loose","1 gaveta à parte":"1 drawer separate","%{n} gavetas à parte":"%{n} drawers separate","Gaveta fechada: %{u}":"Drawer closed: %{u}","Módulo fechado: %{u}":"Cabinet closed: %{u}","No caminhão, à parte: %{lista}.":"On the truck, separate: %{lista}.","Abrir de novo: %{u}?":"Open again: %{u}?","As peças que entraram continuam nela; ela fecha de novo completa.":"The parts that went in stay in it; it closes again when complete.","Abrir":"Open","Etiqueta já bipada às %{h}":"Label already scanned at %{h}","Está dentro do %{m}":"It is inside %{m}","A gaveta vai com o módulo: bipe a etiqueta dele.":"The drawer goes with the cabinet: scan its label.","Vai em peças":"Goes in parts","Bipe as peças uma a uma.":"Scan the parts one by one.","Conferido: %{u}":"Checked: %{u}","1 peça dentro":"1 part inside","%{n} peças dentro":"%{n} parts inside","na bancada às %{h}":"on the bench at %{h}","sem conferir as peças":"parts not checked","Como a gaveta %{k} do %{m} vai?":"How is drawer %{k} of %{m} going?","Como o %{m} vai?":"How is %{m} going?","Não passou pela bancada (o Montar na fábrica): as peças de dentro contam sem conferir uma a uma, e o resumo diz isso.":"It did not go through the bench (Assemble in the workshop): the parts inside count without checking one by one, and the summary says so.","Montada":"Assembled","Em peças":"In parts","Caixa montada":"Assembled box","Montado":"Assembled","Cancelar":"Cancel","Na bancada: %{u}":"On the bench: %{u}","Vai solta do módulo (%{jeito})":"Goes loose from the cabinet (%{jeito})","Saiu na carga %{n}":"Left in load %{n}","Carga dividida?":"Split load?","O que já foi bipado é a carga 1. Feche cada carga quando ela chegar; na última, a conferência completa.":"What has been scanned is load 1. Close each load when it arrives; on the last one, the full check.","O que já foi bipado é a carga 1. Feche cada carga quando ela sair; na última, a conferência completa.":"What has been scanned is load 1. Close each load when it leaves; on the last one, the full check.","Dividir":"Split","Fechar a carga %{n}":"Close load %{n}","A página guarda o que foi nesta carga. Na última, a conferência completa.":"The page keeps what went in this load. On the last one, the full check.","É a última carga":"It is the last load","Vem outra carga":"Another load is coming","O link da conferência veio cortado: peça para mandar de novo.":"The check link came cut off: ask for it to be sent again.","Abra antes o link da obra %{codigo} que a marcenaria mandou; depois, este link de novo.":"First open the link of job %{codigo} the workshop sent; then this link again.","Este link é da versão %{v} da obra; este celular tem a versão %{atual}. Peça o link novo.":"This link is from version %{v} of the job; this phone has version %{atual}. Ask for the new link.","Recebido: %{momento}, de %{quem} (%{data}).":"Received: %{momento}, from %{quem} (%{data}).","Lista nova: versão %{v}":"New list: version %{v}","As peças conferidas na versão %{de} continuam conferidas; as que mudaram voltaram para a lista.":"The parts checked in version %{de} stay checked; the ones that changed went back to the list.","O aparelho está sem espaço":"The device is out of space","A conferência não ficou guardada: não feche esta página até terminar.":"The check was not saved: do not close this page until you finish.","Não é uma etiqueta da conferência":"Not a check label","Leia o QR da etiqueta da peça.":"Read the QR on the part label.","É de outra obra":"It is from another job","Peça %{n} da obra %{codigo} (%{projeto}).":"Part %{n} of job %{codigo} (%{projeto}).","Peça %{n} da obra %{codigo}.":"Part %{n} of job %{codigo}.","Separe: não vai neste caminhão.":"Set it aside: it does not go on this truck.","Separe: não é desta obra.":"Set it aside: it is not from this job.","Etiqueta mais nova que a lista":"Label newer than the list","A etiqueta é da versão %{v}; esta lista é da versão %{atual}. Peça à marcenaria o link novo da obra.":"The label is from version %{v}; this list is version %{atual}. Ask the workshop for the new job link.","Não é desta lista":"Not from this list","Peça %{n} da versão %{v}: o módulo dela não está nesta lista.":"Part %{n} of version %{v}: its cabinet is not on this list.","Etiqueta antiga":"Old label","A peça %{n} mudou depois desta etiqueta (versão %{v}). Imprima a etiqueta nova e confira a peça.":"Part %{n} changed after this label (version %{v}). Print the new label and check the part.","Não é desta obra":"Not from this job","O número %{n} não está na lista: confira o número digitado.":"Number %{n} is not on the list: check the number typed.","Avariada às %{h}":"Damaged at %{h}","Já conferida às %{h}":"Already checked at %{h}","Está dentro: %{u}":"It is inside: %{u}","Já foi com a etiqueta dele, às %{h}.":"Already went with its label, at %{h}.","Bipe a etiqueta do módulo (ou da gaveta): ela vai dentro.":"Scan the cabinet (or drawer) label: the part goes inside.","Conferida":"Checked","Etiqueta de módulo da obra %{codigo}.":"Cabinet label of job %{codigo}.","O módulo %{m} não está nesta lista.":"Cabinet %{m} is not on this list.","O %{m} mudou depois desta etiqueta (versão %{v}). Imprima a etiqueta nova.":"%{m} changed after this label (version %{v}). Print the new label.","Esta gaveta não sai montada":"This drawer does not leave assembled","Confira as peças uma a uma.":"Check the parts one by one.","Este navegador não abre a câmera aqui. Use a pistola ou o Digitar nº.":"This browser does not open the camera here. Use the scanner gun or Type no.","A câmera não abriu (o navegador precisa da permissão). Use a pistola ou o Digitar nº.":"The camera did not open (the browser needs permission). Use the scanner gun or Type no.","Sem lanterna":"No flashlight","Este aparelho não acende a lanterna pela página.":"This device does not turn on the flashlight from the page.","Digitar o número da peça":"Type the part number","O número grande da etiqueta (ou o código inteiro, como K7Q2-2-45).":"The big number on the label (or the whole code, like K7Q2-2-45).","Conferir":"Check","Quem confere?":"Who is checking?","O nome vai no resumo do fim. Fica guardado neste aparelho.":"The name goes in the final summary. It stays saved on this device.","Continuar":"Continue","Lascou":"Chipped","Riscou":"Scratched","Medida errada":"Wrong size","Furação errada":"Wrong drilling","Fita soltando":"Edge band coming off","Outro":"Other","Peça %{n} avariada":"Part %{n} damaged","O que aconteceu":"What happened","Mais alguma coisa (opcional)":"Anything else (optional)","Trocar a foto":"Change the photo","Tirar a foto":"Take the photo","Não está avariada":"Not damaged","Guardar":"Save","Escolha o que aconteceu.":"Choose what happened.","Avariada: %{motivo}":"Damaged: %{motivo}","Vai para as pendências do resumo.":"It goes to the pending list of the summary.","Peça %{n}":"Part %{n}","Conferir sem bipar":"Check without scanning","Tirar: %{u}":"Remove: %{u}","Desfazer a conferida":"Undo the check","Ver a avaria":"See the damage","Avariada":"Damaged","Fechar":"Close","a etiqueta: %{n} peças dentro":"the label: %{n} parts inside","Os módulos e as gavetas":"The cabinets and the drawers","gaveta montada":"assembled drawer","na bancada agora":"on the bench now","vai dentro do %{m}":"goes inside %{m}","faltam %{n} de %{total}":"%{n} of %{total} missing","pronta para fechar":"ready to close","avariada":"damaged","vai solta":"goes loose","Abrir de novo":"Open again","Fechar: %{u}":"Close: %{u}","Montar agora":"Assemble now","Montar na fábrica":"Assemble in the workshop","Carregar o caminhão":"Load the truck","Chegou na obra":"Arrived at the site","Que peça é esta?":"Which part is this?","Conferência de peças: %{projeto} (obra %{codigo}, versão %{v})":"Parts check: %{projeto} (job %{codigo}, version %{v})","por %{nome}":"by %{nome}","Fechados: %{n} de %{total} (módulos e gavetas)":"Closed: %{n} of %{total} (cabinets and drawers)","1 peça":"1 part","%{n} peças":"%{n} parts","Por fechar %{n}:":"To close %{n}:","faltam %{n}":"%{n} missing","pronta, sem fechar":"ready, not closed","Avariada:":"Damaged:","Avariadas %{n}:":"Damaged %{n}:","carga %{n}":"load %{n}","Saíram na carga %{n} e não chegaram:":"Left in load %{n} and did not arrive:","Ficam para as próximas cargas: %{n} peças":"Left for the next loads: %{n} parts","Carga %{n}: 1 peça":"Load %{n}: 1 part","Carga %{n}: %{p} peças":"Load %{n}: %{p} parts","1 montado (módulo ou gaveta)":"1 assembled (cabinet or drawer)","%{u} montados (módulos e gavetas)":"%{u} assembled (cabinets and drawers)","montada, sem conferir as peças":"assembled, parts not checked","%{jeito}, sem conferir as peças":"%{jeito}, parts not checked","Conferidas: %{ok} de %{total} peças":"Checked: %{ok} of %{total} parts","Montados, numa bipada: %{n}":"Assembled, in one scan: %{n}","Faltam %{n}:":"Missing %{n}:","e mais %{n}":"and %{n} more","Tudo conferido.":"All checked.","Para o celular do caminhão (o que a bancada fechou):":"For the truck phone (what the bench closed):","Para o celular da obra (o que saiu em cada carga):":"For the site phone (what left in each load):","Voltar":"Back","Conferência de peças":"Parts check","Abra a obra":"Open the job","Toque no link da obra que a marcenaria mandou pelo WhatsApp, ou abra aqui o arquivo da obra.":"Tap the job link the workshop sent by WhatsApp, or open the job file here.","Abrir o arquivo da obra":"Open the job file","Obras neste aparelho":"Jobs on this device","obra %{codigo} · versão %{v}":"job %{codigo} · version %{v}","%{n} peças de %{m} módulos":"%{n} parts from %{m} cabinets","começar":"start","tudo conferido":"all checked","Quem confere: %{nome}":"Checked by: %{nome}","Outra obra":"Another job","obra %{codigo}":"job %{codigo}","por fechar de %{total} (módulos e gavetas)":"to close of %{total} (cabinets and drawers)","nenhum por fechar de %{total}":"none left to close of %{total}","faltam de %{total}":"missing of %{total}","falta nenhuma de %{total}":"none of %{total} missing","1 avariada (nas pendências)":"1 damaged (in the pending list)","%{n} avariadas (nas pendências)":"%{n} damaged (in the pending list)","Bipe a etiqueta: a página diz que peça é, de que módulo e onde vai. Nada é conferido aqui.":"Scan the label: the page tells which part it is, its cabinet and where it goes. Nothing is checked here.","Lanterna":"Flashlight","Digitar nº":"Type no.","Carga dividida":"Split load","Terminar":"Finish","Os módulos":"The cabinets","tudo":"all","Não feche o caminhão":"Do not close the truck","Faltam peças na obra":"Parts missing at the site","Falta 1 peça de %{total}.":"1 part of %{total} is missing.","Faltam %{n} peças de %{total}.":"%{n} parts of %{total} are missing.","Tudo conferido":"All checked","%{total} peças, às %{h}":"%{total} parts, at %{h}","1 avariada: está nas pendências do resumo.":"1 damaged: it is in the pending list of the summary.","%{n} avariadas: estão nas pendências do resumo.":"%{n} damaged: they are in the pending list of the summary.","Mandar o resumo à marcenaria":"Send the summary to the workshop","Voltar a conferir":"Back to checking","Onde procurar":"Where to look","Dentro: %{u} (bipe a etiqueta)":"Inside: %{u} (scan the label)","a %{o}ª do corte":"cut no. %{o}","Pendências: as avariadas":"Pending: the damaged ones","Recomeçar esta conferência":"Start this check over","Recomeçar a conferência?":"Start the check over?","As peças conferidas e as avariadas de %{momento} voltam para a lista.":"The checked and the damaged parts of %{momento} go back to the list.","Recomeçar":"Start over","Faltam fechar %{n}":"%{n} still to close","Tudo montado":"All assembled","O resumo leva o link do que a bancada fechou: aberto no celular do caminhão, o módulo fechado é uma bipada só.":"The summary carries the link of what the bench closed: opened on the truck phone, a closed cabinet is a single scan.","Por fechar":"To close","Carga %{n} fechada":"Load %{n} closed","Mandar o resumo da carga %{n}":"Send the summary of load %{n}","Começar a carga %{n}":"Start load %{n}","Este arquivo não é o arquivo da obra.":"This file is not the job file.","Este navegador é antigo para a conferência: atualize o navegador do celular e abra o link de novo.":"This browser is too old for the check: update the phone browser and open the link again.","O link da obra veio cortado. Peça à marcenaria para mandar de novo (ou o arquivo da obra).":"The job link came cut off. Ask the workshop to send it again (or the job file).","Esta é a etiqueta do módulo %{m} da obra %{codigo}. Para conferir, abra antes o link da obra que a marcenaria mandou.":"This is the label of cabinet %{m} of job %{codigo}. To check, first open the job link the workshop sent.","Esta é a peça %{n} da obra %{codigo}. Para conferir, abra antes o link da obra que a marcenaria mandou.":"This is part %{n} of job %{codigo}. To check it, first open the job link the workshop sent."},"es":{"Este link é da versão %{v} da obra; o aparelho já tem a versão %{atual}, que vale.":"Este enlace es de la versión %{v} de la obra; el aparato ya tiene la versión %{atual}, que es la que vale.","O aparelho está sem espaço para guardar a obra: a conferência vale só enquanto esta página estiver aberta.":"El aparato no tiene espacio para guardar la obra: la verificación vale solo mientras esta página esté abierta.","chapa %{c} de %{t}, a %{o}ª do corte":"tablero %{c} de %{t}, la %{o}ª del corte","chapa %{c} de %{t}":"tablero %{c} de %{t}","montado":"armado","caixa montada":"caja armada","em peças":"en piezas","%{m} · gaveta %{k}":"%{m} · cajón %{k}","%{m} · gaveta %{k} de %{t}":"%{m} · cajón %{k} de %{t}","O %{m} sai em peças":"El %{m} sale en piezas","Não passa pela bancada: a peça se confere no Carregar o caminhão.":"No pasa por el banco: la pieza se verifica en Cargar el camión.","Já entrou às %{h}":"Ya entró a las %{h}","Não conta duas vezes.":"No cuenta dos veces.","É do %{m}, não do %{aberto}":"Es del %{m}, no del %{aberto}","Separe: não entra no módulo aberto. Para montar o %{m}, bipe a etiqueta dele.":"Sepárela: no entra en el módulo abierto. Para armar el %{m}, escanee su etiqueta.","Vai solta":"Va suelta","Não entra":"No entra","O %{m} já está fechado: a peça vai solta no caminhão.":"El %{m} ya está cerrado: la pieza va suelta en el camión.","O que leva esta peça no %{m} já está completo ou fechado.":"Lo que lleva esta pieza en el %{m} ya está completo o cerrado.","Vai dentro: %{u}":"Va dentro: %{u}","Entrou: %{u}":"Entró: %{u}","Etiqueta da versão %{v}: a peça não mudou, vale.":"Etiqueta de la versión %{v}: la pieza no cambió, vale.","A solta bipada na bancada vai dentro do módulo.":"La pieza suelta escaneada en el banco va dentro del módulo.","A gaveta %{k} vai dentro do %{m}":"El cajón %{k} va dentro del %{m}","No caminhão, ela vai com o módulo.":"En el camión, va con el módulo.","Gaveta fechada às %{h}":"Cajón cerrado a las %{h}","Módulo fechado às %{h}":"Módulo cerrado a las %{h}","Vai dentro do %{m}.":"Va dentro del %{m}.","Montando: %{u}":"Armando: %{u}","Bipe cada peça ao pegar para montar.":"Escanee cada pieza al tomarla para armar.","Completa: bipe a etiqueta de novo para fechar.":"Completo: escanee la etiqueta de nuevo para cerrar.","Não feche: falta 1 peça":"No cierre: falta 1 pieza","Não feche: faltam %{n} peças":"No cierre: faltan %{n} piezas","1 solta":"1 suelta","%{n} soltas":"%{n} sueltas","1 gaveta à parte":"1 cajón aparte","%{n} gavetas à parte":"%{n} cajones aparte","Gaveta fechada: %{u}":"Cajón cerrado: %{u}","Módulo fechado: %{u}":"Módulo cerrado: %{u}","No caminhão, à parte: %{lista}.":"En el camión, aparte: %{lista}.","Abrir de novo: %{u}?":"¿Abrir de nuevo: %{u}?","As peças que entraram continuam nela; ela fecha de novo completa.":"Las piezas que entraron siguen en él; se cierra de nuevo completo.","Abrir":"Abrir","Etiqueta já bipada às %{h}":"Etiqueta ya escaneada a las %{h}","Está dentro do %{m}":"Está dentro del %{m}","A gaveta vai com o módulo: bipe a etiqueta dele.":"El cajón va con el módulo: escanee su etiqueta.","Vai em peças":"Va en piezas","Bipe as peças uma a uma.":"Escanee las piezas una por una.","Conferido: %{u}":"Verificado: %{u}","1 peça dentro":"1 pieza dentro","%{n} peças dentro":"%{n} piezas dentro","na bancada às %{h}":"en el banco a las %{h}","sem conferir as peças":"sin verificar las piezas","Como a gaveta %{k} do %{m} vai?":"¿Cómo va el cajón %{k} del %{m}?","Como o %{m} vai?":"¿Cómo va el %{m}?","Não passou pela bancada (o Montar na fábrica): as peças de dentro contam sem conferir uma a uma, e o resumo diz isso.":"No pasó por el banco (Armar en el taller): las piezas de dentro cuentan sin verificar una por una, y el resumen lo dice.","Montada":"Armado","Em peças":"En piezas","Caixa montada":"Caja armada","Montado":"Armado","Cancelar":"Cancelar","Na bancada: %{u}":"En el banco: %{u}","Vai solta do módulo (%{jeito})":"Va suelta del módulo (%{jeito})","Saiu na carga %{n}":"Salió en la carga %{n}","Carga dividida?":"¿Carga dividida?","O que já foi bipado é a carga 1. Feche cada carga quando ela chegar; na última, a conferência completa.":"Lo ya escaneado es la carga 1. Cierre cada carga cuando llegue; en la última, la verificación completa.","O que já foi bipado é a carga 1. Feche cada carga quando ela sair; na última, a conferência completa.":"Lo ya escaneado es la carga 1. Cierre cada carga cuando salga; en la última, la verificación completa.","Dividir":"Dividir","Fechar a carga %{n}":"Cerrar la carga %{n}","A página guarda o que foi nesta carga. Na última, a conferência completa.":"La página guarda lo que fue en esta carga. En la última, la verificación completa.","É a última carga":"Es la última carga","Vem outra carga":"Viene otra carga","O link da conferência veio cortado: peça para mandar de novo.":"El enlace de la verificación llegó cortado: pida que lo manden de nuevo.","Abra antes o link da obra %{codigo} que a marcenaria mandou; depois, este link de novo.":"Abra antes el enlace de la obra %{codigo} que mandó la carpintería; después, este enlace de nuevo.","Este link é da versão %{v} da obra; este celular tem a versão %{atual}. Peça o link novo.":"Este enlace es de la versión %{v} de la obra; este celular tiene la versión %{atual}. Pida el enlace nuevo.","Recebido: %{momento}, de %{quem} (%{data}).":"Recibido: %{momento}, de %{quem} (%{data}).","Lista nova: versão %{v}":"Lista nueva: versión %{v}","As peças conferidas na versão %{de} continuam conferidas; as que mudaram voltaram para a lista.":"Las piezas verificadas en la versión %{de} siguen verificadas; las que cambiaron volvieron a la lista.","O aparelho está sem espaço":"El aparato está sin espacio","A conferência não ficou guardada: não feche esta página até terminar.":"La verificación no quedó guardada: no cierre esta página hasta terminar.","Não é uma etiqueta da conferência":"No es una etiqueta de la verificación","Leia o QR da etiqueta da peça.":"Lea el QR de la etiqueta de la pieza.","É de outra obra":"Es de otra obra","Peça %{n} da obra %{codigo} (%{projeto}).":"Pieza %{n} de la obra %{codigo} (%{projeto}).","Peça %{n} da obra %{codigo}.":"Pieza %{n} de la obra %{codigo}.","Separe: não vai neste caminhão.":"Sepárela: no va en este camión.","Separe: não é desta obra.":"Sepárela: no es de esta obra.","Etiqueta mais nova que a lista":"Etiqueta más nueva que la lista","A etiqueta é da versão %{v}; esta lista é da versão %{atual}. Peça à marcenaria o link novo da obra.":"La etiqueta es de la versión %{v}; esta lista es de la versión %{atual}. Pida a la carpintería el enlace nuevo de la obra.","Não é desta lista":"No es de esta lista","Peça %{n} da versão %{v}: o módulo dela não está nesta lista.":"Pieza %{n} de la versión %{v}: su módulo no está en esta lista.","Etiqueta antiga":"Etiqueta antigua","A peça %{n} mudou depois desta etiqueta (versão %{v}). Imprima a etiqueta nova e confira a peça.":"La pieza %{n} cambió después de esta etiqueta (versión %{v}). Imprima la etiqueta nueva y verifique la pieza.","Não é desta obra":"No es de esta obra","O número %{n} não está na lista: confira o número digitado.":"El número %{n} no está en la lista: revise el número escrito.","Avariada às %{h}":"Dañada a las %{h}","Já conferida às %{h}":"Ya verificada a las %{h}","Está dentro: %{u}":"Está dentro: %{u}","Já foi com a etiqueta dele, às %{h}.":"Ya fue con su etiqueta, a las %{h}.","Bipe a etiqueta do módulo (ou da gaveta): ela vai dentro.":"Escanee la etiqueta del módulo (o del cajón): la pieza va dentro.","Conferida":"Verificada","Etiqueta de módulo da obra %{codigo}.":"Etiqueta de módulo de la obra %{codigo}.","O módulo %{m} não está nesta lista.":"El módulo %{m} no está en esta lista.","O %{m} mudou depois desta etiqueta (versão %{v}). Imprima a etiqueta nova.":"El %{m} cambió después de esta etiqueta (versión %{v}). Imprima la etiqueta nueva.","Esta gaveta não sai montada":"Este cajón no sale armado","Confira as peças uma a uma.":"Verifique las piezas una por una.","Este navegador não abre a câmera aqui. Use a pistola ou o Digitar nº.":"Este navegador no abre la cámara aquí. Use la pistola o Escribir nº.","A câmera não abriu (o navegador precisa da permissão). Use a pistola ou o Digitar nº.":"La cámara no abrió (el navegador necesita el permiso). Use la pistola o Escribir nº.","Sem lanterna":"Sin linterna","Este aparelho não acende a lanterna pela página.":"Este aparato no enciende la linterna desde la página.","Digitar o número da peça":"Escribir el número de la pieza","O número grande da etiqueta (ou o código inteiro, como K7Q2-2-45).":"El número grande de la etiqueta (o el código entero, como K7Q2-2-45).","Conferir":"Verificar","Quem confere?":"¿Quién verifica?","O nome vai no resumo do fim. Fica guardado neste aparelho.":"El nombre va en el resumen del final. Queda guardado en este aparato.","Continuar":"Continuar","Lascou":"Astillada","Riscou":"Rayada","Medida errada":"Medida errada","Furação errada":"Perforación errada","Fita soltando":"Canto despegándose","Outro":"Otro","Peça %{n} avariada":"Pieza %{n} dañada","O que aconteceu":"Qué pasó","Mais alguma coisa (opcional)":"Algo más (opcional)","Trocar a foto":"Cambiar la foto","Tirar a foto":"Sacar la foto","Não está avariada":"No está dañada","Guardar":"Guardar","Escolha o que aconteceu.":"Elija lo que pasó.","Avariada: %{motivo}":"Dañada: %{motivo}","Vai para as pendências do resumo.":"Va a los pendientes del resumen.","Peça %{n}":"Pieza %{n}","Conferir sem bipar":"Verificar sin leer","Tirar: %{u}":"Quitar: %{u}","Desfazer a conferida":"Deshacer la verificada","Ver a avaria":"Ver el daño","Avariada":"Dañada","Fechar":"Cerrar","a etiqueta: %{n} peças dentro":"la etiqueta: %{n} piezas dentro","Os módulos e as gavetas":"Los módulos y los cajones","gaveta montada":"cajón armado","na bancada agora":"en el banco ahora","vai dentro do %{m}":"va dentro del %{m}","faltam %{n} de %{total}":"faltan %{n} de %{total}","pronta para fechar":"listo para cerrar","avariada":"dañada","vai solta":"va suelta","Abrir de novo":"Abrir de nuevo","Fechar: %{u}":"Cerrar: %{u}","Montar agora":"Armar ahora","Montar na fábrica":"Armar en el taller","Carregar o caminhão":"Cargar el camión","Chegou na obra":"Llegó a la obra","Que peça é esta?":"¿Qué pieza es esta?","Conferência de peças: %{projeto} (obra %{codigo}, versão %{v})":"Verificación de piezas: %{projeto} (obra %{codigo}, versión %{v})","por %{nome}":"por %{nome}","Fechados: %{n} de %{total} (módulos e gavetas)":"Cerrados: %{n} de %{total} (módulos y cajones)","1 peça":"1 pieza","%{n} peças":"%{n} piezas","Por fechar %{n}:":"Por cerrar %{n}:","faltam %{n}":"faltan %{n}","pronta, sem fechar":"listo, sin cerrar","Avariada:":"Dañada:","Avariadas %{n}:":"Dañadas %{n}:","carga %{n}":"carga %{n}","Saíram na carga %{n} e não chegaram:":"Salieron en la carga %{n} y no llegaron:","Ficam para as próximas cargas: %{n} peças":"Quedan para las próximas cargas: %{n} piezas","Carga %{n}: 1 peça":"Carga %{n}: 1 pieza","Carga %{n}: %{p} peças":"Carga %{n}: %{p} piezas","1 montado (módulo ou gaveta)":"1 armado (módulo o cajón)","%{u} montados (módulos e gavetas)":"%{u} armados (módulos y cajones)","montada, sem conferir as peças":"armado, sin verificar las piezas","%{jeito}, sem conferir as peças":"%{jeito}, sin verificar las piezas","Conferidas: %{ok} de %{total} peças":"Verificadas: %{ok} de %{total} piezas","Montados, numa bipada: %{n}":"Armados, en un escaneo: %{n}","Faltam %{n}:":"Faltan %{n}:","e mais %{n}":"y %{n} más","Tudo conferido.":"Todo verificado.","Para o celular do caminhão (o que a bancada fechou):":"Para el celular del camión (lo que el banco cerró):","Para o celular da obra (o que saiu em cada carga):":"Para el celular de la obra (lo que salió en cada carga):","Voltar":"Volver","Conferência de peças":"Verificación de piezas","Abra a obra":"Abra la obra","Toque no link da obra que a marcenaria mandou pelo WhatsApp, ou abra aqui o arquivo da obra.":"Toque el enlace de la obra que la carpintería mandó por WhatsApp, o abra aquí el archivo de la obra.","Abrir o arquivo da obra":"Abrir el archivo de la obra","Obras neste aparelho":"Obras en este aparato","obra %{codigo} · versão %{v}":"obra %{codigo} · versión %{v}","%{n} peças de %{m} módulos":"%{n} piezas de %{m} módulos","começar":"empezar","tudo conferido":"todo verificado","Quem confere: %{nome}":"Verifica: %{nome}","Outra obra":"Otra obra","obra %{codigo}":"obra %{codigo}","por fechar de %{total} (módulos e gavetas)":"por cerrar de %{total} (módulos y cajones)","nenhum por fechar de %{total}":"ninguno por cerrar de %{total}","faltam de %{total}":"faltan de %{total}","falta nenhuma de %{total}":"no falta ninguna de %{total}","1 avariada (nas pendências)":"1 dañada (en los pendientes)","%{n} avariadas (nas pendências)":"%{n} dañadas (en los pendientes)","Bipe a etiqueta: a página diz que peça é, de que módulo e onde vai. Nada é conferido aqui.":"Lea la etiqueta: la página dice qué pieza es, de qué módulo y dónde va. Aquí no se verifica nada.","Lanterna":"Linterna","Digitar nº":"Escribir nº","Carga dividida":"Carga dividida","Terminar":"Terminar","Os módulos":"Los módulos","tudo":"todo","Não feche o caminhão":"No cierre el camión","Faltam peças na obra":"Faltan piezas en la obra","Falta 1 peça de %{total}.":"Falta 1 pieza de %{total}.","Faltam %{n} peças de %{total}.":"Faltan %{n} piezas de %{total}.","Tudo conferido":"Todo verificado","%{total} peças, às %{h}":"%{total} piezas, a las %{h}","1 avariada: está nas pendências do resumo.":"1 dañada: está en los pendientes del resumen.","%{n} avariadas: estão nas pendências do resumo.":"%{n} dañadas: están en los pendientes del resumen.","Mandar o resumo à marcenaria":"Mandar el resumen a la carpintería","Voltar a conferir":"Volver a verificar","Onde procurar":"Dónde buscar","Dentro: %{u} (bipe a etiqueta)":"Dentro: %{u} (escanee la etiqueta)","a %{o}ª do corte":"la %{o}ª del corte","Pendências: as avariadas":"Pendientes: las dañadas","Recomeçar esta conferência":"Recomenzar esta verificación","Recomeçar a conferência?":"¿Recomenzar la verificación?","As peças conferidas e as avariadas de %{momento} voltam para a lista.":"Las piezas verificadas y las dañadas de %{momento} vuelven a la lista.","Recomeçar":"Recomenzar","Faltam fechar %{n}":"Faltan cerrar %{n}","Tudo montado":"Todo armado","O resumo leva o link do que a bancada fechou: aberto no celular do caminhão, o módulo fechado é uma bipada só.":"El resumen lleva el enlace de lo que el banco cerró: abierto en el celular del camión, el módulo cerrado es un solo escaneo.","Por fechar":"Por cerrar","Carga %{n} fechada":"Carga %{n} cerrada","Mandar o resumo da carga %{n}":"Mandar el resumen de la carga %{n}","Começar a carga %{n}":"Empezar la carga %{n}","Este arquivo não é o arquivo da obra.":"Este archivo no es el archivo de la obra.","Este navegador é antigo para a conferência: atualize o navegador do celular e abra o link de novo.":"Este navegador es antiguo para la verificación: actualice el navegador del celular y abra el enlace de nuevo.","O link da obra veio cortado. Peça à marcenaria para mandar de novo (ou o arquivo da obra).":"El enlace de la obra llegó cortado. Pida a la carpintería que lo mande de nuevo (o el archivo de la obra).","Esta é a etiqueta do módulo %{m} da obra %{codigo}. Para conferir, abra antes o link da obra que a marcenaria mandou.":"Esta es la etiqueta del módulo %{m} de la obra %{codigo}. Para verificar, abra antes el enlace de la obra que mandó la carpintería.","Esta é a peça %{n} da obra %{codigo}. Para conferir, abra antes o link da obra que a marcenaria mandou.":"Esta es la pieza %{n} de la obra %{codigo}. Para verificar, abra antes el enlace de la obra que mandó la carpintería."}},"marca":"Clique e Corte","endereco":"https://o.cliqueecorte.com.br/"};</script>
 <script src="conferencia_qr.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
@@ -222,7 +241,7 @@
   }
 
   // Os dados do link ou do arquivo: o base64 do link (- e _) do JSON comprimido
-  async function abrirComprimido(txt) {
+  async function inflar(txt) {
     let b = String(txt || '').trim().replace(/-/g, '+').replace(/_/g, '/');
     b += '='.repeat((4 - (b.length % 4)) % 4);
     const bin = atob(b);
@@ -230,7 +249,10 @@
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     if (typeof DecompressionStream === 'undefined') throw new Error('sem DecompressionStream');
     const fluxo = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
-    const d = JSON.parse(await new Response(fluxo).text());
+    return JSON.parse(await new Response(fluxo).text());
+  }
+  async function abrirComprimido(txt) {
+    const d = await inflar(txt);
     if (!d || !d.obra || !Array.isArray(d.pecas)) throw new Error('sem a lista');
     return d;
   }
@@ -261,6 +283,8 @@
     conf = null;
     resposta = null;
     abertos = {};
+    indice = null;
+    cobre = {};
   }
 
   const daObra = (codigo) => guardado.ler('obra.' + codigo, null);
@@ -269,7 +293,7 @@
   const P = { n: 0, nome: 1, mod: 2, c: 3, l: 4, e: 5, mat: 6, chapa: 7, chapas: 8, ordem: 9 };
   const pecas = () => (obra ? obra.pecas : []);
   const pelaPosicao = (pos) => pecas()[pos - 1] || null;
-  const peloNumero = (n) => pecas().find((p) => p[P.n] === n) || null;
+  const peloNumero = (n) => indexar().num[n] || null;
   const modulo = (p) => (obra.modulos[p[P.mod]] || ['', '', '']);
   const medidas = (p) => num(p[P.c]) + ' × ' + num(p[P.l]) + ' × ' + num(p[P.e]) + ' mm';
   function linhaDoModulo(p) {
@@ -292,16 +316,498 @@
     return partes.join(' · ');
   }
 
+  // ------------------------------------------------------------ os módulos montados (o nº 573 — a etapa 2)
+  // Como cada módulo sai da fábrica (obra.modulos[i][3]: pecas, caixa ou
+  // montado; [4]: o lugar de cada gaveta, de cima para baixo) e a parte de
+  // cada peça (obra.partes: 0 a caixa, -1 a solta — a porta, a prateleira,
+  // a frente, o tamponamento —, k o corpo da gaveta k do módulo). As
+  // unidades: o módulo ('M03') e a gaveta montada da caixa montada
+  // ('M03G2'), cada uma com a sua etiqueta (K7Q2-2-M3G2). No Montar na
+  // fábrica (a bancada), cada peça entra numa unidade (em) e a unidade
+  // completa se fecha (fechados; a gaveta fechada que vai dentro do módulo:
+  // dentro); a peça igual (obra.tipos — a mesma impressão) vale em qualquer
+  // unidade do módulo que precise dela (as gavetas iguais). No caminhão e na
+  // obra, a unidade fechada é uma bipada só (un); a que não passou pela
+  // bancada pergunta como vai (como: as peças de dentro contam sem conferir
+  // uma a uma). A carga dividida: c e cu (a carga de cada peça e de cada
+  // unidade, sem ela a 1), cargas (as fechadas) e encerrada (a última)
+  const DA_UNIDADE = new RegExp('([' + LETRAS + ']{4})-(\\d{1,4})-M(\\d{1,4})(?:G(\\d{1,2}))?\\s*$');
+  const MONTADOS = ['caixa', 'montado'];
+  let indice = null;  // (as posições, os números e as unidades da obra aberta)
+  let cobre = {};     // (no caminhão e na obra: a unidade que leva cada peça)
+  let ultimaUnidade = null; // (a pistola que lê duas vezes: a mesma etiqueta em 1,5 s não conta)
+  const jeito = (i) => (obra.modulos[i] && obra.modulos[i][3]) || 'pecas';
+  const temMontagem = () => !!obra && obra.modulos.some((m) => MONTADOS.includes(m[3]));
+  const momentos = () => (temMontagem() ? ['montar'] : []).concat(MOMENTOS);
+  const unidade = (i, k) => obra.modulos[i][0] + (k ? 'G' + k : '');
+  function indexar() {
+    if (indice && indice.obra === obra) return indice;
+    const r = { obra: obra, pos: new Map(), num: {}, un: {}, dona: new Map(), soltas: {} };
+    if (!obra) return r;
+    obra.modulos.forEach((m, i) => {
+      if (!MONTADOS.includes(m[3])) return;
+      r.un[unidade(i, 0)] = { i: i, k: 0, pecas: [] };
+      if (m[3] === 'caixa') (m[4] || []).forEach((x, j) => { r.un[unidade(i, j + 1)] = { i: i, k: j + 1, pecas: [] }; });
+    });
+    pecas().forEach((p, x) => {
+      r.pos.set(p, x);
+      r.num[p[P.n]] = p;
+      const i = p[P.mod];
+      if (!MONTADOS.includes(jeito(i))) return;
+      const pt = jeito(i) === 'montado' ? 0 : Number((obra.partes || [])[x] || 0);
+      if (pt < 0) { (r.soltas[i] = r.soltas[i] || []).push(p); return; }
+      const u = r.un[unidade(i, pt)] ? unidade(i, pt) : unidade(i, 0);
+      r.un[u].pecas.push(p);
+      r.dona.set(p, u);
+    });
+    indice = r;
+    return r;
+  }
+  const deUnidade = (u) => indexar().un[u] || null;
+  const unidadesDo = (i) => Object.keys(indexar().un).filter((u) => deUnidade(u).i === i);
+  const tipo = (p) => String(obra.tipos ? obra.tipos[indexar().pos.get(p)] : p[P.n]);
+  const tipoDe = (n) => { const p = peloNumero(Number(n)); return p ? tipo(p) : ''; };
+  const nomeDoJeito = (j) => (j === 'montado' ? IkoIdioma.t('montado') : j === 'caixa' ? IkoIdioma.t('caixa montada') : IkoIdioma.t('em peças'));
+  // "M03" ou "M03 · gaveta 2"
+  function nomeCurto(u) {
+    const x = deUnidade(u);
+    if (!x) return String(u);
+    const cod = obra.modulos[x.i][0];
+    return x.k ? IkoIdioma.t('%{m} · gaveta %{k}', { m: cod, k: x.k }) : cod;
+  }
+  // "M03 · Gabinete pia" ou "M03 · gaveta 2 de 3 · a do meio"
+  function nomeDaUnidade(u) {
+    const x = deUnidade(u);
+    if (!x) return String(u);
+    const m = obra.modulos[x.i];
+    if (!x.k) return m[0] + ' · ' + m[1];
+    const lugar = (m[4] || [])[x.k - 1];
+    return IkoIdioma.t('%{m} · gaveta %{k} de %{t}', { m: m[0], k: x.k, t: (m[4] || []).length }) + (lugar ? ' · ' + lugar : '');
+  }
+
+  // A bancada (c: a conferência do Montar na fábrica). As peças que faltam
+  // na unidade: de cada tipo, as que ela ainda precisa — as dela que
+  // ninguém usou e, se a gaveta igual levou uma, as livres do mesmo tipo
+  function faltaNaUnidade(u, c) {
+    const x = deUnidade(u);
+    const em = ((c || conf) || {}).em || {};
+    if (!x) return [];
+    const quer = {};
+    x.pecas.forEach((p) => { (quer[tipo(p)] = quer[tipo(p)] || []).push(p); });
+    const tem = {};
+    Object.keys(em).forEach((n) => { if (em[n] === u) { const t = tipoDe(n); tem[t] = (tem[t] || 0) + 1; } });
+    const falta = [];
+    Object.keys(quer).forEach((t) => {
+      const n = quer[t].length - (tem[t] || 0);
+      if (n <= 0) return;
+      const livres = quer[t].filter((p) => !em[p[P.n]]);
+      const outras = pecas().filter((p) => p[P.mod] === x.i && tipo(p) === t && !em[p[P.n]] && !livres.includes(p));
+      livres.concat(outras).slice(0, n).forEach((p) => falta.push(p));
+    });
+    return falta;
+  }
+  // Onde a peça entra: a unidade aberta, a dela ou outra do módulo que
+  // precise do tipo dela (a gaveta igual) — nunca uma fechada
+  function ondeEntra(p) {
+    const t = tipo(p);
+    const ordem = [conf.aberta, indexar().dona.get(p)].concat(unidadesDo(p[P.mod]))
+      .filter((u, x, a) => u && a.indexOf(u) === x && deUnidade(u) && deUnidade(u).i === p[P.mod]);
+    return ordem.find((u) => !conf.fechados[u] && faltaNaUnidade(u).some((f) => tipo(f) === t)) || null;
+  }
+  // Cada peça bipada na bancada
+  function naBancada(p, velha) {
+    const k = p[P.n];
+    const i = p[P.mod];
+    const cod = obra.modulos[i][0];
+    if (!MONTADOS.includes(jeito(i))) {
+      responder({ tipo: 'aviso', som: 'erro', peca: p, t: IkoIdioma.t('O %{m} sai em peças', { m: cod }),
+                  m: IkoIdioma.t('Não passa pela bancada: a peça se confere no Carregar o caminhão.') });
+      return;
+    }
+    if (conf.em[k]) {
+      responder({ tipo: 'aviso', som: 'erro', peca: p, unidade: conf.em[k], t: IkoIdioma.t('Já entrou às %{h}', { h: conf.ok[k] || '' }),
+                  m: IkoIdioma.t('Não conta duas vezes.') });
+      return;
+    }
+    const aberta = conf.aberta && !conf.fechados[conf.aberta] ? deUnidade(conf.aberta) : null;
+    if (aberta && aberta.i !== i) {
+      responder({ tipo: 'erro', som: 'erro', peca: p, t: IkoIdioma.t('É do %{m}, não do %{aberto}', { m: cod, aberto: obra.modulos[aberta.i][0] }),
+                  m: IkoIdioma.t('Separe: não entra no módulo aberto. Para montar o %{m}, bipe a etiqueta dele.', { m: cod }) });
+      return;
+    }
+    const solta = !indexar().dona.has(p);
+    const u = solta ? unidade(i, 0) : ondeEntra(p);
+    if (!u || conf.fechados[u]) {
+      responder({ tipo: 'aviso', som: 'erro', peca: p, t: solta ? IkoIdioma.t('Vai solta') : IkoIdioma.t('Não entra'),
+                  m: solta ? IkoIdioma.t('O %{m} já está fechado: a peça vai solta no caminhão.', { m: cod })
+                    : IkoIdioma.t('O que leva esta peça no %{m} já está completo ou fechado.', { m: cod }) });
+      return;
+    }
+    conf.em[k] = u;
+    conf.ok[k] = hora();
+    // (a unidade aberta muda para a da peça; a gaveta igual que recebeu a peça de
+    // outra não muda a aberta)
+    if (!aberta || u === indexar().dona.get(p)) conf.aberta = u;
+    if (!conf.inicio) conf.inicio = new Date().toISOString();
+    conf.fim = null;
+    gravarConf();
+    responder({ tipo: 'ok', som: 'ok', peca: p, unidade: u,
+                t: solta ? IkoIdioma.t('Vai dentro: %{u}', { u: nomeCurto(u) }) : IkoIdioma.t('Entrou: %{u}', { u: nomeCurto(u) }),
+                m: velha ? IkoIdioma.t('Etiqueta da versão %{v}: a peça não mudou, vale.', { v: velha })
+                  : solta ? IkoIdioma.t('A solta bipada na bancada vai dentro do módulo.') : null });
+  }
+  // A etiqueta do módulo ou da gaveta na bancada: abre a unidade; bipada
+  // de novo, fecha (só completa). A gaveta fechada bipada com o módulo
+  // dela aberto vai dentro dele
+  function unidadeNaBancada(u) {
+    const x = deUnidade(u);
+    const mod = unidade(x.i, 0);
+    if (conf.fechados[u]) {
+      if (x.k && conf.aberta === mod && !conf.fechados[mod] && conf.dentro[u] !== mod) {
+        conf.dentro[u] = mod;
+        gravarConf();
+        responder({ tipo: 'ok', som: 'ok', unidade: mod, t: IkoIdioma.t('A gaveta %{k} vai dentro do %{m}', { k: x.k, m: obra.modulos[x.i][0] }),
+                    m: IkoIdioma.t('No caminhão, ela vai com o módulo.') });
+        return;
+      }
+      responder({ tipo: 'aviso', som: 'erro', unidade: u,
+                  t: x.k ? IkoIdioma.t('Gaveta fechada às %{h}', { h: conf.fechados[u] }) : IkoIdioma.t('Módulo fechado às %{h}', { h: conf.fechados[u] }),
+                  m: conf.dentro[u] ? IkoIdioma.t('Vai dentro do %{m}.', { m: nomeCurto(conf.dentro[u]) }) : null });
+      return;
+    }
+    // (a gaveta completa fecha na primeira bipada: nela não entra solta)
+    if (conf.aberta === u || (x.k && !faltaNaUnidade(u).length)) { fecharUnidade(u); return; }
+    conf.aberta = u;
+    if (!conf.inicio) conf.inicio = new Date().toISOString();
+    gravarConf();
+    responder({ tipo: 'ok', som: 'ok', unidade: u, t: IkoIdioma.t('Montando: %{u}', { u: nomeCurto(u) }),
+                m: faltaNaUnidade(u).length ? IkoIdioma.t('Bipe cada peça ao pegar para montar.') : IkoIdioma.t('Completa: bipe a etiqueta de novo para fechar.') });
+  }
+  function fecharUnidade(u) {
+    const x = deUnidade(u);
+    const falta = faltaNaUnidade(u);
+    if (falta.length) {
+      responder({ tipo: 'erro', som: 'erro', unidade: u,
+                  t: falta.length === 1 ? IkoIdioma.t('Não feche: falta 1 peça') : IkoIdioma.t('Não feche: faltam %{n} peças', { n: falta.length }) });
+      return;
+    }
+    conf.fechados[u] = hora();
+    if (conf.aberta === u) conf.aberta = null;
+    gravarConf();
+    const vao = [];
+    if (!x.k) {
+      const soltas = (indexar().soltas[x.i] || []).filter((p) => conf.em[p[P.n]] !== u).length;
+      const gavetas = unidadesDo(x.i).filter((g) => deUnidade(g).k && conf.dentro[g] !== u).length;
+      if (soltas) vao.push(soltas === 1 ? IkoIdioma.t('1 solta') : IkoIdioma.t('%{n} soltas', { n: soltas }));
+      if (gavetas) vao.push(gavetas === 1 ? IkoIdioma.t('1 gaveta à parte') : IkoIdioma.t('%{n} gavetas à parte', { n: gavetas }));
+    }
+    responder({ tipo: 'ok', som: 'ok', unidade: u,
+                t: x.k ? IkoIdioma.t('Gaveta fechada: %{u}', { u: nomeCurto(u) }) : IkoIdioma.t('Módulo fechado: %{u}', { u: nomeCurto(u) }),
+                m: vao.length ? IkoIdioma.t('No caminhão, à parte: %{lista}.', { lista: vao.join(' · ') }) : null });
+  }
+  function abrirDeNovo(u) {
+    confirmar(IkoIdioma.t('Abrir de novo: %{u}?', { u: nomeCurto(u) }), IkoIdioma.t('As peças que entraram continuam nela; ela fecha de novo completa.'),
+      IkoIdioma.t('Abrir'), () => {
+        delete conf.fechados[u];
+        Object.keys(conf.dentro).forEach((g) => { if (g === u || conf.dentro[g] === u) delete conf.dentro[g]; });
+        conf.aberta = u;
+        gravarConf();
+        resposta = null;
+        desenhar();
+      });
+  }
+
+  // O caminhão e a obra: a bancada deste celular (a dele ou a recebida pelo
+  // link) e a resposta do Como vai (a da obra soma a do caminhão)
+  const bancada = () => (temMontagem() ? confDe('montar') : null);
+  function comoDe(c, m) {
+    const antes = m === 'obra' ? (confDe('carregar') || {}).como : null;
+    return Object.assign({}, antes || {}, (c && c.como) || {});
+  }
+  // O que leva cada peça (o número => a unidade): o que a bancada fechou (a
+  // gaveta dentro do módulo fechado: o módulo) e o que o Como vai disse
+  function cobertas(c, m) {
+    const r = {};
+    if (!temMontagem() || !c) return r;
+    const b = bancada();
+    if (b) {
+      Object.keys(b.em || {}).forEach((n) => {
+        const u = b.em[n];
+        if (!(b.fechados || {})[u]) return;
+        const d = (b.dentro || {})[u];
+        r[n] = d && b.fechados[d] ? d : u;
+      });
+    }
+    const como = comoDe(c, m);
+    Object.keys(como).forEach((u) => {
+      const x = deUnidade(u);
+      if (!x || como[u] === 'pecas') return;
+      if (como[u] === 'montado' && !x.k) {
+        // (o módulo inteiro, com as gavetas — também as fechadas na bancada)
+        pecas().forEach((p) => {
+          const v = r[p[P.n]];
+          if (p[P.mod] === x.i && (!v || (deUnidade(v) && deUnidade(v).k))) r[p[P.n]] = u;
+        });
+        return;
+      }
+      x.pecas.forEach((p) => {
+        if (!r[p[P.n]]) { r[p[P.n]] = u; return; }
+        // (a peça dela foi para a gaveta igual na bancada: a livre do mesmo tipo)
+        const livre = pecas().find((q) => q[P.mod] === x.i && !r[q[P.n]] && tipo(q) === tipo(p));
+        if (livre) r[livre[P.n]] = u;
+      });
+    });
+    return r;
+  }
+  function recobrir() {
+    cobre = conf && (momento === 'carregar' || momento === 'obra') ? cobertas(conf, momento) : {};
+  }
+  // A etiqueta do módulo ou da gaveta no caminhão e na obra: a fechada na
+  // bancada (ou que já disse como vai) é uma bipada; a outra pergunta
+  function unidadeNoCaminhao(u) {
+    const x = deUnidade(u);
+    const mod = unidade(x.i, 0);
+    if (conf.un[u]) {
+      responder({ tipo: 'aviso', som: 'erro', unidade: u, t: IkoIdioma.t('Etiqueta já bipada às %{h}', { h: conf.un[u] }), m: IkoIdioma.t('Não conta duas vezes.') });
+      return;
+    }
+    const b = bancada() || {};
+    const como = comoDe(conf, momento);
+    if (x.k && (((b.dentro || {})[u] === mod && (b.fechados || {})[mod]) || como[mod] === 'montado')) {
+      responder({ tipo: 'aviso', som: 'erro', unidade: u, t: IkoIdioma.t('Está dentro do %{m}', { m: obra.modulos[x.i][0] }),
+                  m: IkoIdioma.t('A gaveta vai com o módulo: bipe a etiqueta dele.') });
+      return;
+    }
+    if ((b.fechados || {})[u] || (como[u] && como[u] !== 'pecas')) { registrarUnidade(u); return; }
+    if (como[u] === 'pecas') {
+      responder({ tipo: 'aviso', som: 'erro', unidade: u, t: IkoIdioma.t('Vai em peças'), m: IkoIdioma.t('Bipe as peças uma a uma.') });
+      return;
+    }
+    perguntarComo(u);
+  }
+  function registrarUnidade(u) {
+    conf.un[u] = hora();
+    if (conf.dividida) conf.cu[u] = cargaAtual();
+    if (!conf.inicio) conf.inicio = new Date().toISOString();
+    conf.fim = null;
+    gravarConf();
+    recobrir();
+    const dentro = pecas().filter((p) => cobre[p[P.n]] === u).length;
+    const fechou = ((bancada() || {}).fechados || {})[u];
+    responder({ tipo: 'ok', som: 'ok', unidade: u, t: IkoIdioma.t('Conferido: %{u}', { u: nomeCurto(u) }),
+                m: (dentro === 1 ? IkoIdioma.t('1 peça dentro') : IkoIdioma.t('%{n} peças dentro', { n: dentro })) + ' · ' +
+                  (fechou ? IkoIdioma.t('na bancada às %{h}', { h: fechou }) : IkoIdioma.t('sem conferir as peças')) });
+  }
+  // O que não passou pela bancada: como vai? (nunca some calado)
+  function perguntarComo(u) {
+    const x = deUnidade(u);
+    const cod = obra.modulos[x.i][0];
+    tocar('erro');
+    folha((d) => {
+      d.append(el('h3', null, x.k ? IkoIdioma.t('Como a gaveta %{k} do %{m} vai?', { k: x.k, m: cod }) : IkoIdioma.t('Como o %{m} vai?', { m: cod })));
+      d.append(el('p', 'suave', IkoIdioma.t('Não passou pela bancada (o Montar na fábrica): as peças de dentro contam sem conferir uma a uma, e o resumo diz isso.')));
+      const ops = x.k ? [['montado', IkoIdioma.t('Montada')], ['pecas', IkoIdioma.t('Em peças')]]
+        : [['caixa', IkoIdioma.t('Caixa montada')], ['montado', IkoIdioma.t('Montado')], ['pecas', IkoIdioma.t('Em peças')]];
+      ops.forEach(([v, txt]) => {
+        const b = el('button', 'botao', txt);
+        b.addEventListener('click', () => { fecharFolha(); responderComo(u, v); });
+        d.append(b);
+      });
+      const cancelar = el('button', 'botao', IkoIdioma.t('Cancelar'));
+      cancelar.addEventListener('click', fecharFolha);
+      d.append(cancelar);
+    });
+  }
+  function responderComo(u, v) {
+    conf.como[u] = v;
+    if (v !== 'pecas') { recobrir(); registrarUnidade(u); return; }
+    gravarConf();
+    recobrir();
+    responder({ tipo: 'aviso', som: 'ok', unidade: u, t: IkoIdioma.t('Vai em peças'), m: IkoIdioma.t('Bipe as peças uma a uma.') });
+  }
+  // Onde a peça está (o Que peça é esta?): na bancada, solta, a carga
+  function ondeEsta(p) {
+    const n = p[P.n];
+    const t = [];
+    const b = bancada();
+    if (b && b.em && b.em[n]) t.push(IkoIdioma.t('Na bancada: %{u}', { u: nomeCurto(b.em[n]) }));
+    else if (temMontagem() && MONTADOS.includes(jeito(p[P.mod])) && !indexar().dona.has(p)) {
+      t.push(IkoIdioma.t('Vai solta do módulo (%{jeito})', { jeito: nomeDoJeito(jeito(p[P.mod])) }));
+    }
+    const s = confDe('carregar');
+    if (s && s.dividida) {
+      const u = cobertas(s, 'carregar')[n];
+      if (s.ok && s.ok[n]) t.push(IkoIdioma.t('Saiu na carga %{n}', { n: cargaDaPeca(s, n) }));
+      else if (u && s.un && s.un[u]) t.push(IkoIdioma.t('Saiu na carga %{n}', { n: cargaDaUnidade(s, u) }));
+    }
+    return t.join(' · ') || null;
+  }
+
+  // ------------------------------------------------------------ a carga dividida (o nº 573)
+  const cargaAtual = () => (conf.cargas || []).length + (conf.encerrada ? 0 : 1);
+  const cargaDaPeca = (c, n) => Number((c.c || {})[n]) || 1;
+  const cargaDaUnidade = (c, u) => Number((c.cu || {})[u]) || 1;
+  function dividir() {
+    confirmar(IkoIdioma.t('Carga dividida?'),
+      momento === 'obra' ? IkoIdioma.t('O que já foi bipado é a carga 1. Feche cada carga quando ela chegar; na última, a conferência completa.')
+        : IkoIdioma.t('O que já foi bipado é a carga 1. Feche cada carga quando ela sair; na última, a conferência completa.'),
+      IkoIdioma.t('Dividir'), () => { conf.dividida = true; gravarConf(); desenhar(); });
+  }
+  function fecharCarga() {
+    const n = cargaAtual();
+    folha((d) => {
+      d.append(el('h3', null, IkoIdioma.t('Fechar a carga %{n}', { n: n })));
+      d.append(el('p', 'suave', IkoIdioma.t('A página guarda o que foi nesta carga. Na última, a conferência completa.')));
+      const fechar = (ultima) => {
+        fecharFolha();
+        if (!conf.encerrada) conf.cargas.push({ fim: new Date().toISOString() });
+        conf.encerrada = ultima;
+        conf.fim = ultima ? new Date().toISOString() : null;
+        gravarConf();
+        irPara('fim');
+      };
+      const ultima = el('button', 'botao principal', IkoIdioma.t('É a última carga'));
+      ultima.addEventListener('click', () => fechar(true));
+      const outra = el('button', 'botao', IkoIdioma.t('Vem outra carga'));
+      outra.addEventListener('click', () => fechar(false));
+      const cancelar = el('button', 'botao', IkoIdioma.t('Cancelar'));
+      cancelar.addEventListener('click', fecharFolha);
+      d.append(ultima, outra, cancelar);
+    });
+  }
+  // O que foi na carga n: as peças bipadas nela e as unidades
+  function daCarga(c, n) {
+    return { pecas: pecas().filter((p) => c.ok[p[P.n]] && cargaDaPeca(c, p[P.n]) === n),
+             unidades: Object.keys(c.un || {}).filter((u) => cargaDaUnidade(c, u) === n) };
+  }
+  // Na obra: o que saiu na carga n do caminhão (a conferência dele neste
+  // celular — a dele ou a recebida) e ainda não chegou
+  function naoChegou(n) {
+    const s = confDe('carregar');
+    if (momento !== 'obra' || !s || !s.dividida) return null;
+    const saiu = daCarga(s, n);
+    return { pecas: saiu.pecas.filter((p) => !estado(p)), unidades: saiu.unidades.filter((u) => !conf.un[u]) };
+  }
+
+  // ------------------------------------------------------------ o link da conferência (o celular seguinte)
+  // O que a bancada fechou (e o que saiu em cada carga) vai no resumo, num
+  // link (#conf=…, comprimido como o da obra): aberto no celular do caminhão
+  // (ou no da obra), junta ao que ele tem
+  function daBancadaParaLink(c) {
+    const u = {};
+    Object.keys(c.em || {}).forEach((n) => { (u[c.em[n]] = u[c.em[n]] || []).push(Number(n)); });
+    return { u: u, f: c.fechados || {}, d: c.dentro || {} };
+  }
+  async function linkDaConf(m) {
+    const c = confDe(m);
+    const base = PAG.endereco || (location.protocol === 'https:' ? location.origin + location.pathname : '');
+    if (!c || !base || typeof CompressionStream === 'undefined') return '';
+    const d = { o: obra.obra, v: obra.versao, m: m, quem: guardado.ler('nome', ''), data: dia() + ' ' + hora() };
+    const b = bancada();
+    if (b) d.b = daBancadaParaLink(b);
+    if (m === 'carregar') {
+      d.ok = {};
+      Object.keys(c.ok || {}).forEach((n) => { const k = cargaDaPeca(c, n); (d.ok[k] = d.ok[k] || []).push(Number(n)); });
+      d.un = {};
+      Object.keys(c.un || {}).forEach((u) => { const k = cargaDaUnidade(c, u); (d.un[k] = d.un[k] || []).push(u); });
+      d.como = c.como || {};
+      d.cargas = (c.cargas || []).length;
+      d.div = !!c.dividida;
+      d.enc = !!c.encerrada;
+    }
+    try {
+      const fluxo = new Blob([JSON.stringify(d)]).stream().pipeThrough(new CompressionStream('deflate'));
+      const bytes = new Uint8Array(await new Response(fluxo).arrayBuffer());
+      let bin = '';
+      bytes.forEach((x) => { bin += String.fromCharCode(x); });
+      return base + '#conf=' + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    } catch (e) { return ''; }
+  }
+  // O link recebido: junta à conferência deste celular (a mesma versão)
+  async function receberConf(txt) {
+    let d = null;
+    try { d = await inflar(txt); } catch (e) { d = null; }
+    if (!d || !d.o || !d.m) {
+      aviso = IkoIdioma.t('O link da conferência veio cortado: peça para mandar de novo.');
+      obra = null;
+      irPara('inicio');
+      return;
+    }
+    const o = daObra(d.o);
+    if (!o) {
+      aviso = IkoIdioma.t('Abra antes o link da obra %{codigo} que a marcenaria mandou; depois, este link de novo.', { codigo: d.o });
+      obra = null;
+      irPara('inicio');
+      return;
+    }
+    escolher(o);
+    if (Number(d.v) !== Number(o.versao)) {
+      aviso = IkoIdioma.t('Este link é da versão %{v} da obra; este celular tem a versão %{atual}. Peça o link novo.', { v: d.v, atual: o.versao });
+      irPara('obra');
+      return;
+    }
+    const h = String(d.data || '').split(' ').pop() || hora();
+    const juntar = (m, fazer) => {
+      const k = 'conf.' + o.obra + '.' + o.versao + '.' + m;
+      const c = normalizar(guardado.ler(k, null) || { ok: {}, av: {}, inicio: null, fim: null }, m);
+      fazer(c);
+      c.recebida = { quem: d.quem || '', data: d.data || '' };
+      if (!c.inicio) c.inicio = new Date().toISOString();
+      guardado.gravar(k, c);
+    };
+    if (d.b) {
+      juntar('montar', (c) => {
+        Object.keys(d.b.u || {}).forEach((u) => (d.b.u[u] || []).forEach((n) => { if (!c.em[n]) { c.em[n] = u; c.ok[n] = c.ok[n] || h; } }));
+        Object.keys(d.b.f || {}).forEach((u) => { c.fechados[u] = c.fechados[u] || d.b.f[u]; });
+        Object.keys(d.b.d || {}).forEach((u) => { c.dentro[u] = c.dentro[u] || d.b.d[u]; });
+      });
+    }
+    if (d.m === 'carregar') {
+      juntar('carregar', (c) => {
+        Object.keys(d.ok || {}).forEach((k) => (d.ok[k] || []).forEach((n) => {
+          if (c.ok[n] || c.av[n]) return;
+          c.ok[n] = h;
+          if (Number(k) > 1) c.c[n] = Number(k);
+        }));
+        Object.keys(d.un || {}).forEach((k) => (d.un[k] || []).forEach((u) => {
+          if (c.un[u]) return;
+          c.un[u] = h;
+          if (Number(k) > 1) c.cu[u] = Number(k);
+        }));
+        Object.keys(d.como || {}).forEach((u) => { c.como[u] = c.como[u] || d.como[u]; });
+        c.dividida = c.dividida || !!d.div;
+        while (c.cargas.length < Number(d.cargas || 0)) c.cargas.push({ fim: null });
+        c.encerrada = c.encerrada || !!d.enc;
+        if (c.encerrada && !c.fim) c.fim = new Date().toISOString();
+      });
+    }
+    aviso = IkoIdioma.t('Recebido: %{momento}, de %{quem} (%{data}).', { momento: nomeDoMomento(d.m), quem: d.quem || '—', data: d.data || '' });
+    irPara('obra');
+  }
+
   // ------------------------------------------------------------ a conferência (cada momento, em cada versão)
   const chave = () => 'conf.' + obra.obra + '.' + obra.versao + '.' + momento;
+  // (o nº 573: os campos da bancada — o Montar na fábrica — e os das
+  // unidades e das cargas — o caminhão e a obra)
+  function normalizar(c, m) {
+    if (m === 'montar') {
+      c.em = c.em || {}; c.fechados = c.fechados || {}; c.dentro = c.dentro || {};
+    } else {
+      c.un = c.un || {}; c.como = c.como || {}; c.c = c.c || {}; c.cu = c.cu || {}; c.cargas = c.cargas || [];
+    }
+    return c;
+  }
+  const novaConf = (m) => normalizar({ ok: {}, av: {}, inicio: null, fim: null }, m);
   function abrirConf(m) {
     momento = m;
     resposta = null;
     abertos = {};
+    cobre = {};
     if (m === 'qual') { conf = null; return; }
     conf = guardado.ler('conf.' + obra.obra + '.' + obra.versao + '.' + m, null);
-    if (conf) return;
-    conf = daVersaoAntes(m) || { ok: {}, av: {}, inicio: null, fim: null };
+    if (conf) { normalizar(conf, m); recobrir(); return; }
+    conf = normalizar(daVersaoAntes(m) || novaConf(m), m);
+    recobrir();
     if (conf.de) {
       gravarConf();
       resposta = { tipo: 'aviso', t: IkoIdioma.t('Lista nova: versão %{v}', { v: obra.versao }),
@@ -319,7 +825,7 @@
       if (!velha) continue;
       const mapa = obra.antigas[String(v)];
       const para = (n) => { const pos = mapa[Number(n) - 1]; const p = pos > 0 ? pelaPosicao(pos) : null; return p ? p[P.n] : null; };
-      const nova = { ok: {}, av: {}, inicio: velha.inicio, fim: null, de: v };
+      const nova = normalizar({ ok: {}, av: {}, inicio: velha.inicio, fim: null, de: v }, m);
       Object.keys(velha.ok || {}).forEach((n) => { const k = para(n); if (k) nova.ok[k] = velha.ok[n]; });
       Object.keys(velha.av || {}).forEach((n) => {
         const k = para(n);
@@ -328,6 +834,20 @@
         const f = guardado.ler('foto.' + base + '.' + n, null);
         if (f) guardado.gravar('foto.conf.' + obra.obra + '.' + obra.versao + '.' + m + '.' + k, f);
       });
+      // (o nº 573) o que a bancada fechou e o que saiu nas cargas segue só
+      // nos módulos que não mudaram (obra.iguais)
+      const iguais = (obra.iguais || {})[String(v)] || [];
+      const vale = (u) => iguais.includes(String(u).replace(/G\d+$/, ''));
+      if (m === 'montar') {
+        Object.keys(velha.em || {}).forEach((n) => { const k = para(n); if (k && vale(velha.em[n])) nova.em[k] = velha.em[n]; });
+        Object.keys(nova.ok).forEach((k) => { if (!nova.em[k]) delete nova.ok[k]; });
+        ['fechados', 'dentro'].forEach((f) => Object.keys(velha[f] || {}).forEach((u) => { if (vale(u)) nova[f][u] = velha[f][u]; }));
+      } else {
+        Object.keys(velha.c || {}).forEach((n) => { const k = para(n); if (k) nova.c[k] = velha.c[n]; });
+        ['un', 'cu', 'como'].forEach((f) => Object.keys(velha[f] || {}).forEach((u) => { if (vale(u)) nova[f][u] = velha[f][u]; }));
+        nova.cargas = velha.cargas || [];
+        nova.dividida = !!velha.dividida;
+      }
       return nova;
     }
     return null;
@@ -341,11 +861,26 @@
   function confDe(m) {
     return guardado.ler('conf.' + obra.obra + '.' + obra.versao + '.' + m, null);
   }
-  const estado = (p) => (conf.av[p[P.n]] ? 'av' : conf.ok[p[P.n]] ? 'ok' : null);
-  function contas(c) {
+  // (o nº 573: 'un', a peça dentro do módulo ou da gaveta bipados)
+  const estado = (p) => (conf.av[p[P.n]] ? 'av' : conf.ok[p[P.n]] ? 'ok' : conf.un && conf.un[cobre[p[P.n]]] ? 'un' : null);
+  // As contas do momento m (sem ele, o aberto). Na bancada, as unidades
+  // (os módulos e as gavetas): as fechadas e as por fechar
+  function contas(c, m) {
     const x = c || conf;
+    const mm = m || momento;
+    if (mm === 'montar') {
+      const us = Object.keys(indexar().un);
+      const fechadas = us.filter((u) => (x.fechados || {})[u]).length;
+      const avs = Object.keys(x.av || {}).length;
+      return { ok: fechadas, av: avs, falta: us.length - fechadas, total: us.length };
+    }
+    const cob = x === conf ? cobre : cobertas(x, mm);
     let ok = 0, av = 0;
-    pecas().forEach((p) => { if (x.av[p[P.n]]) av++; else if (x.ok[p[P.n]]) ok++; });
+    pecas().forEach((p) => {
+      const n = p[P.n];
+      if (x.av[n]) av++;
+      else if (x.ok[n] || (x.un && x.un[cob[n]])) ok++;
+    });
     return { ok: ok, av: av, falta: pecas().length - ok - av, total: pecas().length };
   }
 
@@ -355,6 +890,10 @@
   function bipar(texto) {
     const t = String(texto || '').trim().toUpperCase();
     if (!t || !obra) return;
+    // (o nº 573) a etiqueta do módulo ou da gaveta montada
+    const un = t.match(DA_UNIDADE);
+    if (un) { biparUnidade(un[1], Number(un[2]), Number(un[3]), un[4] ? Number(un[4]) : 0); return; }
+    ultimaUnidade = null;
     const m = t.match(DA_ETIQUETA);
     let codigo, v, n;
     let velha = null; // (a etiqueta de uma versão de antes, da peça que não mudou)
@@ -400,7 +939,7 @@
       return;
     }
     if (momento === 'qual' || !conf) {
-      responder({ tipo: 'ok', som: 'ok', peca: p, qual: true, t: p[P.n] + ' · ' + p[P.nome] });
+      responder({ tipo: 'ok', som: 'ok', peca: p, qual: true, t: p[P.n] + ' · ' + p[P.nome], m: ondeEsta(p) });
       return;
     }
     const k = p[P.n];
@@ -408,16 +947,68 @@
       responder({ tipo: 'aviso', som: 'erro', peca: p, t: IkoIdioma.t('Avariada às %{h}', { h: conf.av[k].hora }), m: conf.av[k].motivo });
       return;
     }
+    if (momento === 'montar') { naBancada(p, velha); return; }
     if (conf.ok[k]) {
       responder({ tipo: 'aviso', som: 'erro', peca: p, t: IkoIdioma.t('Já conferida às %{h}', { h: conf.ok[k] }), m: IkoIdioma.t('Não conta duas vezes.') });
       return;
     }
+    // (o nº 573) a peça que vai dentro do módulo ou da gaveta montados
+    const dentro = cobre[k];
+    if (dentro) {
+      responder({ tipo: 'aviso', som: 'erro', peca: p, unidade: dentro, t: IkoIdioma.t('Está dentro: %{u}', { u: nomeCurto(dentro) }),
+                  m: conf.un[dentro] ? IkoIdioma.t('Já foi com a etiqueta dele, às %{h}.', { h: conf.un[dentro] })
+                    : IkoIdioma.t('Bipe a etiqueta do módulo (ou da gaveta): ela vai dentro.') });
+      return;
+    }
     conf.ok[k] = hora();
+    if (conf.dividida) conf.c[k] = cargaAtual();
     if (!conf.inicio) conf.inicio = new Date().toISOString();
     conf.fim = null;
     gravarConf();
     responder({ tipo: 'ok', som: 'ok', peca: p, t: IkoIdioma.t('Conferida'),
                 m: velha ? IkoIdioma.t('Etiqueta da versão %{v}: a peça não mudou, vale.', { v: velha }) : null });
+  }
+
+  // (o nº 573) A etiqueta do módulo (K7Q2-2-M3) ou da gaveta montada
+  // (K7Q2-2-M3G2): a da versão de antes vale no módulo que não mudou
+  function biparUnidade(codigo, v, nMod, k) {
+    if (codigo !== obra.obra) {
+      responder({ tipo: 'erro', som: 'erro', t: IkoIdioma.t('É de outra obra'), p: IkoIdioma.t('Etiqueta de módulo da obra %{codigo}.', { codigo: codigo }),
+                  m: momento === 'carregar' ? IkoIdioma.t('Separe: não vai neste caminhão.') : IkoIdioma.t('Separe: não é desta obra.') });
+      return;
+    }
+    const i = obra.modulos.findIndex((x) => Number(String(x[0]).replace(/\D/g, '')) === nMod);
+    if (i < 0) {
+      responder({ tipo: 'erro', som: 'erro', t: IkoIdioma.t('Não é desta lista'),
+                  p: IkoIdioma.t('O módulo %{m} não está nesta lista.', { m: 'M' + String(nMod).padStart(2, '0') }) });
+      return;
+    }
+    const cod = obra.modulos[i][0];
+    if (v > Number(obra.versao)) {
+      responder({ tipo: 'aviso', som: 'erro', t: IkoIdioma.t('Etiqueta mais nova que a lista'),
+                  p: IkoIdioma.t('A etiqueta é da versão %{v}; esta lista é da versão %{atual}. Peça à marcenaria o link novo da obra.', { v: v, atual: obra.versao }) });
+      return;
+    }
+    if (v < Number(obra.versao) && !((obra.iguais || {})[String(v)] || []).includes(cod)) {
+      responder({ tipo: 'aviso', som: 'erro', t: IkoIdioma.t('Etiqueta antiga'),
+                  p: IkoIdioma.t('O %{m} mudou depois desta etiqueta (versão %{v}). Imprima a etiqueta nova.', { m: cod, v: v }) });
+      return;
+    }
+    const u = unidade(i, k);
+    if (!deUnidade(u)) {
+      responder({ tipo: 'aviso', som: 'erro', t: k ? IkoIdioma.t('Esta gaveta não sai montada') : IkoIdioma.t('O %{m} sai em peças', { m: cod }),
+                  p: IkoIdioma.t('Confira as peças uma a uma.') });
+      return;
+    }
+    if (momento === 'qual' || !conf) { responder({ tipo: 'ok', som: 'ok', unidade: u, qual: true, t: nomeDaUnidade(u) }); return; }
+    // (a mesma etiqueta lida de novo sem nada no meio — a câmera parada
+    // nela relê a cada 2,5 s, a pistola que lê duas vezes — só conta depois
+    // de 4 s sem ela: abrir e fechar a unidade são duas bipadas de verdade)
+    const agora = Date.now();
+    if (ultimaUnidade && ultimaUnidade.u === u && agora - ultimaUnidade.t < 4000) { ultimaUnidade.t = agora; return; }
+    ultimaUnidade = { u: u, t: agora };
+    if (momento === 'montar') unidadeNaBancada(u);
+    else unidadeNoCaminhao(u);
   }
 
   function responder(r) {
@@ -563,7 +1154,10 @@
     if (e.key.length === 1) {
       digitado += e.key;
       // (a pistola sem o Enter: o fim da etiqueta e uma pausa)
-      semEnter = setTimeout(() => { if (DA_ETIQUETA.test(digitado.toUpperCase())) { const t = digitado; digitado = ''; bipar(t); } }, 250);
+      semEnter = setTimeout(() => {
+        const x = digitado.toUpperCase();
+        if (DA_ETIQUETA.test(x) || DA_UNIDADE.test(x)) { const t = digitado; digitado = ''; bipar(t); }
+      }, 250);
     }
   });
 
@@ -755,11 +1349,20 @@
         x.addEventListener('click', fazer);
         b.append(x);
       };
+      // (o nº 573: a que vai dentro do módulo ou da gaveta; na bancada, tirar
+      // da unidade aberta — a fechada, só abrindo de novo)
+      if (cobre[k]) d.append(el('p', 'suave', IkoIdioma.t('Vai dentro: %{u}', { u: nomeDaUnidade(cobre[k]) })));
+      const naFechada = momento === 'montar' && conf.em[k] && conf.fechados[conf.em[k]];
       if (!conf.ok[k] && !conf.av[k]) {
         botao(IkoIdioma.t('Conferir sem bipar'), () => { fecharFolha(); bipar(obra.obra + '-' + obra.versao + '-' + k); }, 'principal');
       }
-      if (conf.ok[k]) {
-        botao(IkoIdioma.t('Desfazer a conferida'), () => { delete conf.ok[k]; gravarConf(); fecharFolha(); resposta = null; desenhar(); });
+      if (conf.ok[k] && !naFechada) {
+        botao(momento === 'montar' ? IkoIdioma.t('Tirar: %{u}', { u: nomeCurto(conf.em[k]) }) : IkoIdioma.t('Desfazer a conferida'), () => {
+          delete conf.ok[k];
+          if (conf.em) delete conf.em[k];
+          if (conf.c) delete conf.c[k];
+          gravarConf(); fecharFolha(); resposta = null; desenhar();
+        });
       }
       botao(conf.av[k] ? IkoIdioma.t('Ver a avaria') : IkoIdioma.t('Avariada'), () => avariar(p));
       botao(IkoIdioma.t('Fechar'), fecharFolha);
@@ -767,25 +1370,179 @@
     });
   }
 
+  // (o nº 573) A etiqueta do módulo ou da gaveta tocada na lista do caminhão
+  // e da obra: conferir sem bipar (a etiqueta rasgada) ou desfazer
+  function tocarUnidade(u) {
+    folha((d) => {
+      d.append(el('h3', null, nomeDaUnidade(u)));
+      d.append(el('p', 'suave', IkoIdioma.t('a etiqueta: %{n} peças dentro', { n: pecas().filter((p) => cobre[p[P.n]] === u).length }) + semConferir(u)));
+      const b = el('div');
+      b.style.marginTop = '12px';
+      const botao = (txt, fazer, cls) => {
+        const x = el('button', 'botao' + (cls ? ' ' + cls : ''), txt);
+        x.addEventListener('click', () => { fecharFolha(); fazer(); });
+        b.append(x);
+      };
+      if (!conf.un[u]) botao(IkoIdioma.t('Conferir sem bipar'), () => { ultimaUnidade = null; unidadeNoCaminhao(u); }, 'principal');
+      else {
+        botao(IkoIdioma.t('Desfazer a conferida'), () => {
+          delete conf.un[u]; delete conf.cu[u]; delete conf.como[u];
+          gravarConf(); recobrir(); resposta = null; desenhar();
+        });
+      }
+      botao(IkoIdioma.t('Fechar'), () => {});
+      d.append(b);
+    });
+  }
+  // (o nº 573) A lista da bancada: cada módulo e cada gaveta, o que entrou,
+  // o que falta e as soltas (que vão à parte, e entram se forem bipadas)
+  function listaDaBancada(m) {
+    m.append(el('div', 'titulo-lista', IkoIdioma.t('Os módulos e as gavetas')));
+    Object.keys(indexar().un).forEach((u) => {
+      const x = deUnidade(u);
+      const fechada = conf.fechados[u];
+      const falta = fechada ? [] : faltaNaUnidade(u);
+      const caixa = el('div', 'modulo' + (fechada ? ' completo' : ''));
+      const cab = el('button');
+      const nome = el('span', 'nome');
+      nome.append(el('b', null, nomeDaUnidade(u)));
+      nome.append(el('span', null, (x.k ? IkoIdioma.t('gaveta montada') : nomeDoJeito(jeito(x.i))) +
+        (conf.aberta === u && !fechada ? ' · ' + IkoIdioma.t('na bancada agora') : '') +
+        (conf.dentro[u] ? ' · ' + IkoIdioma.t('vai dentro do %{m}', { m: nomeCurto(conf.dentro[u]) }) : '')));
+      cab.append(nome, el('span', 'conta', fechada ? '✓ ' + fechada
+        : falta.length ? IkoIdioma.t('faltam %{n} de %{total}', { n: falta.length, total: x.pecas.length }) : IkoIdioma.t('pronta para fechar')));
+      cab.addEventListener('click', () => { abertos[u] = !abertos[u]; desenhar(); });
+      caixa.append(cab);
+      if (abertos[u]) {
+        const lista = el('div', 'pecas');
+        const linha = (p, txt, cls) => {
+          const l = el('button', 'peca' + cls);
+          const nm = el('span', 'nome', p[P.nome]);
+          nm.append(el('small', null, linhaDaPeca(p)));
+          l.append(el('span', 'num', String(p[P.n])), nm, el('span', 'estado', txt));
+          l.addEventListener('click', () => tocarPeca(p));
+          lista.append(l);
+        };
+        falta.forEach((p) => linha(p, conf.av[p[P.n]] ? IkoIdioma.t('avariada') : '', conf.av[p[P.n]] ? ' avariada' : ''));
+        pecas().filter((p) => conf.em[p[P.n]] === u).forEach((p) => linha(p, '✓ ' + conf.ok[p[P.n]], ' conferida'));
+        if (!x.k) (indexar().soltas[x.i] || []).filter((p) => conf.em[p[P.n]] !== u).forEach((p) => linha(p, IkoIdioma.t('vai solta'), ''));
+        caixa.append(lista);
+        const b = el('div', 'linha-botoes');
+        b.style.padding = '8px 12px';
+        const botao = (txt, fazer, cls) => { const z = el('button', cls || null, txt); z.addEventListener('click', fazer); b.append(z); };
+        if (fechada) botao(IkoIdioma.t('Abrir de novo'), () => abrirDeNovo(u));
+        else if (!falta.length) botao(IkoIdioma.t('Fechar: %{u}', { u: nomeCurto(u) }), () => fecharUnidade(u), 'principal');
+        else if (conf.aberta !== u) botao(IkoIdioma.t('Montar agora'), () => { conf.aberta = u; gravarConf(); resposta = null; desenhar(); });
+        if (b.childNodes.length) caixa.append(b);
+      }
+      m.append(caixa);
+    });
+  }
+
   // ------------------------------------------------------------ o resumo (o WhatsApp da marcenaria)
   function nomeDoMomento(m) {
+    if (m === 'montar') return IkoIdioma.t('Montar na fábrica');
     return m === 'carregar' ? IkoIdioma.t('Carregar o caminhão') : m === 'obra' ? IkoIdioma.t('Chegou na obra') : IkoIdioma.t('Que peça é esta?');
   }
+  // (o nº 573) O resumo da bancada: o que fechou e o que falta fechar
+  function resumoDaBancada() {
+    const nome = guardado.ler('nome', '');
+    const us = Object.keys(indexar().un);
+    const linhas = [];
+    linhas.push(IkoIdioma.t('Conferência de peças: %{projeto} (obra %{codigo}, versão %{v})', { projeto: obra.projeto, codigo: obra.obra, v: obra.versao }));
+    linhas.push(nomeDoMomento(momento) + ' · ' + dia() + ' ' + hora() + (nome ? ' · ' + IkoIdioma.t('por %{nome}', { nome: nome }) : ''));
+    const fechadas = us.filter((u) => conf.fechados[u]);
+    linhas.push(IkoIdioma.t('Fechados: %{n} de %{total} (módulos e gavetas)', { n: fechadas.length, total: us.length }));
+    fechadas.forEach((u) => {
+      const n = pecas().filter((p) => conf.em[p[P.n]] === u).length;
+      linhas.push('- ' + nomeDaUnidade(u) + ': ' + (n === 1 ? IkoIdioma.t('1 peça') : IkoIdioma.t('%{n} peças', { n: n })) +
+        (conf.dentro[u] ? ' · ' + IkoIdioma.t('vai dentro do %{m}', { m: nomeCurto(conf.dentro[u]) }) : ''));
+    });
+    const abertas = us.filter((u) => !conf.fechados[u]);
+    if (abertas.length) {
+      linhas.push('');
+      linhas.push(IkoIdioma.t('Por fechar %{n}:', { n: abertas.length }));
+      abertas.forEach((u) => {
+        const f = faltaNaUnidade(u);
+        linhas.push('- ' + nomeDaUnidade(u) + (f.length ? ': ' + IkoIdioma.t('faltam %{n}', { n: f.length }) + ' (' +
+          f.slice(0, 8).map((p) => p[P.n] + ' ' + p[P.nome]).join(', ') + (f.length > 8 ? '…' : '') + ')' : ': ' + IkoIdioma.t('pronta, sem fechar')));
+      });
+    }
+    const av = pecas().filter((p) => conf.av[p[P.n]]);
+    if (av.length) {
+      linhas.push('');
+      linhas.push(av.length === 1 ? IkoIdioma.t('Avariada:') : IkoIdioma.t('Avariadas %{n}:', { n: av.length }));
+      av.forEach((p) => { const a = conf.av[p[P.n]]; linhas.push('- ' + p[P.n] + ' ' + p[P.nome] + ' (' + modulo(p)[0] + '): ' + a.motivo + (a.texto ? ', ' + a.texto : '')); });
+    }
+    return linhas.join('\n');
+  }
+  // (o nº 573) O resumo da carga n (a que fechou e não é a última): o que
+  // foi nela, sem o alarme; na obra, o que saiu nela e não chegou
+  function resumoDaCarga(n) {
+    const nome = guardado.ler('nome', '');
+    const linhas = [];
+    const dela = daCarga(conf, n);
+    linhas.push(IkoIdioma.t('Conferência de peças: %{projeto} (obra %{codigo}, versão %{v})', { projeto: obra.projeto, codigo: obra.obra, v: obra.versao }));
+    linhas.push(nomeDoMomento(momento) + ' · ' + IkoIdioma.t('carga %{n}', { n: n }) + ' · ' + dia() + ' ' + hora() +
+      (nome ? ' · ' + IkoIdioma.t('por %{nome}', { nome: nome }) : ''));
+    linhas.push(linhaDaCarga(conf, n));
+    dela.unidades.forEach((u) => linhas.push('- ' + nomeDaUnidade(u) + semConferir(u)));
+    const nao = naoChegou(n);
+    if (nao && (nao.pecas.length || nao.unidades.length)) {
+      linhas.push('');
+      linhas.push(IkoIdioma.t('Saíram na carga %{n} e não chegaram:', { n: n }));
+      nao.unidades.forEach((u) => linhas.push('- ' + nomeDaUnidade(u)));
+      nao.pecas.slice(0, 60).forEach((p) => linhas.push('- ' + p[P.n] + ' ' + p[P.nome] + ' (' + modulo(p)[0] + ')'));
+    }
+    const k = contas();
+    linhas.push('');
+    linhas.push(IkoIdioma.t('Ficam para as próximas cargas: %{n} peças', { n: k.falta }));
+    return linhas.join('\n');
+  }
+  // "Carga 1: 120 peças · 3 montados (módulos e gavetas)"
+  function linhaDaCarga(c, n) {
+    const d = daCarga(c, n);
+    const u = d.unidades.length;
+    return (d.pecas.length === 1 ? IkoIdioma.t('Carga %{n}: 1 peça', { n: n }) : IkoIdioma.t('Carga %{n}: %{p} peças', { n: n, p: d.pecas.length })) +
+      (u ? ' · ' + (u === 1 ? IkoIdioma.t('1 montado (módulo ou gaveta)') : IkoIdioma.t('%{u} montados (módulos e gavetas)', { u: u })) : '');
+  }
+  // " (montado, sem conferir as peças)": a unidade que não passou pela bancada
+  function semConferir(u) {
+    const b = bancada() || {};
+    if ((b.fechados || {})[u]) return '';
+    const x = deUnidade(u);
+    return ' (' + (x && x.k ? IkoIdioma.t('montada, sem conferir as peças')
+      : IkoIdioma.t('%{jeito}, sem conferir as peças', { jeito: nomeDoJeito(comoDe(conf, momento)[u]) })) + ')';
+  }
   function resumo() {
+    if (momento === 'montar') return resumoDaBancada();
+    if (conf.dividida && !conf.encerrada && conf.cargas.length) return resumoDaCarga(conf.cargas.length);
     const c = contas();
     const nome = guardado.ler('nome', '');
     const linhas = [];
     linhas.push(IkoIdioma.t('Conferência de peças: %{projeto} (obra %{codigo}, versão %{v})', { projeto: obra.projeto, codigo: obra.obra, v: obra.versao }));
     linhas.push(nomeDoMomento(momento) + ' · ' + dia() + ' ' + hora() + (nome ? ' · ' + IkoIdioma.t('por %{nome}', { nome: nome }) : ''));
     linhas.push(IkoIdioma.t('Conferidas: %{ok} de %{total} peças', { ok: c.ok, total: c.total }));
+    // (o nº 573) as cargas e os módulos e as gavetas montados
+    if (conf.dividida) (conf.cargas || []).forEach((x, j) => linhas.push(linhaDaCarga(conf, j + 1)));
+    const montadas = Object.keys(conf.un || {});
+    if (montadas.length) {
+      linhas.push('');
+      linhas.push(IkoIdioma.t('Montados, numa bipada: %{n}', { n: montadas.length }));
+      montadas.forEach((u) => linhas.push('- ' + nomeDaUnidade(u) + semConferir(u)));
+    }
     const falta = pecas().filter((p) => !estado(p));
     if (falta.length) {
       linhas.push('');
       linhas.push(IkoIdioma.t('Faltam %{n}:', { n: falta.length }));
+      // (a que vai dentro do módulo ou da gaveta: a etiqueta dele, uma linha)
+      const nasUnidades = {};
+      const soltas = falta.filter((p) => { const u = cobre[p[P.n]]; if (u) nasUnidades[u] = (nasUnidades[u] || 0) + 1; return !u; });
+      Object.keys(nasUnidades).forEach((u) => linhas.push('- ' + nomeDaUnidade(u) + ' (' + IkoIdioma.t('a etiqueta: %{n} peças dentro', { n: nasUnidades[u] }) + ')'));
       // (a lista longa fica curta no WhatsApp: as 60 primeiras)
-      falta.slice(0, 60).forEach((p) => linhas.push('- ' + p[P.n] + ' ' + p[P.nome] + ' (' + (modulo(p)[0] || modulo(p)[1]) + ')' +
+      soltas.slice(0, 60).forEach((p) => linhas.push('- ' + p[P.n] + ' ' + p[P.nome] + ' (' + (modulo(p)[0] || modulo(p)[1]) + ')' +
         (p[P.chapa] ? ' · ' + ondeCortou(p) : '')));
-      if (falta.length > 60) linhas.push(IkoIdioma.t('e mais %{n}', { n: falta.length - 60 }));
+      if (soltas.length > 60) linhas.push(IkoIdioma.t('e mais %{n}', { n: soltas.length - 60 }));
     }
     const av = pecas().filter((p) => estado(p) === 'av');
     if (av.length) {
@@ -807,7 +1564,15 @@
     return new File([bytes], nome, { type: (cab.match(/data:([^;]+)/) || [])[1] || 'image/jpeg' });
   }
   async function mandar() {
-    const texto = resumo();
+    let texto = resumo();
+    // (o nº 573) o link do que foi feito, para o celular seguinte
+    if (momento === 'montar' || momento === 'carregar') {
+      const link = await linkDaConf(momento);
+      if (link) {
+        texto += '\n\n' + (momento === 'montar' ? IkoIdioma.t('Para o celular do caminhão (o que a bancada fechou):')
+          : IkoIdioma.t('Para o celular da obra (o que saiu em cada carga):')) + '\n' + link;
+      }
+    }
     const fotos = pecas().filter((p) => estado(p) === 'av').map((p) => [p[P.n], fotoDe(p[P.n])]).filter((x) => x[1])
       .map(([n, url]) => arquivoDaFoto(url, 'peca-' + n + '.jpg'));
     // com as fotos: o compartilhar do celular (escolhe o WhatsApp e a conversa)
@@ -883,21 +1648,21 @@
   function telaObra(m) {
     topo(obra.projeto, IkoIdioma.t('obra %{codigo} · versão %{v}', { codigo: obra.obra, v: obra.versao }), () => { escolher(null); obra = null; irPara('inicio'); });
     if (aviso) { const a = el('div', 'resposta aviso'); a.append(el('div', 'p', aviso)); m.append(a); }
-    if (resposta && resposta.peca) m.append(cartaoDaResposta());
+    if (resposta && (resposta.peca || resposta.unidade)) m.append(cartaoDaResposta());
     const c = el('div', 'cartao');
     c.append(el('h2', null, obra.projeto));
     c.append(el('p', 'suave', IkoIdioma.t('%{n} peças de %{m} módulos', { n: pecas().length, m: obra.modulos.length }) +
       (obra.empresa ? ' · ' + obra.empresa : '')));
     m.append(c);
-    MOMENTOS.forEach((mm) => {
+    momentos().forEach((mm) => {
       const x = confDe(mm);
       const b = el('button', 'botao grande');
       const t = el('span');
       t.append(el('b', null, nomeDoMomento(mm)));
       b.append(t);
       let sub = IkoIdioma.t('começar');
-      if (x && (Object.keys(x.ok).length || Object.keys(x.av).length)) {
-        const k = contas(x);
+      if (x && (Object.keys(x.ok).length || Object.keys(x.av).length || Object.keys(x.un || {}).length)) {
+        const k = contas(normalizar(x, mm), mm);
         sub = k.falta ? IkoIdioma.t('faltam %{n} de %{total}', { n: k.falta, total: k.total }) : IkoIdioma.t('tudo conferido');
         if (!k.falta) b.classList.add('feito');
       }
@@ -950,7 +1715,51 @@
       if (r.p) c.append(el('div', 'p', r.p));
       if (r.m) c.append(el('div', 'm', r.m));
     }
+    // (o nº 573) o módulo ou a gaveta: como vai, onde e, na bancada, o que falta
+    if (r.unidade && deUnidade(r.unidade)) c.append(daUnidadeNoCartao(r));
     return c;
+  }
+  function daUnidadeNoCartao(r) {
+    const u = r.unidade;
+    const x = deUnidade(u);
+    const mod = obra.modulos[x.i];
+    const d = el('div');
+    if (!r.peca) {
+      if (!r.qual) d.append(el('div', 'p', nomeDaUnidade(u)));
+      d.append(el('div', 'm', (x.k ? IkoIdioma.t('gaveta montada') : nomeDoJeito(mod[3])) + (mod[2] ? ' · ' + mod[2] : '')));
+    }
+    if (r.qual) {
+      const n = x.pecas.length;
+      d.append(el('div', 'm', n === 1 ? IkoIdioma.t('1 peça') : IkoIdioma.t('%{n} peças', { n: n })));
+      const b = bancada();
+      if (b && b.fechados && b.fechados[u]) d.append(el('div', 'm', IkoIdioma.t('na bancada às %{h}', { h: b.fechados[u] })));
+      const s = confDe('carregar');
+      if (s && s.dividida && s.un && s.un[u]) d.append(el('div', 'm', IkoIdioma.t('Saiu na carga %{n}', { n: cargaDaUnidade(s, u) })));
+      return d;
+    }
+    if (momento !== 'montar' || !conf) return d;
+    const falta = conf.fechados[u] ? [] : faltaNaUnidade(u);
+    if (falta.length) {
+      const l = el('div', 'faltam');
+      l.append(el('div', 'm', IkoIdioma.t('Faltam %{n}:', { n: falta.length })));
+      falta.slice(0, 12).forEach((p) => {
+        const linha = el('button', 'peca');
+        const nm = el('span', 'nome', p[P.nome]);
+        nm.append(el('small', null, linhaDaPeca(p)));
+        linha.append(el('span', 'num', String(p[P.n])), nm);
+        linha.addEventListener('click', () => tocarPeca(p));
+        l.append(linha);
+      });
+      if (falta.length > 12) l.append(el('div', 'm', IkoIdioma.t('e mais %{n}', { n: falta.length - 12 })));
+      d.append(l);
+    } else if (!conf.fechados[u]) {
+      const b = el('div', 'linha-botoes');
+      const f = el('button', 'principal', IkoIdioma.t('Fechar: %{u}', { u: nomeCurto(u) }));
+      f.addEventListener('click', () => fecharUnidade(u));
+      b.append(f);
+      d.append(b);
+    }
+    return d;
   }
 
   // A conferência: o número do que falta, a câmera, a resposta e os módulos
@@ -961,8 +1770,12 @@
       const k = contas();
       const f = el('div', 'falta');
       f.append(el('span', 'n' + (k.falta ? '' : ' zero'), String(k.falta)));
-      const de = el('span', 'de', k.falta ? IkoIdioma.t('faltam de %{total}', { total: k.total }) : IkoIdioma.t('falta nenhuma de %{total}', { total: k.total }));
+      // (o nº 573: na bancada, as unidades por fechar; a carga dividida, o número da carga)
+      const de = el('span', 'de', momento === 'montar'
+        ? (k.falta ? IkoIdioma.t('por fechar de %{total} (módulos e gavetas)', { total: k.total }) : IkoIdioma.t('nenhum por fechar de %{total}', { total: k.total }))
+        : k.falta ? IkoIdioma.t('faltam de %{total}', { total: k.total }) : IkoIdioma.t('falta nenhuma de %{total}', { total: k.total }));
       f.append(de);
+      if (momento !== 'montar' && conf.dividida) f.append(el('span', 'carga', IkoIdioma.t('carga %{n}', { n: cargaAtual() })));
       m.append(f);
       if (k.av) m.append(el('p', 'suave', k.av === 1 ? IkoIdioma.t('1 avariada (nas pendências)') : IkoIdioma.t('%{n} avariadas (nas pendências)', { n: k.av })));
     } else {
@@ -981,8 +1794,18 @@
     bDig.addEventListener('click', digitar);
     botoes.append(bLuz, bDig);
     if (!qual) {
-      const bFim = el('button', 'principal', IkoIdioma.t('Terminar'));
-      bFim.addEventListener('click', () => { conf.fim = new Date().toISOString(); gravarConf(); irPara('fim'); });
+      // (o nº 573) a carga dividida, decidida na hora: cada carga se fecha
+      const dividida = momento !== 'montar' && conf.dividida;
+      if (momento !== 'montar' && !conf.dividida) {
+        const bDiv = el('button', null, IkoIdioma.t('Carga dividida'));
+        bDiv.addEventListener('click', dividir);
+        botoes.append(bDiv);
+      }
+      const bFim = el('button', 'principal', dividida ? IkoIdioma.t('Fechar a carga %{n}', { n: cargaAtual() }) : IkoIdioma.t('Terminar'));
+      bFim.addEventListener('click', () => {
+        if (dividida) { fecharCarga(); return; }
+        conf.fim = new Date().toISOString(); gravarConf(); irPara('fim');
+      });
       botoes.append(bFim);
     }
     m.append(botoes);
@@ -998,6 +1821,7 @@
     });
     if (resposta) m.append(cartaoDaResposta());
     if (qual) return;
+    if (momento === 'montar') { listaDaBancada(m); return; }
     // o que falta de cada módulo (o completo fecha em verde)
     m.append(el('div', 'titulo-lista', IkoIdioma.t('Os módulos')));
     obra.modulos.forEach((mod, i) => {
@@ -1006,21 +1830,34 @@
       const caixaMod = el('div', 'modulo' + (falta ? '' : ' completo'));
       const cab = el('button');
       const nome = el('span', 'nome');
-      nome.append(el('b', null, (mod[0] ? mod[0] + ' · ' : '') + mod[1]));
+      nome.append(el('b', null, (mod[0] ? mod[0] + ' · ' : '') + mod[1] + (MONTADOS.includes(mod[3]) ? ' · ' + nomeDoJeito(mod[3]) : '')));
       if (mod[2]) nome.append(el('span', null, mod[2]));
       cab.append(nome, el('span', 'conta', falta ? IkoIdioma.t('faltam %{n} de %{total}', { n: falta, total: doMod.length }) : '✓ ' + IkoIdioma.t('tudo')));
       cab.addEventListener('click', () => { abertos[i] = !abertos[i]; desenhar(); });
       caixaMod.append(cab);
       if (abertos[i]) {
         const lista = el('div', 'pecas');
+        // (o nº 573) primeiro as etiquetas do módulo e das gavetas montadas
+        unidadesDo(i).forEach((u) => {
+          const linha = el('button', 'peca unidade' + (conf.un[u] ? ' conferida' : ''));
+          linha.append(el('span', 'num', '▣'));
+          const nm = el('span', 'nome', nomeDaUnidade(u));
+          nm.append(el('small', null, IkoIdioma.t('a etiqueta: %{n} peças dentro', { n: pecas().filter((p) => cobre[p[P.n]] === u).length })));
+          linha.append(nm);
+          linha.append(el('span', 'estado', conf.un[u] ? '✓ ' + conf.un[u] : ''));
+          linha.addEventListener('click', () => tocarUnidade(u));
+          lista.append(linha);
+        });
         doMod.slice().sort((a, z) => (estado(a) ? 1 : 0) - (estado(z) ? 1 : 0)).forEach((p) => {
           const e = estado(p);
-          const linha = el('button', 'peca' + (e === 'ok' ? ' conferida' : e === 'av' ? ' avariada' : ''));
+          const linha = el('button', 'peca' + (e === 'ok' || e === 'un' ? ' conferida' : e === 'av' ? ' avariada' : ''));
           linha.append(el('span', 'num', String(p[P.n])));
           const nm = el('span', 'nome', p[P.nome]);
           nm.append(el('small', null, linhaDaPeca(p)));
           linha.append(nm);
-          linha.append(el('span', 'estado', e === 'ok' ? '✓ ' + conf.ok[p[P.n]] : e === 'av' ? IkoIdioma.t('avariada') : ''));
+          const dentro = cobre[p[P.n]];
+          linha.append(el('span', 'estado' + (dentro && !e ? ' no' : ''), e === 'ok' ? '✓ ' + conf.ok[p[P.n]] : e === 'av' ? IkoIdioma.t('avariada')
+            : dentro ? (e === 'un' ? '✓ ' : '') + nomeCurto(dentro) : ''));
           linha.addEventListener('click', () => tocarPeca(p));
           lista.append(linha);
         });
@@ -1033,6 +1870,9 @@
   // O fim: Não feche o caminhão (o que falta e onde procurar) ou Tudo conferido
   function telaFim(m) {
     topo(nomeDoMomento(momento), obra.projeto + ' · ' + IkoIdioma.t('obra %{codigo}', { codigo: obra.obra }), () => irPara('obra'));
+    // (o nº 573) a bancada e a carga fechada que não é a última
+    if (momento === 'montar') { fimDaBancada(m); return; }
+    if (conf.dividida && !conf.encerrada && conf.cargas.length) { fimDaCarga(m); return; }
     const k = contas();
     const nome = guardado.ler('nome', '');
     const f = el('div', 'fim ' + (k.falta ? 'erro' : 'ok'));
@@ -1045,6 +1885,7 @@
       f.append(el('p', null, IkoIdioma.t('%{total} peças, às %{h}', { total: k.total, h: hora(conf.fim) }) + (nome ? ' · ' + IkoIdioma.t('por %{nome}', { nome: nome }) : '')));
     }
     if (k.av) f.append(el('p', null, k.av === 1 ? IkoIdioma.t('1 avariada: está nas pendências do resumo.') : IkoIdioma.t('%{n} avariadas: estão nas pendências do resumo.', { n: k.av })));
+    if (conf.dividida) conf.cargas.forEach((x, j) => f.append(el('p', null, linhaDaCarga(conf, j + 1))));
     m.append(f);
     const b = el('div');
     const bMandar = el('button', 'botao principal', IkoIdioma.t('Mandar o resumo à marcenaria'));
@@ -1059,8 +1900,11 @@
       m.append(el('div', 'titulo-lista', IkoIdioma.t('Onde procurar')));
       const grupos = {};
       falta.forEach((p) => {
-        const g = p[P.chapa] ? (obra.materiais[p[P.mat]] || '') + ' · ' + IkoIdioma.t('chapa %{c} de %{t}', { c: p[P.chapa], t: p[P.chapas] })
-          : linhaDoModulo(p);
+        // (o nº 573: a que vai dentro do módulo ou da gaveta — a etiqueta dele)
+        const dentro = cobre[p[P.n]];
+        const g = dentro ? IkoIdioma.t('Dentro: %{u} (bipe a etiqueta)', { u: nomeDaUnidade(dentro) })
+          : p[P.chapa] ? (obra.materiais[p[P.mat]] || '') + ' · ' + IkoIdioma.t('chapa %{c} de %{t}', { c: p[P.chapa], t: p[P.chapas] })
+            : linhaDoModulo(p);
         (grupos[g] = grupos[g] || []).push(p);
       });
       Object.keys(grupos).forEach((g) => {
@@ -1098,18 +1942,78 @@
         m.append(c);
       });
     }
+    m.append(botaoRecomecar());
+  }
+  function botaoRecomecar() {
     const re = el('button', 'link', IkoIdioma.t('Recomeçar esta conferência'));
     re.style.marginTop = '18px';
     re.addEventListener('click', () => confirmar(IkoIdioma.t('Recomeçar a conferência?'),
       IkoIdioma.t('As peças conferidas e as avariadas de %{momento} voltam para a lista.', { momento: nomeDoMomento(momento) }),
       IkoIdioma.t('Recomeçar'), () => {
         Object.keys(conf.av).forEach((n) => guardado.tirar('foto.' + chave() + '.' + n));
-        conf = { ok: {}, av: {}, inicio: null, fim: null };
+        conf = novaConf(momento);
         gravarConf();
+        recobrir();
         resposta = null;
         irPara('conferir');
       }));
-    m.append(re);
+    return re;
+  }
+  // (o nº 573) O fim da bancada: o que falta fechar (e o que falta em cada um)
+  function fimDaBancada(m) {
+    const us = Object.keys(indexar().un);
+    const abertas = us.filter((u) => !conf.fechados[u]);
+    const f = el('div', 'fim ' + (abertas.length ? 'erro' : 'ok'));
+    f.append(el('h2', null, abertas.length ? IkoIdioma.t('Faltam fechar %{n}', { n: abertas.length }) : IkoIdioma.t('Tudo montado')));
+    f.append(el('p', null, IkoIdioma.t('Fechados: %{n} de %{total} (módulos e gavetas)', { n: us.length - abertas.length, total: us.length })));
+    f.append(el('p', null, IkoIdioma.t('O resumo leva o link do que a bancada fechou: aberto no celular do caminhão, o módulo fechado é uma bipada só.')));
+    m.append(f);
+    const b = el('div');
+    const bMandar = el('button', 'botao principal', IkoIdioma.t('Mandar o resumo à marcenaria'));
+    bMandar.addEventListener('click', mandar);
+    const bVoltar = el('button', 'botao', IkoIdioma.t('Voltar a conferir'));
+    bVoltar.addEventListener('click', () => irPara('conferir'));
+    b.append(bMandar, bVoltar);
+    m.append(b);
+    if (abertas.length) {
+      m.append(el('div', 'titulo-lista', IkoIdioma.t('Por fechar')));
+      abertas.forEach((u) => {
+        const falta = faltaNaUnidade(u);
+        const c = el('div', 'cartao');
+        c.append(el('b', null, nomeDaUnidade(u)));
+        c.append(el('p', 'suave', falta.length ? IkoIdioma.t('faltam %{n}', { n: falta.length }) + ': ' + falta.slice(0, 10).map((p) => p[P.n] + ' ' + p[P.nome]).join(', ') +
+          (falta.length > 10 ? '…' : '') : IkoIdioma.t('pronta, sem fechar')));
+        m.append(c);
+      });
+    }
+    m.append(botaoRecomecar());
+  }
+  // (o nº 573) A carga fechada que não é a última: o que foi nela, sem o
+  // alarme (o que falta vai na próxima); na obra, o que saiu nela e não chegou
+  function fimDaCarga(m) {
+    const n = conf.cargas.length;
+    const nao = naoChegou(n);
+    const faltou = nao && (nao.pecas.length || nao.unidades.length);
+    const f = el('div', 'fim ' + (faltou ? 'erro' : 'ok'));
+    f.append(el('h2', null, IkoIdioma.t('Carga %{n} fechada', { n: n })));
+    f.append(el('p', null, linhaDaCarga(conf, n)));
+    f.append(el('p', null, IkoIdioma.t('Ficam para as próximas cargas: %{n} peças', { n: contas().falta })));
+    m.append(f);
+    if (faltou) {
+      const a = el('div', 'resposta erro');
+      a.append(el('div', 't', IkoIdioma.t('Saíram na carga %{n} e não chegaram:', { n: n })));
+      nao.unidades.forEach((u) => a.append(el('div', 'm', nomeDaUnidade(u))));
+      nao.pecas.slice(0, 30).forEach((p) => a.append(el('div', 'm', p[P.n] + ' · ' + p[P.nome] + ' (' + modulo(p)[0] + ')')));
+      if (nao.pecas.length > 30) a.append(el('div', 'm', IkoIdioma.t('e mais %{n}', { n: nao.pecas.length - 30 })));
+      m.append(a);
+    }
+    const b = el('div');
+    const bMandar = el('button', 'botao principal', IkoIdioma.t('Mandar o resumo da carga %{n}', { n: n }));
+    bMandar.addEventListener('click', mandar);
+    const bSeguir = el('button', 'botao', IkoIdioma.t('Começar a carga %{n}', { n: n + 1 }));
+    bSeguir.addEventListener('click', () => { resposta = null; irPara('conferir'); });
+    b.append(bMandar, bSeguir);
+    m.append(b);
   }
 
   // ------------------------------------------------------------ o arquivo da obra
@@ -1152,18 +2056,29 @@
       await abrirLista(doLink[1]);
       return;
     }
+    // (o nº 573) o link da conferência de outro celular (a bancada, o caminhão)
+    const daConf = hash.match(/^conf=([A-Za-z0-9_-]+)/);
+    if (daConf) {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* nada */ }
+      await receberConf(daConf[1]);
+      return;
+    }
     if (PAG.obra && !hash) {
       if (await abrirLista(PAG.obra)) return;
     }
     const atual = guardado.ler('atual', null);
-    const etiqueta = hash.toUpperCase().match(DA_ETIQUETA);
+    const etiqueta = hash.toUpperCase().match(DA_ETIQUETA) || hash.toUpperCase().match(DA_UNIDADE);
     if (etiqueta) {
       // a etiqueta lida pela câmera do celular (fora da página): que peça é
+      // (ou que módulo — o nº 573)
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* nada */ }
       const d = daObra(etiqueta[1]);
       if (!d) {
-        aviso = IkoIdioma.t('Esta é a peça %{n} da obra %{codigo}. Para conferir, abra antes o link da obra que a marcenaria mandou.',
-          { n: Number(etiqueta[3]), codigo: etiqueta[1] });
+        aviso = DA_UNIDADE.test(etiqueta[0])
+          ? IkoIdioma.t('Esta é a etiqueta do módulo %{m} da obra %{codigo}. Para conferir, abra antes o link da obra que a marcenaria mandou.',
+            { m: 'M' + String(Number(etiqueta[3])).padStart(2, '0'), codigo: etiqueta[1] })
+          : IkoIdioma.t('Esta é a peça %{n} da obra %{codigo}. Para conferir, abra antes o link da obra que a marcenaria mandou.',
+            { n: Number(etiqueta[3]), codigo: etiqueta[1] });
         irPara('inicio');
         return;
       }
