@@ -5,7 +5,9 @@
 // etiquetas — D267). Feito pela norma (ISO/IEC 18004), o caminho de sempre:
 //   1. a imagem em cinza vira preto e branco pela claridade de cada pedaço
 //      (blocos de 8 × 8: a sombra de um lado não apaga o outro);
-//   2. os três quadrados dos cantos (1:1:3:1:1 na linha e na coluna);
+//   2. os três quadrados dos cantos (1:1:3:1:1 na linha e na coluna) e, com
+//      várias etiquetas na imagem, o QR mais perto do centro (o da mira —
+//      o pedido nº 570);
 //   3. o tamanho (as versões 1 a 10) e o quadradinho de alinhamento (da
 //      versão 2 em diante — a etiqueta torta);
 //   4. a grade lida pela perspectiva dos quatro pontos;
@@ -13,8 +15,10 @@
 //      blocos e o Reed-Solomon (corrige o pedaço riscado ou sujo);
 //   6. o texto: os números, as letras e os bytes (UTF-8).
 //
-//   IkoQR.ler({ data, width, height })  // o texto, ou null
+//   IkoQR.ler({ data, width, height })  // o texto do QR do centro, ou null
 //   IkoQR.daMatriz(linhas)              // o texto da grade (linhas de true = escuro)
+//   IkoQR.maisPerto(achados, w, h)      // do BarcodeDetector: o texto do do centro
+//   IkoQR.mira().ver(texto, ms)         // o texto quando é para bipar (duas imagens)
 (function (raiz) {
   'use strict';
 
@@ -487,13 +491,25 @@
 
   const distancia = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
-  // Os trios de cantos possíveis, do melhor ao pior: [baixo-esquerda, cima-esquerda, cima-direita]
-  function trios(cantos) {
+  // OS QRS DA IMAGEM, do mais perto do centro (cx, cy) ao mais longe (o
+  // pedido nº 570 — o usuário: "etiquetas das laterais se repetem": com
+  // várias etiquetas na frente da câmera, a tela da janela Produção CNC ou
+  // a pilha de peças, o leitor lia a primeira que dava, muitas vezes a
+  // vizinha). Cada QR: os trios de cantos dele, do melhor ao pior
+  // ([baixo-esquerda, cima-esquerda, cima-direita]), o centro, o lado e o
+  // erro do melhor. O trio é de um QR só: os três cantos do mesmo tamanho,
+  // o ângulo do canto de cima-esquerda perto do reto e a distância de um QR
+  // da versão 1 à 10 — os cantos de duas etiquetas vizinhas ficam longe
+  // demais. (A etiqueta vista de lado foge do triângulo reto: sem um limite
+  // para o erro.)
+  const MAX_CANTOS = 30;   // os mais perto do centro (o tempo de cada imagem)
+  const MODULOS_MAX = 66;  // entre dois cantos: 14 módulos na versão 1, 50 na 10 — e a etiqueta vista de lado
+  function qrs(cantos, cx, cy) {
     let lista = cantos.filter((c) => c.vezes >= 2);
     if (lista.length < 3) lista = cantos.slice();
-    lista.sort((a, b) => b.vezes - a.vezes);
-    lista = lista.slice(0, 8);
-    const saida = [];
+    const longe = (c) => Math.hypot(c.x - cx, c.y - cy);
+    lista = lista.sort((a, b) => longe(a) - longe(b)).slice(0, MAX_CANTOS);
+    const candidatos = [];
     for (let i = 0; i < lista.length; i++) {
       for (let j = i + 1; j < lista.length; j++) {
         for (let k = j + 1; k < lista.length; k++) {
@@ -504,13 +520,28 @@
           if (tMax > tMin * 1.6) continue;
           const d = [distancia(t[0], t[1]), distancia(t[1], t[2]), distancia(t[0], t[2])].sort((a, b) => a - b);
           if (d[0] < tMin * 7) continue;
+          if ((d[0] + d[1]) / 2 / ((ts[0] + ts[1] + ts[2]) / 3) > MODULOS_MAX) continue;
+          const o = ordenar(t);
+          const ax = o[0].x - o[1].x;
+          const ay = o[0].y - o[1].y;
+          const bx = o[2].x - o[1].x;
+          const by = o[2].y - o[1].y;
+          if (Math.abs(ax * bx + ay * by) > 0.5 * Math.hypot(ax, ay) * Math.hypot(bx, by)) continue;
           const erro = Math.abs(d[2] * d[2] - 2 * d[1] * d[1]) + Math.abs(d[2] * d[2] - 2 * d[0] * d[0]);
-          saida.push({ trio: ordenar(t), erro: erro / (d[2] * d[2]) + (tMax - tMin) / tMax });
+          candidatos.push({ trio: o, erro: erro / (d[2] * d[2]) + (tMax - tMin) / tMax,
+                            x: (o[0].x + o[2].x) / 2, y: (o[0].y + o[2].y) / 2, lado: (d[0] + d[1]) / 2 });
         }
       }
     }
-    // (a etiqueta vista de lado foge do triângulo reto: os melhores, sem um limite)
-    return saida.sort((a, b) => a.erro - b.erro).slice(0, 4).map((x) => x.trio);
+    // os trios do mesmo QR juntos (o centro dentro dele), o melhor primeiro
+    candidatos.sort((a, b) => a.erro - b.erro);
+    const saida = [];
+    candidatos.forEach((c) => {
+      const q = saida.find((x) => Math.hypot(x.x - c.x, x.y - c.y) <= x.lado / 2);
+      if (!q) saida.push({ x: c.x, y: c.y, lado: c.lado, erro: c.erro, trios: [c.trio] });
+      else if (q.trios.length < 4) q.trios.push(c.trio);
+    });
+    return saida.sort((a, b) => longe(a) - longe(b));
   }
 
   function ordenar(t) {
@@ -647,7 +678,12 @@
     return null;
   }
 
-  // O texto do QR na imagem ({ data (RGBA), width, height }), ou null
+  // O texto do QR do centro da imagem ({ data (RGBA), width, height }), ou
+  // null. Do mais perto do centro ao mais longe; o QR de verdade (o
+  // triângulo reto — ERRO_DE_QR) que não deu nesta imagem para tudo: a
+  // próxima imagem tenta de novo — o de mais longe é outra etiqueta. Os
+  // três cantos de mentira (um pedaço do texto) não seguram a leitura
+  const ERRO_DE_QR = 0.25;
   function ler(imagem) {
     const w = imagem.width;
     const h = imagem.height;
@@ -658,12 +694,63 @@
     const img = { bits: pretoEBranco(cinza, w, h), w, h };
     const cantos = acharCantos(img);
     if (cantos.length < 3) return null;
-    for (const trio of trios(cantos)) {
-      const txt = doTrio(img, trio);
-      if (txt !== null) return txt;
+    for (const q of qrs(cantos, w / 2, h / 2)) {
+      for (const trio of q.trios) {
+        const txt = doTrio(img, trio);
+        if (txt !== null) return txt;
+      }
+      if (q.erro <= ERRO_DE_QR) return null;
     }
     return null;
   }
 
-  raiz.IkoQR = { ler, daMatriz, corrigir, _pretoEBranco: pretoEBranco };
+  // Das etiquetas que o leitor do navegador achou na imagem (w × h — o
+  // BarcodeDetector do Android: cada uma com o lugar), o texto da do
+  // centro (o nº 570: a primeira da lista podia ser a vizinha), ou null
+  function maisPerto(achados, w, h) {
+    let melhor = null;
+    let menor = Infinity;
+    (achados || []).forEach((a) => {
+      if (!a || typeof a.rawValue !== 'string') return;
+      const p = a.cornerPoints && a.cornerPoints.length ? a.cornerPoints : null;
+      const b = a.boundingBox;
+      const x = p ? p.reduce((s, q) => s + q.x, 0) / p.length : b ? b.x + b.width / 2 : w / 2;
+      const y = p ? p.reduce((s, q) => s + q.y, 0) / p.length : b ? b.y + b.height / 2 : h / 2;
+      const longe = Math.hypot(x - w / 2, y - h / 2);
+      if (longe < menor) { menor = longe; melhor = a.rawValue; }
+    });
+    return melhor;
+  }
+
+  // A MIRA (o nº 570): o que cada imagem da câmera leu (o texto ou null) e
+  // a hora (ms); devolve o texto quando é para bipar. Bipa a etiqueta lida
+  // em DUAS imagens seguidas (até 0,7 s uma da outra: a leitura de
+  // passagem — a vizinha num tremido — não conta) e uma vez só enquanto ela
+  // fica na frente da câmera (de novo depois de 2,5 s sem ela)
+  const CONFIRMA = 700;
+  const PARADA = 2500;
+  function mira() {
+    let candidata = null;
+    let vista = 0;
+    let ultima = null;
+    let quando = 0;
+    return {
+      ver(txt, agora) {
+        if (!txt) return null;
+        const confirmada = txt === candidata && agora - vista <= CONFIRMA;
+        candidata = txt;
+        vista = agora;
+        if (!confirmada) return null;
+        if (txt === ultima && agora - quando <= PARADA) {
+          quando = agora;
+          return null;
+        }
+        ultima = txt;
+        quando = agora;
+        return txt;
+      }
+    };
+  }
+
+  raiz.IkoQR = { ler, daMatriz, corrigir, maisPerto, mira, _pretoEBranco: pretoEBranco, _qrs: qrs };
 })(typeof window !== 'undefined' ? window : globalThis);
