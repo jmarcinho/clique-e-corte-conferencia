@@ -1,5 +1,5 @@
 // A conferência de peças sem internet (o fundo do caminhão, a obra sem sinal)
-const COFRE = 'conferencia-0.511.0';
+const COFRE = 'conferencia-0.516.0';
 const ARQUIVOS = ['./', 'index.html', 'conferencia_qr.js', 'manifest.webmanifest', 'icone.svg'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(COFRE).then((c) => c.addAll(ARQUIVOS)));

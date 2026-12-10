@@ -157,8 +157,25 @@
   .resposta .faltam .peca { min-height: 34px; padding: 4px 0; font-size: 14px; }
   .peca .estado.no { color: var(--suave); }
   .peca.unidade .num { color: var(--acento); }
+  /* (o nº 578) o montador: a planta, o desenho do módulo (a peça em laranja) e o que mais erra */
+  .onde { margin-top: 10px; }
+  .onde .desenho { background: var(--painel); border: 1px solid var(--linha); border-radius: 2px; margin-top: 8px; }
+  .onde .desenho svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+  .onde .planta svg { max-height: 260px; padding: 6px; }
+  .onde .legenda { display: flex; justify-content: space-between; gap: 8px; padding: 2px 8px 6px; font-size: 12.5px; color: var(--suave); }
+  .onde .legenda .tocada { text-align: right; color: var(--texto); }
+  .onde .lugar { margin-top: 8px; font-size: 17px; font-weight: 700; color: #a8520f; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip { padding: 6px 10px; border: 1px solid var(--linha-forte); border-radius: 2px; background: var(--painel); font-size: 14px; color: var(--texto); }
+  .chip b { font-size: 16px; }
+  .onde .linha-botoes { margin-top: 10px; }
+  .linha-botoes button.montar { background: var(--ok); border-color: var(--ok); color: #fff; font-weight: 600; }
+  .linha-botoes button.montado { background: var(--ok-claro); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+  .folha .mensagem { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--linha); border-radius: 2px; background: var(--fundo); font-size: 15px; }
+  .fim.aviso { background: var(--aviso-claro); border-color: var(--aviso); }
+  .fim.aviso h2 { color: var(--aviso); }
 </style>
-<script>window.IKO_PAGINA = {"textos":{"en":{"Este link é da versão %{v} da obra; o aparelho já tem a versão %{atual}, que vale.":"This link is version %{v} of the job; the device already has version %{atual}, which is the valid one.","O aparelho está sem espaço para guardar a obra: a conferência vale só enquanto esta página estiver aberta.":"The device has no space to keep the job: the check only lasts while this page is open.","chapa %{c} de %{t}, a %{o}ª do corte":"sheet %{c} of %{t}, cut no. %{o}","chapa %{c} de %{t}":"sheet %{c} of %{t}","montado":"assembled","caixa montada":"assembled box","em peças":"in parts","%{m} · gaveta %{k}":"%{m} · drawer %{k}","%{m} · gaveta %{k} de %{t}":"%{m} · drawer %{k} of %{t}","O %{m} sai em peças":"%{m} leaves in parts","Não passa pela bancada: a peça se confere no Carregar o caminhão.":"It does not go through the bench: the part is checked in Load the truck.","Já entrou às %{h}":"Already went in at %{h}","Não conta duas vezes.":"It does not count twice.","É do %{m}, não do %{aberto}":"It belongs to %{m}, not %{aberto}","Separe: não entra no módulo aberto. Para montar o %{m}, bipe a etiqueta dele.":"Set it aside: it does not go in the open cabinet. To assemble %{m}, scan its label.","Vai solta":"Goes loose","Não entra":"Does not go in","O %{m} já está fechado: a peça vai solta no caminhão.":"%{m} is already closed: the part goes loose on the truck.","O que leva esta peça no %{m} já está completo ou fechado.":"What takes this part in %{m} is already complete or closed.","Vai dentro: %{u}":"Goes inside: %{u}","Entrou: %{u}":"Went in: %{u}","Etiqueta da versão %{v}: a peça não mudou, vale.":"Label from version %{v}: the part did not change, it counts.","A solta bipada na bancada vai dentro do módulo.":"The loose part scanned at the bench goes inside the cabinet.","A gaveta %{k} vai dentro do %{m}":"Drawer %{k} goes inside %{m}","No caminhão, ela vai com o módulo.":"On the truck, it goes with the cabinet.","Gaveta fechada às %{h}":"Drawer closed at %{h}","Módulo fechado às %{h}":"Cabinet closed at %{h}","Vai dentro do %{m}.":"Goes inside %{m}.","Montando: %{u}":"Assembling: %{u}","Bipe cada peça ao pegar para montar.":"Scan each part as you pick it up to assemble.","Completa: bipe a etiqueta de novo para fechar.":"Complete: scan the label again to close.","Não feche: falta 1 peça":"Do not close: 1 part missing","Não feche: faltam %{n} peças":"Do not close: %{n} parts missing","1 solta":"1 loose","%{n} soltas":"%{n} loose","1 gaveta à parte":"1 drawer separate","%{n} gavetas à parte":"%{n} drawers separate","Gaveta fechada: %{u}":"Drawer closed: %{u}","Módulo fechado: %{u}":"Cabinet closed: %{u}","No caminhão, à parte: %{lista}.":"On the truck, separate: %{lista}.","Abrir de novo: %{u}?":"Open again: %{u}?","As peças que entraram continuam nela; ela fecha de novo completa.":"The parts that went in stay in it; it closes again when complete.","Abrir":"Open","Etiqueta já bipada às %{h}":"Label already scanned at %{h}","Está dentro do %{m}":"It is inside %{m}","A gaveta vai com o módulo: bipe a etiqueta dele.":"The drawer goes with the cabinet: scan its label.","Vai em peças":"Goes in parts","Bipe as peças uma a uma.":"Scan the parts one by one.","Conferido: %{u}":"Checked: %{u}","1 peça dentro":"1 part inside","%{n} peças dentro":"%{n} parts inside","na bancada às %{h}":"on the bench at %{h}","sem conferir as peças":"parts not checked","Como a gaveta %{k} do %{m} vai?":"How is drawer %{k} of %{m} going?","Como o %{m} vai?":"How is %{m} going?","Não passou pela bancada (o Montar na fábrica): as peças de dentro contam sem conferir uma a uma, e o resumo diz isso.":"It did not go through the bench (Assemble in the workshop): the parts inside count without checking one by one, and the summary says so.","Montada":"Assembled","Em peças":"In parts","Caixa montada":"Assembled box","Montado":"Assembled","Cancelar":"Cancel","Na bancada: %{u}":"On the bench: %{u}","Vai solta do módulo (%{jeito})":"Goes loose from the cabinet (%{jeito})","Saiu na carga %{n}":"Left in load %{n}","Carga dividida?":"Split load?","O que já foi bipado é a carga 1. Feche cada carga quando ela chegar; na última, a conferência completa.":"What has been scanned is load 1. Close each load when it arrives; on the last one, the full check.","O que já foi bipado é a carga 1. Feche cada carga quando ela sair; na última, a conferência completa.":"What has been scanned is load 1. Close each load when it leaves; on the last one, the full check.","Dividir":"Split","Fechar a carga %{n}":"Close load %{n}","A página guarda o que foi nesta carga. Na última, a conferência completa.":"The page keeps what went in this load. On the last one, the full check.","É a última carga":"It is the last load","Vem outra carga":"Another load is coming","O link da conferência veio cortado: peça para mandar de novo.":"The check link came cut off: ask for it to be sent again.","Abra antes o link da obra %{codigo} que a marcenaria mandou; depois, este link de novo.":"First open the link of job %{codigo} the workshop sent; then this link again.","Este link é da versão %{v} da obra; este celular tem a versão %{atual}. Peça o link novo.":"This link is from version %{v} of the job; this phone has version %{atual}. Ask for the new link.","Recebido: %{momento}, de %{quem} (%{data}).":"Received: %{momento}, from %{quem} (%{data}).","Lista nova: versão %{v}":"New list: version %{v}","As peças conferidas na versão %{de} continuam conferidas; as que mudaram voltaram para a lista.":"The parts checked in version %{de} stay checked; the ones that changed went back to the list.","O aparelho está sem espaço":"The device is out of space","A conferência não ficou guardada: não feche esta página até terminar.":"The check was not saved: do not close this page until you finish.","Não é uma etiqueta da conferência":"Not a check label","Leia o QR da etiqueta da peça.":"Read the QR on the part label.","É de outra obra":"It is from another job","Peça %{n} da obra %{codigo} (%{projeto}).":"Part %{n} of job %{codigo} (%{projeto}).","Peça %{n} da obra %{codigo}.":"Part %{n} of job %{codigo}.","Separe: não vai neste caminhão.":"Set it aside: it does not go on this truck.","Separe: não é desta obra.":"Set it aside: it is not from this job.","Etiqueta mais nova que a lista":"Label newer than the list","A etiqueta é da versão %{v}; esta lista é da versão %{atual}. Peça à marcenaria o link novo da obra.":"The label is from version %{v}; this list is version %{atual}. Ask the workshop for the new job link.","Não é desta lista":"Not from this list","Peça %{n} da versão %{v}: o módulo dela não está nesta lista.":"Part %{n} of version %{v}: its cabinet is not on this list.","Etiqueta antiga":"Old label","A peça %{n} mudou depois desta etiqueta (versão %{v}). Imprima a etiqueta nova e confira a peça.":"Part %{n} changed after this label (version %{v}). Print the new label and check the part.","Não é desta obra":"Not from this job","O número %{n} não está na lista: confira o número digitado.":"Number %{n} is not on the list: check the number typed.","Avariada às %{h}":"Damaged at %{h}","Já conferida às %{h}":"Already checked at %{h}","Está dentro: %{u}":"It is inside: %{u}","Já foi com a etiqueta dele, às %{h}.":"Already went with its label, at %{h}.","Bipe a etiqueta do módulo (ou da gaveta): ela vai dentro.":"Scan the cabinet (or drawer) label: the part goes inside.","Conferida":"Checked","Etiqueta de módulo da obra %{codigo}.":"Cabinet label of job %{codigo}.","O módulo %{m} não está nesta lista.":"Cabinet %{m} is not on this list.","O %{m} mudou depois desta etiqueta (versão %{v}). Imprima a etiqueta nova.":"%{m} changed after this label (version %{v}). Print the new label.","Esta gaveta não sai montada":"This drawer does not leave assembled","Confira as peças uma a uma.":"Check the parts one by one.","Este navegador não abre a câmera aqui. Use a pistola ou o Digitar nº.":"This browser does not open the camera here. Use the scanner gun or Type no.","A câmera não abriu (o navegador precisa da permissão). Use a pistola ou o Digitar nº.":"The camera did not open (the browser needs permission). Use the scanner gun or Type no.","Sem lanterna":"No flashlight","Este aparelho não acende a lanterna pela página.":"This device does not turn on the flashlight from the page.","Digitar o número da peça":"Type the part number","O número grande da etiqueta (ou o código inteiro, como K7Q2-2-45).":"The big number on the label (or the whole code, like K7Q2-2-45).","Conferir":"Check","Quem confere?":"Who is checking?","O nome vai no resumo do fim. Fica guardado neste aparelho.":"The name goes in the final summary. It stays saved on this device.","Continuar":"Continue","Lascou":"Chipped","Riscou":"Scratched","Medida errada":"Wrong size","Furação errada":"Wrong drilling","Fita soltando":"Edge band coming off","Outro":"Other","Peça %{n} avariada":"Part %{n} damaged","O que aconteceu":"What happened","Mais alguma coisa (opcional)":"Anything else (optional)","Trocar a foto":"Change the photo","Tirar a foto":"Take the photo","Não está avariada":"Not damaged","Guardar":"Save","Escolha o que aconteceu.":"Choose what happened.","Avariada: %{motivo}":"Damaged: %{motivo}","Vai para as pendências do resumo.":"It goes to the pending list of the summary.","Peça %{n}":"Part %{n}","Conferir sem bipar":"Check without scanning","Tirar: %{u}":"Remove: %{u}","Desfazer a conferida":"Undo the check","Ver a avaria":"See the damage","Avariada":"Damaged","Fechar":"Close","a etiqueta: %{n} peças dentro":"the label: %{n} parts inside","Os módulos e as gavetas":"The cabinets and the drawers","gaveta montada":"assembled drawer","na bancada agora":"on the bench now","vai dentro do %{m}":"goes inside %{m}","faltam %{n} de %{total}":"%{n} of %{total} missing","pronta para fechar":"ready to close","avariada":"damaged","vai solta":"goes loose","Abrir de novo":"Open again","Fechar: %{u}":"Close: %{u}","Montar agora":"Assemble now","Montar na fábrica":"Assemble in the workshop","Carregar o caminhão":"Load the truck","Chegou na obra":"Arrived at the site","Que peça é esta?":"Which part is this?","Conferência de peças: %{projeto} (obra %{codigo}, versão %{v})":"Parts check: %{projeto} (job %{codigo}, version %{v})","por %{nome}":"by %{nome}","Fechados: %{n} de %{total} (módulos e gavetas)":"Closed: %{n} of %{total} (cabinets and drawers)","1 peça":"1 part","%{n} peças":"%{n} parts","Por fechar %{n}:":"To close %{n}:","faltam %{n}":"%{n} missing","pronta, sem fechar":"ready, not closed","Avariada:":"Damaged:","Avariadas %{n}:":"Damaged %{n}:","carga %{n}":"load %{n}","Saíram na carga %{n} e não chegaram:":"Left in load %{n} and did not arrive:","Ficam para as próximas cargas: %{n} peças":"Left for the next loads: %{n} parts","Carga %{n}: 1 peça":"Load %{n}: 1 part","Carga %{n}: %{p} peças":"Load %{n}: %{p} parts","1 montado (módulo ou gaveta)":"1 assembled (cabinet or drawer)","%{u} montados (módulos e gavetas)":"%{u} assembled (cabinets and drawers)","montada, sem conferir as peças":"assembled, parts not checked","%{jeito}, sem conferir as peças":"%{jeito}, parts not checked","Conferidas: %{ok} de %{total} peças":"Checked: %{ok} of %{total} parts","Montados, numa bipada: %{n}":"Assembled, in one scan: %{n}","Faltam %{n}:":"Missing %{n}:","e mais %{n}":"and %{n} more","Tudo conferido.":"All checked.","Para o celular do caminhão (o que a bancada fechou):":"For the truck phone (what the bench closed):","Para o celular da obra (o que saiu em cada carga):":"For the site phone (what left in each load):","Voltar":"Back","Conferência de peças":"Parts check","Abra a obra":"Open the job","Toque no link da obra que a marcenaria mandou pelo WhatsApp, ou abra aqui o arquivo da obra.":"Tap the job link the workshop sent by WhatsApp, or open the job file here.","Abrir o arquivo da obra":"Open the job file","Obras neste aparelho":"Jobs on this device","obra %{codigo} · versão %{v}":"job %{codigo} · version %{v}","%{n} peças de %{m} módulos":"%{n} parts from %{m} cabinets","começar":"start","tudo conferido":"all checked","Quem confere: %{nome}":"Checked by: %{nome}","Outra obra":"Another job","obra %{codigo}":"job %{codigo}","por fechar de %{total} (módulos e gavetas)":"to close of %{total} (cabinets and drawers)","nenhum por fechar de %{total}":"none left to close of %{total}","faltam de %{total}":"missing of %{total}","falta nenhuma de %{total}":"none of %{total} missing","1 avariada (nas pendências)":"1 damaged (in the pending list)","%{n} avariadas (nas pendências)":"%{n} damaged (in the pending list)","Bipe a etiqueta: a página diz que peça é, de que módulo e onde vai. Nada é conferido aqui.":"Scan the label: the page tells which part it is, its cabinet and where it goes. Nothing is checked here.","Lanterna":"Flashlight","Digitar nº":"Type no.","Carga dividida":"Split load","Terminar":"Finish","Os módulos":"The cabinets","tudo":"all","Não feche o caminhão":"Do not close the truck","Faltam peças na obra":"Parts missing at the site","Falta 1 peça de %{total}.":"1 part of %{total} is missing.","Faltam %{n} peças de %{total}.":"%{n} parts of %{total} are missing.","Tudo conferido":"All checked","%{total} peças, às %{h}":"%{total} parts, at %{h}","1 avariada: está nas pendências do resumo.":"1 damaged: it is in the pending list of the summary.","%{n} avariadas: estão nas pendências do resumo.":"%{n} damaged: they are in the pending list of the summary.","Mandar o resumo à marcenaria":"Send the summary to the workshop","Voltar a conferir":"Back to checking","Onde procurar":"Where to look","Dentro: %{u} (bipe a etiqueta)":"Inside: %{u} (scan the label)","a %{o}ª do corte":"cut no. %{o}","Pendências: as avariadas":"Pending: the damaged ones","Recomeçar esta conferência":"Start this check over","Recomeçar a conferência?":"Start the check over?","As peças conferidas e as avariadas de %{momento} voltam para a lista.":"The checked and the damaged parts of %{momento} go back to the list.","Recomeçar":"Start over","Faltam fechar %{n}":"%{n} still to close","Tudo montado":"All assembled","O resumo leva o link do que a bancada fechou: aberto no celular do caminhão, o módulo fechado é uma bipada só.":"The summary carries the link of what the bench closed: opened on the truck phone, a closed cabinet is a single scan.","Por fechar":"To close","Carga %{n} fechada":"Load %{n} closed","Mandar o resumo da carga %{n}":"Send the summary of load %{n}","Começar a carga %{n}":"Start load %{n}","Este arquivo não é o arquivo da obra.":"This file is not the job file.","Este navegador é antigo para a conferência: atualize o navegador do celular e abra o link de novo.":"This browser is too old for the check: update the phone browser and open the link again.","O link da obra veio cortado. Peça à marcenaria para mandar de novo (ou o arquivo da obra).":"The job link came cut off. Ask the workshop to send it again (or the job file).","Esta é a etiqueta do módulo %{m} da obra %{codigo}. Para conferir, abra antes o link da obra que a marcenaria mandou.":"This is the label of cabinet %{m} of job %{codigo}. To check, first open the job link the workshop sent.","Esta é a peça %{n} da obra %{codigo}. Para conferir, abra antes o link da obra que a marcenaria mandou.":"This is part %{n} of job %{codigo}. To check it, first open the job link the workshop sent."},"es":{"Este link é da versão %{v} da obra; o aparelho já tem a versão %{atual}, que vale.":"Este enlace es de la versión %{v} de la obra; el aparato ya tiene la versión %{atual}, que es la que vale.","O aparelho está sem espaço para guardar a obra: a conferência vale só enquanto esta página estiver aberta.":"El aparato no tiene espacio para guardar la obra: la verificación vale solo mientras esta página esté abierta.","chapa %{c} de %{t}, a %{o}ª do corte":"tablero %{c} de %{t}, la %{o}ª del corte","chapa %{c} de %{t}":"tablero %{c} de %{t}","montado":"armado","caixa montada":"caja armada","em peças":"en piezas","%{m} · gaveta %{k}":"%{m} · cajón %{k}","%{m} · gaveta %{k} de %{t}":"%{m} · cajón %{k} de %{t}","O %{m} sai em peças":"El %{m} sale en piezas","Não passa pela bancada: a peça se confere no Carregar o caminhão.":"No pasa por el banco: la pieza se verifica en Cargar el camión.","Já entrou às %{h}":"Ya entró a las %{h}","Não conta duas vezes.":"No cuenta dos veces.","É do %{m}, não do %{aberto}":"Es del %{m}, no del %{aberto}","Separe: não entra no módulo aberto. Para montar o %{m}, bipe a etiqueta dele.":"Sepárela: no entra en el módulo abierto. Para armar el %{m}, escanee su etiqueta.","Vai solta":"Va suelta","Não entra":"No entra","O %{m} já está fechado: a peça vai solta no caminhão.":"El %{m} ya está cerrado: la pieza va suelta en el camión.","O que leva esta peça no %{m} já está completo ou fechado.":"Lo que lleva esta pieza en el %{m} ya está completo o cerrado.","Vai dentro: %{u}":"Va dentro: %{u}","Entrou: %{u}":"Entró: %{u}","Etiqueta da versão %{v}: a peça não mudou, vale.":"Etiqueta de la versión %{v}: la pieza no cambió, vale.","A solta bipada na bancada vai dentro do módulo.":"La pieza suelta escaneada en el banco va dentro del módulo.","A gaveta %{k} vai dentro do %{m}":"El cajón %{k} va dentro del %{m}","No caminhão, ela vai com o módulo.":"En el camión, va con el módulo.","Gaveta fechada às %{h}":"Cajón cerrado a las %{h}","Módulo fechado às %{h}":"Módulo cerrado a las %{h}","Vai dentro do %{m}.":"Va dentro del %{m}.","Montando: %{u}":"Armando: %{u}","Bipe cada peça ao pegar para montar.":"Escanee cada pieza al tomarla para armar.","Completa: bipe a etiqueta de novo para fechar.":"Completo: escanee la etiqueta de nuevo para cerrar.","Não feche: falta 1 peça":"No cierre: falta 1 pieza","Não feche: faltam %{n} peças":"No cierre: faltan %{n} piezas","1 solta":"1 suelta","%{n} soltas":"%{n} sueltas","1 gaveta à parte":"1 cajón aparte","%{n} gavetas à parte":"%{n} cajones aparte","Gaveta fechada: %{u}":"Cajón cerrado: %{u}","Módulo fechado: %{u}":"Módulo cerrado: %{u}","No caminhão, à parte: %{lista}.":"En el camión, aparte: %{lista}.","Abrir de novo: %{u}?":"¿Abrir de nuevo: %{u}?","As peças que entraram continuam nela; ela fecha de novo completa.":"Las piezas que entraron siguen en él; se cierra de nuevo completo.","Abrir":"Abrir","Etiqueta já bipada às %{h}":"Etiqueta ya escaneada a las %{h}","Está dentro do %{m}":"Está dentro del %{m}","A gaveta vai com o módulo: bipe a etiqueta dele.":"El cajón va con el módulo: escanee su etiqueta.","Vai em peças":"Va en piezas","Bipe as peças uma a uma.":"Escanee las piezas una por una.","Conferido: %{u}":"Verificado: %{u}","1 peça dentro":"1 pieza dentro","%{n} peças dentro":"%{n} piezas dentro","na bancada às %{h}":"en el banco a las %{h}","sem conferir as peças":"sin verificar las piezas","Como a gaveta %{k} do %{m} vai?":"¿Cómo va el cajón %{k} del %{m}?","Como o %{m} vai?":"¿Cómo va el %{m}?","Não passou pela bancada (o Montar na fábrica): as peças de dentro contam sem conferir uma a uma, e o resumo diz isso.":"No pasó por el banco (Armar en el taller): las piezas de dentro cuentan sin verificar una por una, y el resumen lo dice.","Montada":"Armado","Em peças":"En piezas","Caixa montada":"Caja armada","Montado":"Armado","Cancelar":"Cancelar","Na bancada: %{u}":"En el banco: %{u}","Vai solta do módulo (%{jeito})":"Va suelta del módulo (%{jeito})","Saiu na carga %{n}":"Salió en la carga %{n}","Carga dividida?":"¿Carga dividida?","O que já foi bipado é a carga 1. Feche cada carga quando ela chegar; na última, a conferência completa.":"Lo ya escaneado es la carga 1. Cierre cada carga cuando llegue; en la última, la verificación completa.","O que já foi bipado é a carga 1. Feche cada carga quando ela sair; na última, a conferência completa.":"Lo ya escaneado es la carga 1. Cierre cada carga cuando salga; en la última, la verificación completa.","Dividir":"Dividir","Fechar a carga %{n}":"Cerrar la carga %{n}","A página guarda o que foi nesta carga. Na última, a conferência completa.":"La página guarda lo que fue en esta carga. En la última, la verificación completa.","É a última carga":"Es la última carga","Vem outra carga":"Viene otra carga","O link da conferência veio cortado: peça para mandar de novo.":"El enlace de la verificación llegó cortado: pida que lo manden de nuevo.","Abra antes o link da obra %{codigo} que a marcenaria mandou; depois, este link de novo.":"Abra antes el enlace de la obra %{codigo} que mandó la carpintería; después, este enlace de nuevo.","Este link é da versão %{v} da obra; este celular tem a versão %{atual}. Peça o link novo.":"Este enlace es de la versión %{v} de la obra; este celular tiene la versión %{atual}. Pida el enlace nuevo.","Recebido: %{momento}, de %{quem} (%{data}).":"Recibido: %{momento}, de %{quem} (%{data}).","Lista nova: versão %{v}":"Lista nueva: versión %{v}","As peças conferidas na versão %{de} continuam conferidas; as que mudaram voltaram para a lista.":"Las piezas verificadas en la versión %{de} siguen verificadas; las que cambiaron volvieron a la lista.","O aparelho está sem espaço":"El aparato está sin espacio","A conferência não ficou guardada: não feche esta página até terminar.":"La verificación no quedó guardada: no cierre esta página hasta terminar.","Não é uma etiqueta da conferência":"No es una etiqueta de la verificación","Leia o QR da etiqueta da peça.":"Lea el QR de la etiqueta de la pieza.","É de outra obra":"Es de otra obra","Peça %{n} da obra %{codigo} (%{projeto}).":"Pieza %{n} de la obra %{codigo} (%{projeto}).","Peça %{n} da obra %{codigo}.":"Pieza %{n} de la obra %{codigo}.","Separe: não vai neste caminhão.":"Sepárela: no va en este camión.","Separe: não é desta obra.":"Sepárela: no es de esta obra.","Etiqueta mais nova que a lista":"Etiqueta más nueva que la lista","A etiqueta é da versão %{v}; esta lista é da versão %{atual}. Peça à marcenaria o link novo da obra.":"La etiqueta es de la versión %{v}; esta lista es de la versión %{atual}. Pida a la carpintería el enlace nuevo de la obra.","Não é desta lista":"No es de esta lista","Peça %{n} da versão %{v}: o módulo dela não está nesta lista.":"Pieza %{n} de la versión %{v}: su módulo no está en esta lista.","Etiqueta antiga":"Etiqueta antigua","A peça %{n} mudou depois desta etiqueta (versão %{v}). Imprima a etiqueta nova e confira a peça.":"La pieza %{n} cambió después de esta etiqueta (versión %{v}). Imprima la etiqueta nueva y verifique la pieza.","Não é desta obra":"No es de esta obra","O número %{n} não está na lista: confira o número digitado.":"El número %{n} no está en la lista: revise el número escrito.","Avariada às %{h}":"Dañada a las %{h}","Já conferida às %{h}":"Ya verificada a las %{h}","Está dentro: %{u}":"Está dentro: %{u}","Já foi com a etiqueta dele, às %{h}.":"Ya fue con su etiqueta, a las %{h}.","Bipe a etiqueta do módulo (ou da gaveta): ela vai dentro.":"Escanee la etiqueta del módulo (o del cajón): la pieza va dentro.","Conferida":"Verificada","Etiqueta de módulo da obra %{codigo}.":"Etiqueta de módulo de la obra %{codigo}.","O módulo %{m} não está nesta lista.":"El módulo %{m} no está en esta lista.","O %{m} mudou depois desta etiqueta (versão %{v}). Imprima a etiqueta nova.":"El %{m} cambió después de esta etiqueta (versión %{v}). Imprima la etiqueta nueva.","Esta gaveta não sai montada":"Este cajón no sale armado","Confira as peças uma a uma.":"Verifique las piezas una por una.","Este navegador não abre a câmera aqui. Use a pistola ou o Digitar nº.":"Este navegador no abre la cámara aquí. Use la pistola o Escribir nº.","A câmera não abriu (o navegador precisa da permissão). Use a pistola ou o Digitar nº.":"La cámara no abrió (el navegador necesita el permiso). Use la pistola o Escribir nº.","Sem lanterna":"Sin linterna","Este aparelho não acende a lanterna pela página.":"Este aparato no enciende la linterna desde la página.","Digitar o número da peça":"Escribir el número de la pieza","O número grande da etiqueta (ou o código inteiro, como K7Q2-2-45).":"El número grande de la etiqueta (o el código entero, como K7Q2-2-45).","Conferir":"Verificar","Quem confere?":"¿Quién verifica?","O nome vai no resumo do fim. Fica guardado neste aparelho.":"El nombre va en el resumen del final. Queda guardado en este aparato.","Continuar":"Continuar","Lascou":"Astillada","Riscou":"Rayada","Medida errada":"Medida errada","Furação errada":"Perforación errada","Fita soltando":"Canto despegándose","Outro":"Otro","Peça %{n} avariada":"Pieza %{n} dañada","O que aconteceu":"Qué pasó","Mais alguma coisa (opcional)":"Algo más (opcional)","Trocar a foto":"Cambiar la foto","Tirar a foto":"Sacar la foto","Não está avariada":"No está dañada","Guardar":"Guardar","Escolha o que aconteceu.":"Elija lo que pasó.","Avariada: %{motivo}":"Dañada: %{motivo}","Vai para as pendências do resumo.":"Va a los pendientes del resumen.","Peça %{n}":"Pieza %{n}","Conferir sem bipar":"Verificar sin leer","Tirar: %{u}":"Quitar: %{u}","Desfazer a conferida":"Deshacer la verificada","Ver a avaria":"Ver el daño","Avariada":"Dañada","Fechar":"Cerrar","a etiqueta: %{n} peças dentro":"la etiqueta: %{n} piezas dentro","Os módulos e as gavetas":"Los módulos y los cajones","gaveta montada":"cajón armado","na bancada agora":"en el banco ahora","vai dentro do %{m}":"va dentro del %{m}","faltam %{n} de %{total}":"faltan %{n} de %{total}","pronta para fechar":"listo para cerrar","avariada":"dañada","vai solta":"va suelta","Abrir de novo":"Abrir de nuevo","Fechar: %{u}":"Cerrar: %{u}","Montar agora":"Armar ahora","Montar na fábrica":"Armar en el taller","Carregar o caminhão":"Cargar el camión","Chegou na obra":"Llegó a la obra","Que peça é esta?":"¿Qué pieza es esta?","Conferência de peças: %{projeto} (obra %{codigo}, versão %{v})":"Verificación de piezas: %{projeto} (obra %{codigo}, versión %{v})","por %{nome}":"por %{nome}","Fechados: %{n} de %{total} (módulos e gavetas)":"Cerrados: %{n} de %{total} (módulos y cajones)","1 peça":"1 pieza","%{n} peças":"%{n} piezas","Por fechar %{n}:":"Por cerrar %{n}:","faltam %{n}":"faltan %{n}","pronta, sem fechar":"listo, sin cerrar","Avariada:":"Dañada:","Avariadas %{n}:":"Dañadas %{n}:","carga %{n}":"carga %{n}","Saíram na carga %{n} e não chegaram:":"Salieron en la carga %{n} y no llegaron:","Ficam para as próximas cargas: %{n} peças":"Quedan para las próximas cargas: %{n} piezas","Carga %{n}: 1 peça":"Carga %{n}: 1 pieza","Carga %{n}: %{p} peças":"Carga %{n}: %{p} piezas","1 montado (módulo ou gaveta)":"1 armado (módulo o cajón)","%{u} montados (módulos e gavetas)":"%{u} armados (módulos y cajones)","montada, sem conferir as peças":"armado, sin verificar las piezas","%{jeito}, sem conferir as peças":"%{jeito}, sin verificar las piezas","Conferidas: %{ok} de %{total} peças":"Verificadas: %{ok} de %{total} piezas","Montados, numa bipada: %{n}":"Armados, en un escaneo: %{n}","Faltam %{n}:":"Faltan %{n}:","e mais %{n}":"y %{n} más","Tudo conferido.":"Todo verificado.","Para o celular do caminhão (o que a bancada fechou):":"Para el celular del camión (lo que el banco cerró):","Para o celular da obra (o que saiu em cada carga):":"Para el celular de la obra (lo que salió en cada carga):","Voltar":"Volver","Conferência de peças":"Verificación de piezas","Abra a obra":"Abra la obra","Toque no link da obra que a marcenaria mandou pelo WhatsApp, ou abra aqui o arquivo da obra.":"Toque el enlace de la obra que la carpintería mandó por WhatsApp, o abra aquí el archivo de la obra.","Abrir o arquivo da obra":"Abrir el archivo de la obra","Obras neste aparelho":"Obras en este aparato","obra %{codigo} · versão %{v}":"obra %{codigo} · versión %{v}","%{n} peças de %{m} módulos":"%{n} piezas de %{m} módulos","começar":"empezar","tudo conferido":"todo verificado","Quem confere: %{nome}":"Verifica: %{nome}","Outra obra":"Otra obra","obra %{codigo}":"obra %{codigo}","por fechar de %{total} (módulos e gavetas)":"por cerrar de %{total} (módulos y cajones)","nenhum por fechar de %{total}":"ninguno por cerrar de %{total}","faltam de %{total}":"faltan de %{total}","falta nenhuma de %{total}":"no falta ninguna de %{total}","1 avariada (nas pendências)":"1 dañada (en los pendientes)","%{n} avariadas (nas pendências)":"%{n} dañadas (en los pendientes)","Bipe a etiqueta: a página diz que peça é, de que módulo e onde vai. Nada é conferido aqui.":"Lea la etiqueta: la página dice qué pieza es, de qué módulo y dónde va. Aquí no se verifica nada.","Lanterna":"Linterna","Digitar nº":"Escribir nº","Carga dividida":"Carga dividida","Terminar":"Terminar","Os módulos":"Los módulos","tudo":"todo","Não feche o caminhão":"No cierre el camión","Faltam peças na obra":"Faltan piezas en la obra","Falta 1 peça de %{total}.":"Falta 1 pieza de %{total}.","Faltam %{n} peças de %{total}.":"Faltan %{n} piezas de %{total}.","Tudo conferido":"Todo verificado","%{total} peças, às %{h}":"%{total} piezas, a las %{h}","1 avariada: está nas pendências do resumo.":"1 dañada: está en los pendientes del resumen.","%{n} avariadas: estão nas pendências do resumo.":"%{n} dañadas: están en los pendientes del resumen.","Mandar o resumo à marcenaria":"Mandar el resumen a la carpintería","Voltar a conferir":"Volver a verificar","Onde procurar":"Dónde buscar","Dentro: %{u} (bipe a etiqueta)":"Dentro: %{u} (escanee la etiqueta)","a %{o}ª do corte":"la %{o}ª del corte","Pendências: as avariadas":"Pendientes: las dañadas","Recomeçar esta conferência":"Recomenzar esta verificación","Recomeçar a conferência?":"¿Recomenzar la verificación?","As peças conferidas e as avariadas de %{momento} voltam para a lista.":"Las piezas verificadas y las dañadas de %{momento} vuelven a la lista.","Recomeçar":"Recomenzar","Faltam fechar %{n}":"Faltan cerrar %{n}","Tudo montado":"Todo armado","O resumo leva o link do que a bancada fechou: aberto no celular do caminhão, o módulo fechado é uma bipada só.":"El resumen lleva el enlace de lo que el banco cerró: abierto en el celular del camión, el módulo cerrado es un solo escaneo.","Por fechar":"Por cerrar","Carga %{n} fechada":"Carga %{n} cerrada","Mandar o resumo da carga %{n}":"Mandar el resumen de la carga %{n}","Começar a carga %{n}":"Empezar la carga %{n}","Este arquivo não é o arquivo da obra.":"Este archivo no es el archivo de la obra.","Este navegador é antigo para a conferência: atualize o navegador do celular e abra o link de novo.":"Este navegador es antiguo para la verificación: actualice el navegador del celular y abra el enlace de nuevo.","O link da obra veio cortado. Peça à marcenaria para mandar de novo (ou o arquivo da obra).":"El enlace de la obra llegó cortado. Pida a la carpintería que lo mande de nuevo (o el archivo de la obra).","Esta é a etiqueta do módulo %{m} da obra %{codigo}. Para conferir, abra antes o link da obra que a marcenaria mandou.":"Esta es la etiqueta del módulo %{m} de la obra %{codigo}. Para verificar, abra antes el enlace de la obra que mandó la carpintería.","Esta é a peça %{n} da obra %{codigo}. Para conferir, abra antes o link da obra que a marcenaria mandou.":"Esta es la pieza %{n} de la obra %{codigo}. Para verificar, abra antes el enlace de la obra que mandó la carpintería."}},"marca":"Clique e Corte","endereco":"https://o.cliqueecorte.com.br/"};</script>
+<script>window.IKO_PAGINA = {"textos":{"en":{"Este link é da versão %{v} da obra; o aparelho já tem a versão %{atual}, que vale.":"This link is version %{v} of the job; the device already has version %{atual}, which is the valid one.","O aparelho está sem espaço para guardar a obra: a conferência vale só enquanto esta página estiver aberta.":"The device has no space to keep the job: the check only lasts while this page is open.","chapa %{c} de %{t}, a %{o}ª do corte":"sheet %{c} of %{t}, cut no. %{o}","chapa %{c} de %{t}":"sheet %{c} of %{t}","montado":"assembled","caixa montada":"assembled box","em peças":"in parts","%{m} · gaveta %{k}":"%{m} · drawer %{k}","%{m} · gaveta %{k} de %{t}":"%{m} · drawer %{k} of %{t}","O %{m} sai em peças":"%{m} leaves in parts","Não passa pela bancada: a peça se confere no Carregar o caminhão.":"It does not go through the bench: the part is checked in Load the truck.","Já entrou às %{h}":"Already went in at %{h}","Não conta duas vezes.":"It does not count twice.","É do %{m}, não do %{aberto}":"It belongs to %{m}, not %{aberto}","Separe: não entra no módulo aberto. Para montar o %{m}, bipe a etiqueta dele.":"Set it aside: it does not go in the open cabinet. To assemble %{m}, scan its label.","Vai solta":"Goes loose","Não entra":"Does not go in","O %{m} já está fechado: a peça vai solta no caminhão.":"%{m} is already closed: the part goes loose on the truck.","O que leva esta peça no %{m} já está completo ou fechado.":"What takes this part in %{m} is already complete or closed.","Vai dentro: %{u}":"Goes inside: %{u}","Entrou: %{u}":"Went in: %{u}","Etiqueta da versão %{v}: a peça não mudou, vale.":"Label from version %{v}: the part did not change, it counts.","A solta bipada na bancada vai dentro do módulo.":"The loose part scanned at the bench goes inside the cabinet.","A gaveta %{k} vai dentro do %{m}":"Drawer %{k} goes inside %{m}","No caminhão, ela vai com o módulo.":"On the truck, it goes with the cabinet.","Gaveta fechada às %{h}":"Drawer closed at %{h}","Módulo fechado às %{h}":"Cabinet closed at %{h}","Vai dentro do %{m}.":"Goes inside %{m}.","Montando: %{u}":"Assembling: %{u}","Bipe cada peça ao pegar para montar.":"Scan each part as you pick it up to assemble.","Completa: bipe a etiqueta de novo para fechar.":"Complete: scan the label again to close.","Não feche: falta 1 peça":"Do not close: 1 part missing","Não feche: faltam %{n} peças":"Do not close: %{n} parts missing","1 solta":"1 loose","%{n} soltas":"%{n} loose","1 gaveta à parte":"1 drawer separate","%{n} gavetas à parte":"%{n} drawers separate","Gaveta fechada: %{u}":"Drawer closed: %{u}","Módulo fechado: %{u}":"Cabinet closed: %{u}","No caminhão, à parte: %{lista}.":"On the truck, separate: %{lista}.","Abrir de novo: %{u}?":"Open again: %{u}?","As peças que entraram continuam nela; ela fecha de novo completa.":"The parts that went in stay in it; it closes again when complete.","Abrir":"Open","Etiqueta já bipada às %{h}":"Label already scanned at %{h}","Está dentro do %{m}":"It is inside %{m}","A gaveta vai com o módulo: bipe a etiqueta dele.":"The drawer goes with the cabinet: scan its label.","Vai em peças":"Goes in parts","Bipe as peças uma a uma.":"Scan the parts one by one.","Conferido: %{u}":"Checked: %{u}","1 peça dentro":"1 part inside","%{n} peças dentro":"%{n} parts inside","na bancada às %{h}":"on the bench at %{h}","sem conferir as peças":"parts not checked","Como a gaveta %{k} do %{m} vai?":"How is drawer %{k} of %{m} going?","Como o %{m} vai?":"How is %{m} going?","Não passou pela bancada (o Montar na fábrica): as peças de dentro contam sem conferir uma a uma, e o resumo diz isso.":"It did not go through the bench (Assemble in the workshop): the parts inside count without checking one by one, and the summary says so.","Montada":"Assembled","Em peças":"In parts","Caixa montada":"Assembled box","Montado":"Assembled","Cancelar":"Cancel","Na bancada: %{u}":"On the bench: %{u}","Vai solta do módulo (%{jeito})":"Goes loose from the cabinet (%{jeito})","Saiu na carga %{n}":"Left in load %{n}","de frente, pela esquerda":"from the front, left side","de frente, pela direita":"from the front, right side","de trás, pela direita":"from the back, right side","de trás, pela esquerda":"from the back, left side","toque no desenho para girar":"tap the drawing to turn it","à esquerda":"to the left","à direita":"to the right","na frente":"in front","atrás":"back","embaixo":"bottom","em cima":"top","%{a} e %{b}":"%{a} and %{b}","furos":"holes","para dentro":"facing in","para fora":"facing out","escareado":"countersink","fita":"edge banding","em volta":"all around","1 dobradiça":"1 hinge","%{n} dobradiças":"%{n} hinges","%{mm} mm de cima":"%{mm} mm from the top","%{mm} mm de baixo":"%{mm} mm from the bottom","no meio":"in the middle","%{mm} mm da esquerda":"%{mm} mm from the left","%{mm} mm da direita":"%{mm} mm from the right","puxador":"handle","%{k} de %{t}":"%{k} of %{t}","o lado esquerdo":"the left side","o lado direito":"the right side","gaveta":"drawer","encosta:":"touches:","Perguntar à fábrica":"Ask the workshop","%{m} montado às %{h}":"%{m} assembled at %{h}","✓ Montado":"✓ Assembled","O %{m} não está montado?":"Is %{m} not assembled?","Ele volta para os módulos por montar.":"It goes back to the cabinets to assemble.","Não está montado":"Not assembled","aqui: %{lugar}":"here: %{lugar}","Fechar":"Close","Obra %{codigo} — %{projeto}":"Job %{codigo} — %{projeto}","Peça %{n} · %{nome}":"Part %{n} · %{nome}","Abre o WhatsApp da marcenaria com a peça certa: escreva a dúvida e, se ajudar, tire a foto.":"Opens the workshop's WhatsApp with the right part: write the question and, if it helps, take the photo.","A dúvida":"The question","Tirar a foto":"Take the photo","Trocar a foto":"Change the photo","Mandar pelo WhatsApp":"Send via WhatsApp","Escreva a dúvida (ou tire a foto).":"Write the question (or take the photo).","Dúvida: %{texto}":"Question: %{texto}","Os módulos":"The cabinets","por montar":"to assemble","Falta montar 1 módulo":"1 cabinet left to assemble","Faltam montar %{n} módulos":"%{n} cabinets left to assemble","Tudo montado":"All assembled","%{ok} de %{total} módulos montados":"%{ok} of %{total} cabinets assembled","por %{nome}":"by %{nome}","Mandar o resumo à marcenaria":"Send the summary to the workshop","Voltar a montar":"Back to assembling","Por montar":"To assemble","Conferência de peças: %{projeto} (obra %{codigo}, versão %{v})":"Parts check: %{projeto} (job %{codigo}, version %{v})","Montados: %{ok} de %{total} módulos":"Assembled: %{ok} of %{total} cabinets","Por montar %{n}:":"To assemble %{n}:","Tudo montado.":"All assembled.","Carga dividida?":"Split load?","O que já foi bipado é a carga 1. Feche cada carga quando ela chegar; na última, a conferência completa.":"What has been scanned is load 1. Close each load when it arrives; on the last one, the full check.","O que já foi bipado é a carga 1. Feche cada carga quando ela sair; na última, a conferência completa.":"What has been scanned is load 1. Close each load when it leaves; on the last one, the full check.","Dividir":"Split","Fechar a carga %{n}":"Close load %{n}","A página guarda o que foi nesta carga. Na última, a conferência completa.":"The page keeps what went in this load. On the last one, the full check.","É a última carga":"It is the last load","Vem outra carga":"Another load is coming","O link da conferência veio cortado: peça para mandar de novo.":"The check link came cut off: ask for it to be sent again.","Abra antes o link da obra %{codigo} que a marcenaria mandou; depois, este link de novo.":"First open the link of job %{codigo} the workshop sent; then this link again.","Este link é da versão %{v} da obra; este celular tem a versão %{atual}. Peça o link novo.":"This link is from version %{v} of the job; this phone has version %{atual}. Ask for the new link.","Recebido: %{momento}, de %{quem} (%{data}).":"Received: %{momento}, from %{quem} (%{data}).","Lista nova: versão %{v}":"New list: version %{v}","Os módulos montados na versão %{de} que não mudaram continuam montados.":"The cabinets assembled in version %{de} that did not change stay assembled.","As peças conferidas na versão %{de} continuam conferidas; as que mudaram voltaram para a lista.":"The parts checked in version %{de} stay checked; the ones that changed went back to the list.","O aparelho está sem espaço":"The device is out of space","A conferência não ficou guardada: não feche esta página até terminar.":"The check was not saved: do not close this page until you finish.","Não é uma etiqueta da conferência":"Not a check label","Leia o QR da etiqueta da peça.":"Read the QR on the part label.","É de outra obra":"It is from another job","Peça %{n} da obra %{codigo} (%{projeto}).":"Part %{n} of job %{codigo} (%{projeto}).","Peça %{n} da obra %{codigo}.":"Part %{n} of job %{codigo}.","Separe: não vai neste caminhão.":"Set it aside: it does not go on this truck.","Separe: não é desta obra.":"Set it aside: it is not from this job.","Etiqueta mais nova que a lista":"Label newer than the list","A etiqueta é da versão %{v}; esta lista é da versão %{atual}. Peça à marcenaria o link novo da obra.":"The label is from version %{v}; this list is version %{atual}. Ask the workshop for the new job link.","Não é desta lista":"Not from this list","Peça %{n} da versão %{v}: o módulo dela não está nesta lista.":"Part %{n} of version %{v}: its cabinet is not on this list.","Etiqueta antiga":"Old label","A peça %{n} mudou depois desta etiqueta (versão %{v}). Imprima a etiqueta nova e confira a peça.":"Part %{n} changed after this label (version %{v}). Print the new label and check the part.","Não é desta obra":"Not from this job","O número %{n} não está na lista: confira o número digitado.":"Number %{n} is not on the list: check the number typed.","Avariada às %{h}":"Damaged at %{h}","Já conferida às %{h}":"Already checked at %{h}","Está dentro: %{u}":"It is inside: %{u}","Já foi com a etiqueta dele, às %{h}.":"Already went with its label, at %{h}.","Bipe a etiqueta do módulo (ou da gaveta): ela vai dentro.":"Scan the cabinet (or drawer) label: the part goes inside.","Conferida":"Checked","Etiqueta de módulo da obra %{codigo}.":"Cabinet label of job %{codigo}.","O módulo %{m} não está nesta lista.":"Cabinet %{m} is not on this list.","O %{m} mudou depois desta etiqueta (versão %{v}). Imprima a etiqueta nova.":"%{m} changed after this label (version %{v}). Print the new label.","Esta gaveta não sai montada":"This drawer does not leave assembled","Confira as peças uma a uma.":"Check the parts one by one.","Este navegador não abre a câmera aqui. Use a pistola ou o Digitar nº.":"This browser does not open the camera here. Use the scanner gun or Type no.","A câmera não abriu (o navegador precisa da permissão). Use a pistola ou o Digitar nº.":"The camera did not open (the browser needs permission). Use the scanner gun or Type no.","Sem lanterna":"No flashlight","Este aparelho não acende a lanterna pela página.":"This device does not turn on the flashlight from the page.","Digitar o número da peça":"Type the part number","O número grande da etiqueta (ou o código inteiro, como K7Q2-2-45).":"The big number on the label (or the whole code, like K7Q2-2-45).","Ver":"View","Conferir":"Check","Quem confere?":"Who is checking?","O nome vai no resumo do fim. Fica guardado neste aparelho.":"The name goes in the final summary. It stays saved on this device.","Continuar":"Continue","Lascou":"Chipped","Riscou":"Scratched","Medida errada":"Wrong size","Furação errada":"Wrong drilling","Fita soltando":"Edge band coming off","Outro":"Other","Peça %{n} avariada":"Part %{n} damaged","O que aconteceu":"What happened","Mais alguma coisa (opcional)":"Anything else (optional)","Não está avariada":"Not damaged","Guardar":"Save","Escolha o que aconteceu.":"Choose what happened.","Avariada: %{motivo}":"Damaged: %{motivo}","Vai para as pendências do resumo.":"It goes to the pending list of the summary.","Peça %{n}":"Part %{n}","Conferir sem bipar":"Check without scanning","Tirar: %{u}":"Remove: %{u}","Desfazer a conferida":"Undo the check","Ver a avaria":"See the damage","Avariada":"Damaged","a etiqueta: %{n} peças dentro":"the label: %{n} parts inside","Os módulos e as gavetas":"The cabinets and the drawers","gaveta montada":"assembled drawer","na bancada agora":"on the bench now","vai dentro do %{m}":"goes inside %{m}","faltam %{n} de %{total}":"%{n} of %{total} missing","pronta para fechar":"ready to close","avariada":"damaged","vai solta":"goes loose","Abrir de novo":"Open again","Fechar: %{u}":"Close: %{u}","Montar agora":"Assemble now","Montar na fábrica":"Assemble in the workshop","Montar na obra":"Assemble on site","Carregar o caminhão":"Load the truck","Chegou na obra":"Arrived at the site","Que peça é esta?":"Which part is this?","Fechados: %{n} de %{total} (módulos e gavetas)":"Closed: %{n} of %{total} (cabinets and drawers)","1 peça":"1 part","%{n} peças":"%{n} parts","Por fechar %{n}:":"To close %{n}:","faltam %{n}":"%{n} missing","pronta, sem fechar":"ready, not closed","Avariada:":"Damaged:","Avariadas %{n}:":"Damaged %{n}:","carga %{n}":"load %{n}","Saíram na carga %{n} e não chegaram:":"Left in load %{n} and did not arrive:","Ficam para as próximas cargas: %{n} peças":"Left for the next loads: %{n} parts","Carga %{n}: 1 peça":"Load %{n}: 1 part","Carga %{n}: %{p} peças":"Load %{n}: %{p} parts","1 montado (módulo ou gaveta)":"1 assembled (cabinet or drawer)","%{u} montados (módulos e gavetas)":"%{u} assembled (cabinets and drawers)","montada, sem conferir as peças":"assembled, parts not checked","%{jeito}, sem conferir as peças":"%{jeito}, parts not checked","Conferidas: %{ok} de %{total} peças":"Checked: %{ok} of %{total} parts","Montados, numa bipada: %{n}":"Assembled, in one scan: %{n}","Faltam %{n}:":"Missing %{n}:","e mais %{n}":"and %{n} more","Tudo conferido.":"All checked.","Para o celular do caminhão (o que a bancada fechou):":"For the truck phone (what the bench closed):","Para o celular da obra (o que saiu em cada carga):":"For the site phone (what left in each load):","Voltar":"Back","Conferência de peças":"Parts check","Abra a obra":"Open the job","Toque no link da obra que a marcenaria mandou pelo WhatsApp, ou abra aqui o arquivo da obra.":"Tap the job link the workshop sent by WhatsApp, or open the job file here.","Abrir o arquivo da obra":"Open the job file","Obras neste aparelho":"Jobs on this device","obra %{codigo} · versão %{v}":"job %{codigo} · version %{v}","%{n} peças de %{m} módulos":"%{n} parts from %{m} cabinets","começar":"start","%{n} de %{total} montados":"%{n} of %{total} assembled","tudo montado":"all assembled","tudo conferido":"all checked","Quem confere: %{nome}":"Checked by: %{nome}","Outra obra":"Another job","obra %{codigo}":"job %{codigo}","por montar de %{total} módulos":"to assemble of %{total} cabinets","nenhum por montar de %{total} módulos":"none left to assemble of %{total} cabinets","por fechar de %{total} (módulos e gavetas)":"to close of %{total} (cabinets and drawers)","nenhum por fechar de %{total}":"none left to close of %{total}","faltam de %{total}":"missing of %{total}","falta nenhuma de %{total}":"none of %{total} missing","1 avariada (nas pendências)":"1 damaged (in the pending list)","%{n} avariadas (nas pendências)":"%{n} damaged (in the pending list)","Bipe a etiqueta: a página mostra onde a peça vai, na planta e no módulo.":"Scan the label: the page shows where the part goes, on the floor plan and in the cabinet.","Bipe a etiqueta: a página diz que peça é, de que módulo e onde vai. Nada é conferido aqui.":"Scan the label: the page tells which part it is, its cabinet and where it goes. Nothing is checked here.","Lanterna":"Flashlight","Digitar nº":"Type no.","Carga dividida":"Split load","Terminar":"Finish","tudo":"all","Não feche o caminhão":"Do not close the truck","Faltam peças na obra":"Parts missing at the site","Falta 1 peça de %{total}.":"1 part of %{total} is missing.","Faltam %{n} peças de %{total}.":"%{n} parts of %{total} are missing.","Tudo conferido":"All checked","%{total} peças, às %{h}":"%{total} parts, at %{h}","1 avariada: está nas pendências do resumo.":"1 damaged: it is in the pending list of the summary.","%{n} avariadas: estão nas pendências do resumo.":"%{n} damaged: they are in the pending list of the summary.","Voltar a conferir":"Back to checking","Onde procurar":"Where to look","Dentro: %{u} (bipe a etiqueta)":"Inside: %{u} (scan the label)","a %{o}ª do corte":"cut no. %{o}","Pendências: as avariadas":"Pending: the damaged ones","Recomeçar esta conferência":"Start this check over","Recomeçar a conferência?":"Start the check over?","As peças conferidas e as avariadas de %{momento} voltam para a lista.":"The checked and the damaged parts of %{momento} go back to the list.","Recomeçar":"Start over","Faltam fechar %{n}":"%{n} still to close","O resumo leva o link do que a bancada fechou: aberto no celular do caminhão, o módulo fechado é uma bipada só.":"The summary carries the link of what the bench closed: opened on the truck phone, a closed cabinet is a single scan.","Por fechar":"To close","Carga %{n} fechada":"Load %{n} closed","Mandar o resumo da carga %{n}":"Send the summary of load %{n}","Começar a carga %{n}":"Start load %{n}","Este arquivo não é o arquivo da obra.":"This file is not the job file.","Este navegador é antigo para a conferência: atualize o navegador do celular e abra o link de novo.":"This browser is too old for the check: update the phone browser and open the link again.","O link da obra veio cortado. Peça à marcenaria para mandar de novo (ou o arquivo da obra).":"The job link came cut off. Ask the workshop to send it again (or the job file).","Esta é a etiqueta do módulo %{m} da obra %{codigo}. Para conferir, abra antes o link da obra que a marcenaria mandou.":"This is the label of cabinet %{m} of job %{codigo}. To check, first open the job link the workshop sent.","Esta é a peça %{n} da obra %{codigo}. Para conferir, abra antes o link da obra que a marcenaria mandou.":"This is part %{n} of job %{codigo}. To check it, first open the job link the workshop sent."},"es":{"Este link é da versão %{v} da obra; o aparelho já tem a versão %{atual}, que vale.":"Este enlace es de la versión %{v} de la obra; el aparato ya tiene la versión %{atual}, que es la que vale.","O aparelho está sem espaço para guardar a obra: a conferência vale só enquanto esta página estiver aberta.":"El aparato no tiene espacio para guardar la obra: la verificación vale solo mientras esta página esté abierta.","chapa %{c} de %{t}, a %{o}ª do corte":"tablero %{c} de %{t}, la %{o}ª del corte","chapa %{c} de %{t}":"tablero %{c} de %{t}","montado":"armado","caixa montada":"caja armada","em peças":"en piezas","%{m} · gaveta %{k}":"%{m} · cajón %{k}","%{m} · gaveta %{k} de %{t}":"%{m} · cajón %{k} de %{t}","O %{m} sai em peças":"El %{m} sale en piezas","Não passa pela bancada: a peça se confere no Carregar o caminhão.":"No pasa por el banco: la pieza se verifica en Cargar el camión.","Já entrou às %{h}":"Ya entró a las %{h}","Não conta duas vezes.":"No cuenta dos veces.","É do %{m}, não do %{aberto}":"Es del %{m}, no del %{aberto}","Separe: não entra no módulo aberto. Para montar o %{m}, bipe a etiqueta dele.":"Sepárela: no entra en el módulo abierto. Para armar el %{m}, escanee su etiqueta.","Vai solta":"Va suelta","Não entra":"No entra","O %{m} já está fechado: a peça vai solta no caminhão.":"El %{m} ya está cerrado: la pieza va suelta en el camión.","O que leva esta peça no %{m} já está completo ou fechado.":"Lo que lleva esta pieza en el %{m} ya está completo o cerrado.","Vai dentro: %{u}":"Va dentro: %{u}","Entrou: %{u}":"Entró: %{u}","Etiqueta da versão %{v}: a peça não mudou, vale.":"Etiqueta de la versión %{v}: la pieza no cambió, vale.","A solta bipada na bancada vai dentro do módulo.":"La pieza suelta escaneada en el banco va dentro del módulo.","A gaveta %{k} vai dentro do %{m}":"El cajón %{k} va dentro del %{m}","No caminhão, ela vai com o módulo.":"En el camión, va con el módulo.","Gaveta fechada às %{h}":"Cajón cerrado a las %{h}","Módulo fechado às %{h}":"Módulo cerrado a las %{h}","Vai dentro do %{m}.":"Va dentro del %{m}.","Montando: %{u}":"Armando: %{u}","Bipe cada peça ao pegar para montar.":"Escanee cada pieza al tomarla para armar.","Completa: bipe a etiqueta de novo para fechar.":"Completo: escanee la etiqueta de nuevo para cerrar.","Não feche: falta 1 peça":"No cierre: falta 1 pieza","Não feche: faltam %{n} peças":"No cierre: faltan %{n} piezas","1 solta":"1 suelta","%{n} soltas":"%{n} sueltas","1 gaveta à parte":"1 cajón aparte","%{n} gavetas à parte":"%{n} cajones aparte","Gaveta fechada: %{u}":"Cajón cerrado: %{u}","Módulo fechado: %{u}":"Módulo cerrado: %{u}","No caminhão, à parte: %{lista}.":"En el camión, aparte: %{lista}.","Abrir de novo: %{u}?":"¿Abrir de nuevo: %{u}?","As peças que entraram continuam nela; ela fecha de novo completa.":"Las piezas que entraron siguen en él; se cierra de nuevo completo.","Abrir":"Abrir","Etiqueta já bipada às %{h}":"Etiqueta ya escaneada a las %{h}","Está dentro do %{m}":"Está dentro del %{m}","A gaveta vai com o módulo: bipe a etiqueta dele.":"El cajón va con el módulo: escanee su etiqueta.","Vai em peças":"Va en piezas","Bipe as peças uma a uma.":"Escanee las piezas una por una.","Conferido: %{u}":"Verificado: %{u}","1 peça dentro":"1 pieza dentro","%{n} peças dentro":"%{n} piezas dentro","na bancada às %{h}":"en el banco a las %{h}","sem conferir as peças":"sin verificar las piezas","Como a gaveta %{k} do %{m} vai?":"¿Cómo va el cajón %{k} del %{m}?","Como o %{m} vai?":"¿Cómo va el %{m}?","Não passou pela bancada (o Montar na fábrica): as peças de dentro contam sem conferir uma a uma, e o resumo diz isso.":"No pasó por el banco (Armar en el taller): las piezas de dentro cuentan sin verificar una por una, y el resumen lo dice.","Montada":"Armado","Em peças":"En piezas","Caixa montada":"Caja armada","Montado":"Armado","Cancelar":"Cancelar","Na bancada: %{u}":"En el banco: %{u}","Vai solta do módulo (%{jeito})":"Va suelta del módulo (%{jeito})","Saiu na carga %{n}":"Salió en la carga %{n}","de frente, pela esquerda":"de frente, por la izquierda","de frente, pela direita":"de frente, por la derecha","de trás, pela direita":"de atrás, por la derecha","de trás, pela esquerda":"de atrás, por la izquierda","toque no desenho para girar":"toque el dibujo para girarlo","à esquerda":"a la izquierda","à direita":"a la derecha","na frente":"delante","atrás":"atrás","embaixo":"abajo","em cima":"arriba","%{a} e %{b}":"%{a} y %{b}","furos":"agujeros","para dentro":"hacia adentro","para fora":"hacia afuera","escareado":"avellanado","fita":"canto","em volta":"alrededor","1 dobradiça":"1 bisagra","%{n} dobradiças":"%{n} bisagras","%{mm} mm de cima":"a %{mm} mm de arriba","%{mm} mm de baixo":"a %{mm} mm de abajo","no meio":"en el medio","%{mm} mm da esquerda":"a %{mm} mm de la izquierda","%{mm} mm da direita":"a %{mm} mm de la derecha","puxador":"tirador","%{k} de %{t}":"%{k} de %{t}","o lado esquerdo":"el lado izquierdo","o lado direito":"el lado derecho","gaveta":"cajón","encosta:":"toca:","Perguntar à fábrica":"Preguntar al taller","%{m} montado às %{h}":"%{m} armado a las %{h}","✓ Montado":"✓ Armado","O %{m} não está montado?":"¿El %{m} no está armado?","Ele volta para os módulos por montar.":"Vuelve a los módulos por armar.","Não está montado":"No está armado","aqui: %{lugar}":"aquí: %{lugar}","Fechar":"Cerrar","Obra %{codigo} — %{projeto}":"Obra %{codigo} — %{projeto}","Peça %{n} · %{nome}":"Pieza %{n} · %{nome}","Abre o WhatsApp da marcenaria com a peça certa: escreva a dúvida e, se ajudar, tire a foto.":"Abre el WhatsApp del taller con la pieza correcta: escriba la duda y, si ayuda, saque la foto.","A dúvida":"La duda","Tirar a foto":"Sacar la foto","Trocar a foto":"Cambiar la foto","Mandar pelo WhatsApp":"Enviar por WhatsApp","Escreva a dúvida (ou tire a foto).":"Escriba la duda (o saque la foto).","Dúvida: %{texto}":"Duda: %{texto}","Os módulos":"Los módulos","por montar":"por armar","Falta montar 1 módulo":"Falta armar 1 módulo","Faltam montar %{n} módulos":"Faltan armar %{n} módulos","Tudo montado":"Todo armado","%{ok} de %{total} módulos montados":"%{ok} de %{total} módulos armados","por %{nome}":"por %{nome}","Mandar o resumo à marcenaria":"Mandar el resumen a la carpintería","Voltar a montar":"Volver a armar","Por montar":"Por armar","Conferência de peças: %{projeto} (obra %{codigo}, versão %{v})":"Verificación de piezas: %{projeto} (obra %{codigo}, versión %{v})","Montados: %{ok} de %{total} módulos":"Armados: %{ok} de %{total} módulos","Por montar %{n}:":"Por armar %{n}:","Tudo montado.":"Todo armado.","Carga dividida?":"¿Carga dividida?","O que já foi bipado é a carga 1. Feche cada carga quando ela chegar; na última, a conferência completa.":"Lo ya escaneado es la carga 1. Cierre cada carga cuando llegue; en la última, la verificación completa.","O que já foi bipado é a carga 1. Feche cada carga quando ela sair; na última, a conferência completa.":"Lo ya escaneado es la carga 1. Cierre cada carga cuando salga; en la última, la verificación completa.","Dividir":"Dividir","Fechar a carga %{n}":"Cerrar la carga %{n}","A página guarda o que foi nesta carga. Na última, a conferência completa.":"La página guarda lo que fue en esta carga. En la última, la verificación completa.","É a última carga":"Es la última carga","Vem outra carga":"Viene otra carga","O link da conferência veio cortado: peça para mandar de novo.":"El enlace de la verificación llegó cortado: pida que lo manden de nuevo.","Abra antes o link da obra %{codigo} que a marcenaria mandou; depois, este link de novo.":"Abra antes el enlace de la obra %{codigo} que mandó la carpintería; después, este enlace de nuevo.","Este link é da versão %{v} da obra; este celular tem a versão %{atual}. Peça o link novo.":"Este enlace es de la versión %{v} de la obra; este celular tiene la versión %{atual}. Pida el enlace nuevo.","Recebido: %{momento}, de %{quem} (%{data}).":"Recibido: %{momento}, de %{quem} (%{data}).","Lista nova: versão %{v}":"Lista nueva: versión %{v}","Os módulos montados na versão %{de} que não mudaram continuam montados.":"Los módulos armados en la versión %{de} que no cambiaron siguen armados.","As peças conferidas na versão %{de} continuam conferidas; as que mudaram voltaram para a lista.":"Las piezas verificadas en la versión %{de} siguen verificadas; las que cambiaron volvieron a la lista.","O aparelho está sem espaço":"El aparato está sin espacio","A conferência não ficou guardada: não feche esta página até terminar.":"La verificación no quedó guardada: no cierre esta página hasta terminar.","Não é uma etiqueta da conferência":"No es una etiqueta de la verificación","Leia o QR da etiqueta da peça.":"Lea el QR de la etiqueta de la pieza.","É de outra obra":"Es de otra obra","Peça %{n} da obra %{codigo} (%{projeto}).":"Pieza %{n} de la obra %{codigo} (%{projeto}).","Peça %{n} da obra %{codigo}.":"Pieza %{n} de la obra %{codigo}.","Separe: não vai neste caminhão.":"Sepárela: no va en este camión.","Separe: não é desta obra.":"Sepárela: no es de esta obra.","Etiqueta mais nova que a lista":"Etiqueta más nueva que la lista","A etiqueta é da versão %{v}; esta lista é da versão %{atual}. Peça à marcenaria o link novo da obra.":"La etiqueta es de la versión %{v}; esta lista es de la versión %{atual}. Pida a la carpintería el enlace nuevo de la obra.","Não é desta lista":"No es de esta lista","Peça %{n} da versão %{v}: o módulo dela não está nesta lista.":"Pieza %{n} de la versión %{v}: su módulo no está en esta lista.","Etiqueta antiga":"Etiqueta antigua","A peça %{n} mudou depois desta etiqueta (versão %{v}). Imprima a etiqueta nova e confira a peça.":"La pieza %{n} cambió después de esta etiqueta (versión %{v}). Imprima la etiqueta nueva y verifique la pieza.","Não é desta obra":"No es de esta obra","O número %{n} não está na lista: confira o número digitado.":"El número %{n} no está en la lista: revise el número escrito.","Avariada às %{h}":"Dañada a las %{h}","Já conferida às %{h}":"Ya verificada a las %{h}","Está dentro: %{u}":"Está dentro: %{u}","Já foi com a etiqueta dele, às %{h}.":"Ya fue con su etiqueta, a las %{h}.","Bipe a etiqueta do módulo (ou da gaveta): ela vai dentro.":"Escanee la etiqueta del módulo (o del cajón): la pieza va dentro.","Conferida":"Verificada","Etiqueta de módulo da obra %{codigo}.":"Etiqueta de módulo de la obra %{codigo}.","O módulo %{m} não está nesta lista.":"El módulo %{m} no está en esta lista.","O %{m} mudou depois desta etiqueta (versão %{v}). Imprima a etiqueta nova.":"El %{m} cambió después de esta etiqueta (versión %{v}). Imprima la etiqueta nueva.","Esta gaveta não sai montada":"Este cajón no sale armado","Confira as peças uma a uma.":"Verifique las piezas una por una.","Este navegador não abre a câmera aqui. Use a pistola ou o Digitar nº.":"Este navegador no abre la cámara aquí. Use la pistola o Escribir nº.","A câmera não abriu (o navegador precisa da permissão). Use a pistola ou o Digitar nº.":"La cámara no abrió (el navegador necesita el permiso). Use la pistola o Escribir nº.","Sem lanterna":"Sin linterna","Este aparelho não acende a lanterna pela página.":"Este aparato no enciende la linterna desde la página.","Digitar o número da peça":"Escribir el número de la pieza","O número grande da etiqueta (ou o código inteiro, como K7Q2-2-45).":"El número grande de la etiqueta (o el código entero, como K7Q2-2-45).","Ver":"Ver","Conferir":"Verificar","Quem confere?":"¿Quién verifica?","O nome vai no resumo do fim. Fica guardado neste aparelho.":"El nombre va en el resumen del final. Queda guardado en este aparato.","Continuar":"Continuar","Lascou":"Astillada","Riscou":"Rayada","Medida errada":"Medida errada","Furação errada":"Perforación errada","Fita soltando":"Canto despegándose","Outro":"Otro","Peça %{n} avariada":"Pieza %{n} dañada","O que aconteceu":"Qué pasó","Mais alguma coisa (opcional)":"Algo más (opcional)","Não está avariada":"No está dañada","Guardar":"Guardar","Escolha o que aconteceu.":"Elija lo que pasó.","Avariada: %{motivo}":"Dañada: %{motivo}","Vai para as pendências do resumo.":"Va a los pendientes del resumen.","Peça %{n}":"Pieza %{n}","Conferir sem bipar":"Verificar sin leer","Tirar: %{u}":"Quitar: %{u}","Desfazer a conferida":"Deshacer la verificada","Ver a avaria":"Ver el daño","Avariada":"Dañada","a etiqueta: %{n} peças dentro":"la etiqueta: %{n} piezas dentro","Os módulos e as gavetas":"Los módulos y los cajones","gaveta montada":"cajón armado","na bancada agora":"en el banco ahora","vai dentro do %{m}":"va dentro del %{m}","faltam %{n} de %{total}":"faltan %{n} de %{total}","pronta para fechar":"listo para cerrar","avariada":"dañada","vai solta":"va suelta","Abrir de novo":"Abrir de nuevo","Fechar: %{u}":"Cerrar: %{u}","Montar agora":"Armar ahora","Montar na fábrica":"Armar en el taller","Montar na obra":"Armar en la obra","Carregar o caminhão":"Cargar el camión","Chegou na obra":"Llegó a la obra","Que peça é esta?":"¿Qué pieza es esta?","Fechados: %{n} de %{total} (módulos e gavetas)":"Cerrados: %{n} de %{total} (módulos y cajones)","1 peça":"1 pieza","%{n} peças":"%{n} piezas","Por fechar %{n}:":"Por cerrar %{n}:","faltam %{n}":"faltan %{n}","pronta, sem fechar":"listo, sin cerrar","Avariada:":"Dañada:","Avariadas %{n}:":"Dañadas %{n}:","carga %{n}":"carga %{n}","Saíram na carga %{n} e não chegaram:":"Salieron en la carga %{n} y no llegaron:","Ficam para as próximas cargas: %{n} peças":"Quedan para las próximas cargas: %{n} piezas","Carga %{n}: 1 peça":"Carga %{n}: 1 pieza","Carga %{n}: %{p} peças":"Carga %{n}: %{p} piezas","1 montado (módulo ou gaveta)":"1 armado (módulo o cajón)","%{u} montados (módulos e gavetas)":"%{u} armados (módulos y cajones)","montada, sem conferir as peças":"armado, sin verificar las piezas","%{jeito}, sem conferir as peças":"%{jeito}, sin verificar las piezas","Conferidas: %{ok} de %{total} peças":"Verificadas: %{ok} de %{total} piezas","Montados, numa bipada: %{n}":"Armados, en un escaneo: %{n}","Faltam %{n}:":"Faltan %{n}:","e mais %{n}":"y %{n} más","Tudo conferido.":"Todo verificado.","Para o celular do caminhão (o que a bancada fechou):":"Para el celular del camión (lo que el banco cerró):","Para o celular da obra (o que saiu em cada carga):":"Para el celular de la obra (lo que salió en cada carga):","Voltar":"Volver","Conferência de peças":"Verificación de piezas","Abra a obra":"Abra la obra","Toque no link da obra que a marcenaria mandou pelo WhatsApp, ou abra aqui o arquivo da obra.":"Toque el enlace de la obra que la carpintería mandó por WhatsApp, o abra aquí el archivo de la obra.","Abrir o arquivo da obra":"Abrir el archivo de la obra","Obras neste aparelho":"Obras en este aparato","obra %{codigo} · versão %{v}":"obra %{codigo} · versión %{v}","%{n} peças de %{m} módulos":"%{n} piezas de %{m} módulos","começar":"empezar","%{n} de %{total} montados":"%{n} de %{total} armados","tudo montado":"todo armado","tudo conferido":"todo verificado","Quem confere: %{nome}":"Verifica: %{nome}","Outra obra":"Otra obra","obra %{codigo}":"obra %{codigo}","por montar de %{total} módulos":"por armar de %{total} módulos","nenhum por montar de %{total} módulos":"ninguno por armar de %{total} módulos","por fechar de %{total} (módulos e gavetas)":"por cerrar de %{total} (módulos y cajones)","nenhum por fechar de %{total}":"ninguno por cerrar de %{total}","faltam de %{total}":"faltan de %{total}","falta nenhuma de %{total}":"no falta ninguna de %{total}","1 avariada (nas pendências)":"1 dañada (en los pendientes)","%{n} avariadas (nas pendências)":"%{n} dañadas (en los pendientes)","Bipe a etiqueta: a página mostra onde a peça vai, na planta e no módulo.":"Lea la etiqueta: la página muestra dónde va la pieza, en la planta y en el módulo.","Bipe a etiqueta: a página diz que peça é, de que módulo e onde vai. Nada é conferido aqui.":"Lea la etiqueta: la página dice qué pieza es, de qué módulo y dónde va. Aquí no se verifica nada.","Lanterna":"Linterna","Digitar nº":"Escribir nº","Carga dividida":"Carga dividida","Terminar":"Terminar","tudo":"todo","Não feche o caminhão":"No cierre el camión","Faltam peças na obra":"Faltan piezas en la obra","Falta 1 peça de %{total}.":"Falta 1 pieza de %{total}.","Faltam %{n} peças de %{total}.":"Faltan %{n} piezas de %{total}.","Tudo conferido":"Todo verificado","%{total} peças, às %{h}":"%{total} piezas, a las %{h}","1 avariada: está nas pendências do resumo.":"1 dañada: está en los pendientes del resumen.","%{n} avariadas: estão nas pendências do resumo.":"%{n} dañadas: están en los pendientes del resumen.","Voltar a conferir":"Volver a verificar","Onde procurar":"Dónde buscar","Dentro: %{u} (bipe a etiqueta)":"Dentro: %{u} (escanee la etiqueta)","a %{o}ª do corte":"la %{o}ª del corte","Pendências: as avariadas":"Pendientes: las dañadas","Recomeçar esta conferência":"Recomenzar esta verificación","Recomeçar a conferência?":"¿Recomenzar la verificación?","As peças conferidas e as avariadas de %{momento} voltam para a lista.":"Las piezas verificadas y las dañadas de %{momento} vuelven a la lista.","Recomeçar":"Recomenzar","Faltam fechar %{n}":"Faltan cerrar %{n}","O resumo leva o link do que a bancada fechou: aberto no celular do caminhão, o módulo fechado é uma bipada só.":"El resumen lleva el enlace de lo que el banco cerró: abierto en el celular del camión, el módulo cerrado es un solo escaneo.","Por fechar":"Por cerrar","Carga %{n} fechada":"Carga %{n} cerrada","Mandar o resumo da carga %{n}":"Mandar el resumen de la carga %{n}","Começar a carga %{n}":"Empezar la carga %{n}","Este arquivo não é o arquivo da obra.":"Este archivo no es el archivo de la obra.","Este navegador é antigo para a conferência: atualize o navegador do celular e abra o link de novo.":"Este navegador es antiguo para la verificación: actualice el navegador del celular y abra el enlace de nuevo.","O link da obra veio cortado. Peça à marcenaria para mandar de novo (ou o arquivo da obra).":"El enlace de la obra llegó cortado. Pida a la carpintería que lo mande de nuevo (o el archivo de la obra).","Esta é a etiqueta do módulo %{m} da obra %{codigo}. Para conferir, abra antes o link da obra que a marcenaria mandou.":"Esta es la etiqueta del módulo %{m} de la obra %{codigo}. Para verificar, abra antes el enlace de la obra que mandó la carpintería.","Esta é a peça %{n} da obra %{codigo}. Para conferir, abra antes o link da obra que a marcenaria mandou.":"Esta es la pieza %{n} de la obra %{codigo}. Para verificar, abra antes el enlace de la obra que mandó la carpintería."}},"marca":"Clique e Corte","endereco":"https://o.cliqueecorte.com.br/"};</script>
 <script src="conferencia_qr.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
@@ -221,7 +238,7 @@
   const DA_ETIQUETA = new RegExp('([' + LETRAS + ']{4})-(\\d{1,4})-(\\d{1,5})\\s*$');
   const MOMENTOS = ['carregar', 'obra'];
   let obra = null;        // os dados da obra (a última versão recebida)
-  let momento = null;     // carregar | obra | qual (o Que peça é esta?)
+  let momento = null;     // montar | carregar | obra | instalar (o Montar na obra) | qual (o Que peça é esta?)
   let conf = null;        // { ok: { n: hora }, av: { n: { motivo, texto, hora, foto } }, inicio, fim }
   let resposta = null;    // a última bipada
   let abertos = {};       // os módulos abertos na lista
@@ -338,7 +355,8 @@
   let ultimaUnidade = null; // (a pistola que lê duas vezes: a mesma etiqueta em 1,5 s não conta)
   const jeito = (i) => (obra.modulos[i] && obra.modulos[i][3]) || 'pecas';
   const temMontagem = () => !!obra && obra.modulos.some((m) => MONTADOS.includes(m[3]));
-  const momentos = () => (temMontagem() ? ['montar'] : []).concat(MOMENTOS);
+  // (o nº 578: o Montar na obra, com os desenhos do montador nos dados)
+  const momentos = () => (temMontagem() ? ['montar'] : []).concat(MOMENTOS).concat(temMontador() ? ['instalar'] : []);
   const unidade = (i, k) => obra.modulos[i][0] + (k ? 'G' + k : '');
   function indexar() {
     if (indice && indice.obra === obra) return indice;
@@ -643,6 +661,550 @@
     return t.join(' · ') || null;
   }
 
+  // ------------------------------------------------------------ o montador (o nº 578 — a etapa 3)
+  // Onde vai cada peça, desenhado aqui a partir das medidas dos dados
+  // (obra.montador — o Montador do plugin; nenhuma figura vem no link): a
+  // caixa de cada peça no módulo (mm; x da esquerda para a direita, y da
+  // frente para trás, z de baixo para cima — [x, y, z, o], o a orientação
+  // de ORDENS, ou a caixa inteira), as frentes (no desenho, só o
+  // contorno), o lado dos furos, a fita (os lados — LADOS, um bit cada) e
+  // a porta (as dobradiças e o puxador) de cada peça e a planta de cada
+  // ambiente (cm). O Montado de cada módulo fica na conferência do Montar
+  // na obra (montados: { 'M03': hora }), que conta os módulos
+  const ORDENS = ['012', '021', '102', '120', '201', '210'];
+  const LADOS = ['esq', 'dir', 'frente', 'tras', 'baixo', 'cima'];
+  const COS30 = Math.cos(Math.PI / 6);
+  const SVG = 'http://www.w3.org/2000/svg';
+  const MT = () => (obra && obra.montador) || null;
+  const temMontador = () => !!MT() && Array.isArray(MT().caixas) && MT().caixas.some((c) => Array.isArray(c));
+  let frentesDe = null; // (as posições das frentes da obra aberta)
+  function ehFrente(p) {
+    if (!frentesDe || frentesDe.obra !== obra) frentesDe = { obra: obra, s: new Set((MT() && MT().frentes) || []) };
+    return frentesDe.s.has(indexar().pos.get(p) + 1);
+  }
+  // A caixa da peça no módulo: [x0, x1, y0, y1, z0, z1] (mm); null: sem
+  function caixaDe(p) {
+    const c = MT() && Array.isArray(MT().caixas) ? MT().caixas[indexar().pos.get(p)] : null;
+    if (!Array.isArray(c) || c.length < 4) return null;
+    if (c.length >= 6) return [c[0], c[3], c[1], c[4], c[2], c[5]].map(Number);
+    const o = ORDENS[c[3]];
+    if (!o) return null;
+    const d = [0, 0, 0];
+    d[Number(o[0])] = Number(p[P.c]);
+    d[Number(o[1])] = Number(p[P.l]);
+    d[Number(o[2])] = Number(p[P.e]);
+    return [c[0], c[0] + d[0], c[1], c[1] + d[1], c[2], c[2] + d[2]].map(Number);
+  }
+  const doMontador = (campo, p) => { const a = MT() && MT()[campo]; return Array.isArray(a) ? Number(a[indexar().pos.get(p)]) || 0 : 0; };
+  function svgEl(tag, attrs, txt) {
+    const e = document.createElementNS(SVG, tag);
+    Object.keys(attrs || {}).forEach((k) => e.setAttribute(k, attrs[k]));
+    if (txt !== undefined && txt !== null) e.textContent = txt;
+    return e;
+  }
+
+  // O módulo girado para a vista v (0: de frente, pela esquerda — a da
+  // Miniatura do plugin; 1: de frente, pela direita; 2: de trás, pela
+  // direita; 3: de trás, pela esquerda): o mesmo desenho, com o módulo
+  // girado em pé (W, D: a largura e o fundo dele)
+  function girar(c, v, W, D) {
+    const [x0, x1, y0, y1, z0, z1] = c;
+    if (v === 1) return [y0, y1, W - x1, W - x0, z0, z1];
+    if (v === 2) return [W - x1, W - x0, D - y1, D - y0, z0, z1];
+    if (v === 3) return [D - y1, D - y0, x0, x1, z0, z1];
+    return c.slice();
+  }
+  // O pintor da Miniatura (as duas caixas que se cobrem na tela: a mais
+  // longe antes) — a mesma conta do plugin
+  const PERTO = (c) => c[4] + c[5] - c[0] - c[1] - c[2] - c[3];
+  const CRUZA = (a0, a1, b0, b1) => Math.min(a1, b1) - Math.max(a0, b0) > 0.01;
+  const COBREM = (a, b) => CRUZA(a[0] - a[3], a[1] - a[2], b[0] - b[3], b[1] - b[2]) &&
+    CRUZA(a[2] + a[4], a[3] + a[5], b[2] + b[4], b[3] + b[5]) && CRUZA(a[0] + a[4], a[1] + a[5], b[0] + b[4], b[1] + b[5]);
+  function antesDe(a, b) {
+    const eixos = [[2, 3], [0, 1], [4, 5]].map(([i, f]) => [Math.min(a[f], b[f]) - Math.max(a[i], b[i]), i, f]);
+    const [, i, f] = eixos.reduce((m, x) => (x[0] < m[0] ? x : m));
+    const ca = a[i] + a[f];
+    const cb = b[i] + b[f];
+    if (Math.abs(ca - cb) < 0.01) return PERTO(a) <= PERTO(b);
+    return i === 4 ? ca < cb : ca > cb;
+  }
+  function ordemDoPintor(cxs) {
+    const n = cxs.length;
+    const depois = cxs.map(() => []);
+    const grau = cxs.map(() => 0);
+    for (let i = 0; i < n; i++) {
+      for (let j = i + 1; j < n; j++) {
+        if (!COBREM(cxs[i], cxs[j])) continue;
+        const [a, b] = antesDe(cxs[i], cxs[j]) ? [i, j] : [j, i];
+        depois[a].push(b);
+        grau[b]++;
+      }
+    }
+    const perto = cxs.map(PERTO);
+    let resta = cxs.map((c, k) => k);
+    const ordem = [];
+    while (resta.length) {
+      let livres = resta.filter((k) => grau[k] <= 0);
+      if (!livres.length) livres = resta;
+      const k = livres.reduce((m, x) => (perto[x] < perto[m] || (perto[x] === perto[m] && x < m) ? x : m), livres[0]);
+      resta = resta.filter((x) => x !== k);
+      ordem.push(k);
+      depois[k].forEach((m) => { grau[m]--; });
+    }
+    return ordem;
+  }
+  // As três faces que se veem (em cima, a da frente, a da esquerda), da
+  // mais clara à mais escura
+  function facesDe(c) {
+    const [x0, x1, y0, y1, z0, z1] = c;
+    return [[[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]],
+      [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]],
+      [[x0, y0, z0], [x0, y1, z0], [x0, y1, z1], [x0, y0, z1]]];
+  }
+  const TONS = { comum: ['#eef0f1', '#d7dbde', '#c0c6ca'], forte: ['#f7b47c', '#e5812f', '#c4621a'] };
+
+  // O desenho do módulo i: as peças de destaque (um Set) em laranja, as
+  // outras de leve (a de laranja aparece também atrás delas), as frentes só
+  // no contorno. Tocar numa peça mostra o número dela; tocar no resto gira
+  function desenhoDoModulo(i, destaque) {
+    const lista = pecas().filter((p) => p[P.mod] === i).map((p) => ({ p: p, c: caixaDe(p) })).filter((x) => x.c);
+    if (!lista.length) return null;
+    const mn = [0, 2, 4].map((k) => Math.min(...lista.map((x) => x.c[k])));
+    lista.forEach((x) => { x.c = x.c.map((v, k) => v - mn[k >> 1]); x.frente = ehFrente(x.p); x.forte = destaque.has(x.p); });
+    const W = Math.max(...lista.map((x) => x.c[1]));
+    const D = Math.max(...lista.map((x) => x.c[3]));
+    const caixa = el('div', 'desenho');
+    const legenda = el('div', 'legenda');
+    const nomeDaVista = el('span');
+    const tocada = el('span', 'tocada');
+    legenda.append(nomeDaVista, tocada);
+    caixa.append(legenda);
+    const VISTAS = [IkoIdioma.t('de frente, pela esquerda'), IkoIdioma.t('de frente, pela direita'),
+      IkoIdioma.t('de trás, pela direita'), IkoIdioma.t('de trás, pela esquerda')];
+    let vista = 0;
+    let numero = null;
+    const montar = () => {
+      const velho = caixa.querySelector('svg');
+      if (velho) velho.remove();
+      caixa.insertBefore(svgDoModulo(lista, vista, W, D, numero, (x) => { numero = x; montar(); },
+        () => { vista = (vista + 1) % 4; numero = null; montar(); }), legenda);
+      nomeDaVista.textContent = VISTAS[vista];
+      tocada.textContent = numero ? numero.p[P.n] + ' · ' + numero.p[P.nome] : IkoIdioma.t('toque no desenho para girar');
+    };
+    montar();
+    return caixa;
+  }
+  function svgDoModulo(lista, vista, W, D, numero, tocar, girarAVista) {
+    const cxs = lista.map((x) => girar(x.c, vista, W, D));
+    const tela = (x, y, z) => [(x - y) * COS30, (x + y) / 2 + z];
+    const xs = [];
+    const ys = [];
+    cxs.forEach((c) => { xs.push(tela(c[0], c[3], 0)[0], tela(c[1], c[2], 0)[0]); ys.push(tela(c[0], c[2], c[4])[1], tela(c[1], c[3], c[5])[1]); });
+    const esq = Math.min(...xs);
+    const topo = Math.max(...ys);
+    const w = Math.max(Math.max(...xs) - esq, 1);
+    const h = Math.max(topo - Math.min(...ys), 1);
+    // (cabe em 100 × 110: o módulo alto — a torre — fica estreito no meio)
+    const M = 5;
+    const esc = Math.min((100 - 2 * M) / w, (110 - 2 * M) / h);
+    const alt = h * esc + 2 * M;
+    const ox = (100 - w * esc) / 2;
+    const proj = (q) => { const s = tela(q[0], q[1], q[2]); return [ox + (s[0] - esq) * esc, M + (topo - s[1]) * esc]; };
+    const svg = svgEl('svg', { viewBox: '0 0 100 ' + alt.toFixed(1), role: 'img' });
+    const fundo = svgEl('rect', { x: 0, y: 0, width: 100, height: alt.toFixed(1), fill: 'transparent' });
+    fundo.addEventListener('click', girarAVista);
+    svg.append(fundo);
+    const temForte = lista.some((x) => x.forte);
+    ordemDoPintor(cxs).forEach((k) => {
+      const x = lista[k];
+      const g = svgEl('g', { 'stroke-linejoin': 'round' });
+      const faces = facesDe(cxs[k]).map((f) => f.map(proj).map((q) => q[0].toFixed(2) + ',' + q[1].toFixed(2)).join(' '));
+      if (x.frente && !x.forte) {
+        faces.forEach((pts) => g.append(svgEl('polygon', { points: pts, fill: 'none', stroke: '#6b7277', 'stroke-width': 0.35,
+                                                            'stroke-dasharray': '1.4 1' })));
+      } else {
+        const tons = x.forte ? TONS.forte : TONS.comum;
+        faces.forEach((pts, j) => g.append(svgEl('polygon', { points: pts, fill: tons[j], stroke: x.forte ? '#8f4410' : '#5c6469',
+                                                               'stroke-width': x.forte ? 0.45 : 0.3 })));
+        if (temForte && !x.forte) g.setAttribute('fill-opacity', '0.55');
+      }
+      g.addEventListener('click', (e) => { e.stopPropagation(); tocar(x); });
+      svg.append(g);
+    });
+    if (numero) {
+      const c = cxs[lista.indexOf(numero)];
+      const q = proj([(c[0] + c[1]) / 2, (c[2] + c[3]) / 2, (c[4] + c[5]) / 2]);
+      const n = String(numero.p[P.n]);
+      const r = 3.8 + n.length * 0.9;
+      svg.append(svgEl('circle', { cx: q[0].toFixed(2), cy: q[1].toFixed(2), r: r, fill: '#1f6170', stroke: '#fff', 'stroke-width': 0.8 }));
+      svg.append(svgEl('text', { x: q[0].toFixed(2), y: q[1].toFixed(2), 'text-anchor': 'middle', 'dominant-baseline': 'central',
+                                 'font-size': 4.6, 'font-weight': 700, fill: '#fff' }, n));
+    }
+    return svg;
+  }
+
+  // A planta do ambiente do módulo (cm; y para cima — o SVG vira): as
+  // paredes com a letra (do lado de fora), os módulos do nível dele (os de
+  // baixo ou os aéreos) com o número, o dele em laranja; os do outro nível
+  // de leve. O contorno: [x, y…], ou [x0, y0, x1, y1] o retângulo
+  function plantaDe(cod) {
+    return ((MT() && MT().plantas) || []).find((pl) => (pl.m || []).some((m) => m[0] === cod)) || null;
+  }
+  function pares(a) {
+    const n = (a || []).map(Number);
+    if (n.length === 4) return [[n[0], n[1]], [n[2], n[1]], [n[2], n[3]], [n[0], n[3]]];
+    const r = [];
+    for (let k = 0; k + 1 < n.length; k += 2) r.push([n[k], n[k + 1]]);
+    return r;
+  }
+  // A letra da parede, do lado de fora da parte dela que aparece na vista
+  // v ([x0, y0, x1, y1]): os pedaços vão pela face de dentro e a de fora
+  // ([a, b, b de fora, a de fora]); a linha de dentro, cortada pela vista
+  // (a parede que quase não aparece fica sem a letra)
+  function letraDaParede(w, v, fs) {
+    const ps = w.slice(1).map(pares).filter((q) => q.length === 4);
+    if (!ps.length) return null;
+    const [ia, , , oa] = ps[0];
+    const [, ib, ob] = ps[ps.length - 1];
+    const u = [ib[0] - ia[0], ib[1] - ia[1]];
+    let t0 = 0;
+    let t1 = 1;
+    const corta = (p, q) => {
+      if (Math.abs(p) < 1e-9) return q >= 0;
+      const t = q / p;
+      if (p < 0) t0 = Math.max(t0, t); else t1 = Math.min(t1, t);
+      return true;
+    };
+    if (![[-u[0], ia[0] - v[0]], [u[0], v[2] - ia[0]], [-u[1], ia[1] - v[1]], [u[1], v[3] - ia[1]]].every(([p, q]) => corta(p, q))) return null;
+    if ((t1 - t0) * Math.hypot(u[0], u[1]) < 30) return null;
+    const t = (t0 + t1) / 2;
+    const meio = [ia[0] + u[0] * t, ia[1] + u[1] * t];
+    const n = [(oa[0] + ob[0] - ia[0] - ib[0]) / 2, (oa[1] + ob[1] - ia[1] - ib[1]) / 2];
+    const e = Math.hypot(n[0], n[1]) || 1;
+    const longe = e + fs * 0.9;
+    return [meio[0] + n[0] / e * longe, meio[1] + n[1] / e * longe];
+  }
+  // A planta: os módulos do nível dele e uns 45 cm em volta (as paredes
+  // atrás deles; o resto do ambiente fica fora), com a letra das paredes
+  function desenhoDaPlanta(pl, cod) {
+    const alvo = (pl.m || []).find((m) => m[0] === cod);
+    const nivel = alvo ? alvo[1] : 0;
+    const doNivel = (pl.m || []).filter((m) => m[1] === nivel);
+    const pts = [];
+    doNivel.forEach((m) => m.slice(2).forEach((a) => pts.push(...pares(a))));
+    if (!pts.length) return null;
+    const v = [Math.min(...pts.map((q) => q[0])) - 45, Math.min(...pts.map((q) => q[1])) - 45,
+      Math.max(...pts.map((q) => q[0])) + 45, Math.max(...pts.map((q) => q[1])) + 45];
+    const fsLetra = Math.max(v[2] - v[0], v[3] - v[1]) / 16;
+    const letras = (pl.p || []).map((w) => letraDaParede(w, v, fsLetra));
+    letras.filter(Boolean).forEach((q) => {
+      v[0] = Math.min(v[0], q[0] - fsLetra); v[2] = Math.max(v[2], q[0] + fsLetra);
+      v[1] = Math.min(v[1], q[1] - fsLetra); v[3] = Math.max(v[3], q[1] + fsLetra);
+    });
+    const [x0, y0, x1, y1] = v;
+    const svg = svgEl('svg', { viewBox: [x0, -y1, x1 - x0, y1 - y0].map((n) => n.toFixed(1)).join(' '), role: 'img' });
+    const lado = Math.max(x1 - x0, y1 - y0);
+    const poli = (a, attrs) => svg.append(svgEl('polygon', Object.assign({ points: pares(a).map((q) => q[0] + ',' + -q[1]).join(' ') }, attrs)));
+    const traco = lado / 400;
+    (pl.m || []).filter((m) => m[1] !== nivel).forEach((m) => m.slice(2).forEach((a) => {
+      poli(a, { fill: 'none', stroke: '#b6bcc0', 'stroke-width': traco, 'stroke-dasharray': (traco * 4) + ' ' + (traco * 3) });
+    }));
+    (pl.b || []).forEach((a) => poli(a, { fill: 'none', stroke: '#8a9196', 'stroke-width': traco * 1.6 }));
+    doNivel.forEach((m) => {
+      const eu = m[0] === cod;
+      m.slice(2).forEach((a) => poli(a, { fill: eu ? '#e07b24' : '#fff', stroke: eu ? '#9a4a10' : '#5c6469', 'stroke-width': traco * (eu ? 1.6 : 1) }));
+      // o número no meio do maior contorno, se couber
+      const maior = m.slice(2).map(pares).sort((a, z) => z.length - a.length)[0] || [];
+      if (!maior.length) return;
+      const bx = [Math.min(...maior.map((q) => q[0])), Math.max(...maior.map((q) => q[0]))];
+      const by = [Math.min(...maior.map((q) => q[1])), Math.max(...maior.map((q) => q[1]))];
+      const fs = Math.min(lado / 18, (bx[1] - bx[0]) / (String(m[0]).length * 0.62), (by[1] - by[0]) * 0.7);
+      if (fs < lado / 60) return;
+      svg.append(svgEl('text', { x: (bx[0] + bx[1]) / 2, y: -(by[0] + by[1]) / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central',
+                                 'font-size': fs.toFixed(1), 'font-weight': eu ? 700 : 600, fill: eu ? '#fff' : '#3a4044' }, m[0]));
+    });
+    (pl.p || []).forEach((w) => w.slice(1).forEach((a) => poli(a, { fill: '#8f969a', stroke: '#6b7277', 'stroke-width': traco * 0.6 })));
+    (pl.p || []).forEach((w, k) => {
+      if (!letras[k]) return;
+      svg.append(svgEl('text', { x: letras[k][0].toFixed(1), y: (-letras[k][1]).toFixed(1), 'text-anchor': 'middle', 'dominant-baseline': 'central',
+                                 'font-size': fsLetra.toFixed(1), 'font-weight': 700, fill: '#3a4044' }, w[0]));
+    });
+    return svg;
+  }
+
+  // O que mais erra na montagem: o lado dos furos, a fita, as peças em que
+  // ela encosta (pelos números das etiquetas); a porta (as dobradiças e o
+  // puxador) e a gaveta (qual e, na lateral, o lado)
+  const NA_BORDA = () => ({ esq: IkoIdioma.t('à esquerda'), dir: IkoIdioma.t('à direita'), frente: IkoIdioma.t('na frente'),
+                            tras: IkoIdioma.t('atrás'), baixo: IkoIdioma.t('embaixo'), cima: IkoIdioma.t('em cima') });
+  function emLista(itens) {
+    if (itens.length <= 1) return itens.join('');
+    return IkoIdioma.t('%{a} e %{b}', { a: itens.slice(0, -1).join(', '), b: itens[itens.length - 1] });
+  }
+  function encostadas(p) {
+    const a = caixaDe(p);
+    if (!a || ehFrente(p)) return [];
+    return pecas().filter((q) => q !== p && q[P.mod] === p[P.mod] && !ehFrente(q)).filter((q) => {
+      const b = caixaDe(q);
+      if (!b) return false;
+      let cruzam = 0;
+      for (let k = 0; k < 3; k++) {
+        const vao = Math.max(a[2 * k], b[2 * k]) - Math.min(a[2 * k + 1], b[2 * k + 1]);
+        if (vao > 0.6) return false;
+        if (vao < -1) cruzam++;
+      }
+      return cruzam >= 2;
+    }).map((q) => q[P.n]).sort((x, z) => x - z);
+  }
+  function chipsDaPeca(p) {
+    const ch = el('div', 'chips');
+    const chip = (antes, forte) => {
+      const c = el('span', 'chip');
+      c.append(document.createTextNode(antes + ' '), el('b', null, forte));
+      ch.append(c);
+    };
+    const fu = doMontador('furos', p);
+    if (fu === 1 || fu === 2) chip(IkoIdioma.t('furos'), fu === 1 ? IkoIdioma.t('para dentro') : IkoIdioma.t('para fora'));
+    if (fu === 3 || fu === 4) chip(IkoIdioma.t('escareado'), fu === 3 ? IkoIdioma.t('para dentro') : IkoIdioma.t('para fora'));
+    const ft = doMontador('fitas', p);
+    if (ft) {
+      const lados = ['frente', 'cima', 'baixo', 'esq', 'dir', 'tras'].filter((l) => ft & (1 << LADOS.indexOf(l)));
+      chip(IkoIdioma.t('fita'), lados.length >= 4 ? IkoIdioma.t('em volta') : emLista(lados.map((l) => NA_BORDA()[l])));
+    }
+    const pt = MT().portas && MT().portas[String(indexar().pos.get(p) + 1)];
+    if (Array.isArray(pt)) {
+      if (pt[0] > 0) {
+        chip(pt[0] === 1 ? IkoIdioma.t('1 dobradiça') : IkoIdioma.t('%{n} dobradiças', { n: pt[0] }), NA_BORDA()[LADOS[pt[1]]] || '');
+      }
+      if (pt[2] !== null && pt[2] !== undefined) {
+        const alto = LADOS[pt[2]] === 'cima' ? IkoIdioma.t('%{mm} mm de cima', { mm: pt[3] }) : IkoIdioma.t('%{mm} mm de baixo', { mm: pt[3] });
+        const largo = pt[4] === -1 ? IkoIdioma.t('no meio')
+          : ['esq', 'frente'].includes(LADOS[pt[4]]) ? IkoIdioma.t('%{mm} mm da esquerda', { mm: pt[5] })
+            : IkoIdioma.t('%{mm} mm da direita', { mm: pt[5] });
+        chip(IkoIdioma.t('puxador'), alto + ', ' + largo);
+      }
+    }
+    const k = Number((obra.partes || [])[indexar().pos.get(p)]) || 0;
+    const mod = obra.modulos[p[P.mod]] || [];
+    if (k > 0) {
+      const lugar = (mod[4] || [])[k - 1];
+      let txt = IkoIdioma.t('%{k} de %{t}', { k: k, t: (mod[4] || []).length || k }) + (lugar ? ' · ' + lugar : '');
+      // (a lateral da gaveta: o lado, pelo meio das peças dela)
+      const c = caixaDe(p);
+      const dela = pecas().filter((q) => q[P.mod] === p[P.mod] && Number(obra.partes[indexar().pos.get(q)]) === k).map(caixaDe).filter(Boolean);
+      if (c && dela.length > 2 && c[1] - c[0] < Math.min(c[3] - c[2], c[5] - c[4])) {
+        const meio = (Math.min(...dela.map((b) => b[0])) + Math.max(...dela.map((b) => b[1]))) / 2;
+        txt += ' · ' + ((c[0] + c[1]) / 2 < meio ? IkoIdioma.t('o lado esquerdo') : IkoIdioma.t('o lado direito'));
+      }
+      chip(IkoIdioma.t('gaveta'), txt);
+    }
+    const enc = encostadas(p);
+    if (enc.length) chip(IkoIdioma.t('encosta:'), enc.slice(0, 10).join(' ') + (enc.length > 10 ? ' …' : ''));
+    return ch;
+  }
+
+  // Os módulos montados: os do Montar na obra (aberto agora ou o guardado;
+  // a versão nova leva os dos módulos que não mudaram)
+  function confDaMontagem() {
+    if (momento === 'instalar' && conf) return conf;
+    const c = confDe('instalar');
+    if (c) return normalizar(c, 'instalar');
+    const antes = daVersaoAntes('instalar');
+    if (antes) guardado.gravar('conf.' + obra.obra + '.' + obra.versao + '.instalar', antes);
+    return normalizar(antes || novaConf('instalar'), 'instalar');
+  }
+  function marcarMontado(cod, sim) {
+    const c = confDaMontagem();
+    if (sim) c.montados[cod] = hora();
+    else delete c.montados[cod];
+    if (!c.inicio) c.inicio = new Date().toISOString();
+    c.fim = null;
+    if (momento === 'instalar') { conf = c; gravarConf(); } else guardado.gravar('conf.' + obra.obra + '.' + obra.versao + '.instalar', c);
+    desenhar();
+  }
+  function botoesDoModulo(i, p, depois) {
+    const cod = obra.modulos[i][0];
+    const feito = confDaMontagem().montados[cod];
+    const b = el('div', 'linha-botoes');
+    const bp = el('button', null, IkoIdioma.t('Perguntar à fábrica'));
+    bp.addEventListener('click', () => perguntar(p, i));
+    const bm = el('button', feito ? 'montado' : 'montar', feito ? IkoIdioma.t('%{m} montado às %{h}', { m: cod, h: feito }) : IkoIdioma.t('✓ Montado'));
+    bm.addEventListener('click', () => {
+      if (depois) depois();
+      if (!feito) { marcarMontado(cod, true); return; }
+      confirmar(IkoIdioma.t('O %{m} não está montado?', { m: cod }), IkoIdioma.t('Ele volta para os módulos por montar.'),
+        IkoIdioma.t('Não está montado'), () => marcarMontado(cod, false));
+    });
+    b.append(bp, bm);
+    return b;
+  }
+
+  // Onde vai (a peça ou a etiqueta do módulo e da gaveta): a planta, o
+  // lugar, o desenho do módulo, o que mais erra, o Perguntar e o Montado
+  function ondeVai(r) {
+    const p = r.peca || null;
+    const x = !p && r.unidade ? deUnidade(r.unidade) : null;
+    const i = p ? p[P.mod] : x ? x.i : typeof r.modulo === 'number' ? r.modulo : -1;
+    const mod = obra.modulos[i];
+    const d = el('div', 'onde');
+    if (!mod) return d;
+    const pl = plantaDe(mod[0]);
+    const desenhoPl = pl ? desenhoDaPlanta(pl, mod[0]) : null;
+    if (desenhoPl) {
+      const c = el('div', 'desenho planta');
+      c.append(desenhoPl);
+      if (pl.n && (MT().plantas || []).length > 1) c.append(el('div', 'legenda', pl.n));
+      d.append(c);
+    }
+    if (mod[2]) d.append(el('div', 'lugar', IkoIdioma.t('aqui: %{lugar}', { lugar: mod[2] })));
+    const desenho = desenhoDoModulo(i, new Set(p ? [p] : x && x.k ? x.pecas : []));
+    if (desenho) d.append(desenho);
+    if (p) {
+      const ch = chipsDaPeca(p);
+      if (ch.childNodes.length) d.append(ch);
+    }
+    d.append(botoesDoModulo(i, p));
+    return d;
+  }
+
+  // O módulo tocado na lista do Montar na obra: a planta, o desenho (tocar
+  // numa peça mostra o número), o Montado e o Perguntar
+  function verModulo(i) {
+    const mod = obra.modulos[i];
+    folha((d) => {
+      d.append(el('h3', null, (mod[0] ? mod[0] + ' · ' : '') + mod[1]));
+      if (mod[2]) d.append(el('p', 'suave', mod[2]));
+      const pl = plantaDe(mod[0]);
+      const desenhoPl = pl ? desenhoDaPlanta(pl, mod[0]) : null;
+      const onde = el('div', 'onde');
+      if (desenhoPl) { const c = el('div', 'desenho planta'); c.append(desenhoPl); onde.append(c); }
+      const desenho = desenhoDoModulo(i, new Set());
+      if (desenho) onde.append(desenho);
+      onde.append(botoesDoModulo(i, null, fecharFolha));
+      d.append(onde);
+      const b = el('div', 'linha-botoes');
+      const fechar = el('button', null, IkoIdioma.t('Fechar'));
+      fechar.addEventListener('click', fecharFolha);
+      b.append(fechar);
+      d.append(b);
+    });
+  }
+
+  // Perguntar à fábrica: o WhatsApp da marcenaria com a obra, a peça, o
+  // módulo e o lugar já escritos; quem monta escreve a dúvida e tira a foto
+  function perguntar(p, i) {
+    const mod = obra.modulos[i] || ['', '', ''];
+    const linhas = [IkoIdioma.t('Obra %{codigo} — %{projeto}', { codigo: obra.obra, projeto: obra.projeto })];
+    if (p) linhas.push(IkoIdioma.t('Peça %{n} · %{nome}', { n: p[P.n], nome: p[P.nome] }));
+    linhas.push((mod[0] ? mod[0] + ' ' : '') + mod[1] + (mod[2] ? ' (' + mod[2] + ')' : ''));
+    let foto = null;
+    folha((d) => {
+      d.append(el('h3', null, IkoIdioma.t('Perguntar à fábrica')));
+      d.append(el('p', 'suave', IkoIdioma.t('Abre o WhatsApp da marcenaria com a peça certa: escreva a dúvida e, se ajudar, tire a foto.')));
+      const msg = el('div', 'mensagem');
+      linhas.forEach((l) => msg.append(el('div', null, l)));
+      d.append(msg);
+      d.append(el('label', null, IkoIdioma.t('A dúvida')));
+      const txt = el('textarea');
+      d.append(txt);
+      const fotos = el('div', 'fotos');
+      const bFoto = el('button', 'botao', IkoIdioma.t('Tirar a foto'));
+      bFoto.type = 'button';
+      bFoto.style.marginTop = '12px';
+      bFoto.addEventListener('click', () => tirarFoto((url) => {
+        foto = url;
+        bFoto.textContent = IkoIdioma.t('Trocar a foto');
+        fotos.textContent = '';
+        const im = el('img');
+        im.src = url;
+        im.alt = '';
+        fotos.append(im);
+      }));
+      d.append(bFoto, fotos);
+      const erro = el('div', 'erro-txt');
+      d.append(erro);
+      const b = el('div', 'linha-botoes');
+      const cancelar = el('button', null, IkoIdioma.t('Cancelar'));
+      cancelar.addEventListener('click', fecharFolha);
+      const ok = el('button', 'principal', IkoIdioma.t('Mandar pelo WhatsApp'));
+      ok.addEventListener('click', () => {
+        const duvida = txt.value.trim();
+        if (!duvida && !foto) { erro.textContent = IkoIdioma.t('Escreva a dúvida (ou tire a foto).'); return; }
+        const texto = linhas.concat(duvida ? [IkoIdioma.t('Dúvida: %{texto}', { texto: duvida })] : []).join('\n');
+        fecharFolha();
+        mandarAFabrica(texto, foto ? [arquivoDaFoto(foto, 'duvida.jpg')] : []);
+      });
+      b.append(cancelar, ok);
+      d.append(b);
+    });
+  }
+
+  // (o nº 578) O Montar na obra: os módulos, montados e por montar (tocar
+  // abre o desenho do módulo)
+  function listaDaMontagem(m) {
+    m.append(el('div', 'titulo-lista', IkoIdioma.t('Os módulos')));
+    obra.modulos.forEach((mod, i) => {
+      const feito = conf.montados[mod[0]];
+      const caixaMod = el('div', 'modulo' + (feito ? ' completo' : ''));
+      const cab = el('button');
+      const nome = el('span', 'nome');
+      nome.append(el('b', null, (mod[0] ? mod[0] + ' · ' : '') + mod[1]));
+      if (mod[2]) nome.append(el('span', null, mod[2]));
+      cab.append(nome, el('span', 'conta', feito ? '✓ ' + feito : IkoIdioma.t('por montar')));
+      cab.addEventListener('click', () => verModulo(i));
+      caixaMod.append(cab);
+      m.append(caixaMod);
+    });
+  }
+  // O fim do Montar na obra: os montados e os que faltam
+  function fimDaMontagem(m) {
+    const k = contas();
+    const nome = guardado.ler('nome', '');
+    const f = el('div', 'fim ' + (k.falta ? 'aviso' : 'ok'));
+    f.append(el('h2', null, k.falta ? (k.falta === 1 ? IkoIdioma.t('Falta montar 1 módulo') : IkoIdioma.t('Faltam montar %{n} módulos', { n: k.falta }))
+      : IkoIdioma.t('Tudo montado')));
+    f.append(el('p', null, IkoIdioma.t('%{ok} de %{total} módulos montados', { ok: k.ok, total: k.total }) +
+      (nome ? ' · ' + IkoIdioma.t('por %{nome}', { nome: nome }) : '')));
+    m.append(f);
+    const b = el('div');
+    const bMandar = el('button', 'botao principal', IkoIdioma.t('Mandar o resumo à marcenaria'));
+    bMandar.addEventListener('click', mandar);
+    const bVoltar = el('button', 'botao', IkoIdioma.t('Voltar a montar'));
+    bVoltar.addEventListener('click', () => irPara('conferir'));
+    b.append(bMandar, bVoltar);
+    m.append(b);
+    const falta = obra.modulos.map((mod, i) => [mod, i]).filter(([mod]) => !conf.montados[mod[0]]);
+    if (falta.length) {
+      m.append(el('div', 'titulo-lista', IkoIdioma.t('Por montar')));
+      falta.forEach(([mod, i]) => {
+        const caixaMod = el('div', 'modulo');
+        const cab = el('button');
+        const nm = el('span', 'nome');
+        nm.append(el('b', null, (mod[0] ? mod[0] + ' · ' : '') + mod[1]));
+        if (mod[2]) nm.append(el('span', null, mod[2]));
+        cab.append(nm);
+        cab.addEventListener('click', () => verModulo(i));
+        caixaMod.append(cab);
+        m.append(caixaMod);
+      });
+    }
+    m.append(botaoRecomecar());
+  }
+  function resumoDaMontagem() {
+    const k = contas();
+    const nome = guardado.ler('nome', '');
+    const linhas = [IkoIdioma.t('Conferência de peças: %{projeto} (obra %{codigo}, versão %{v})', { projeto: obra.projeto, codigo: obra.obra, v: obra.versao }),
+      nomeDoMomento(momento) + ' · ' + dia() + ' ' + hora() + (nome ? ' · ' + IkoIdioma.t('por %{nome}', { nome: nome }) : ''),
+      IkoIdioma.t('Montados: %{ok} de %{total} módulos', { ok: k.ok, total: k.total })];
+    const falta = obra.modulos.filter((mod) => !conf.montados[mod[0]]);
+    if (falta.length) {
+      linhas.push('');
+      linhas.push(IkoIdioma.t('Por montar %{n}:', { n: falta.length }));
+      falta.forEach((mod) => linhas.push('- ' + (mod[0] ? mod[0] + ' ' : '') + mod[1] + (mod[2] ? ' (' + mod[2] + ')' : '')));
+    } else linhas.push(IkoIdioma.t('Tudo montado.'));
+    return linhas.join('\n');
+  }
+
   // ------------------------------------------------------------ a carga dividida (o nº 573)
   const cargaAtual = () => (conf.cargas || []).length + (conf.encerrada ? 0 : 1);
   const cargaDaPeca = (c, n) => Number((c.c || {})[n]) || 1;
@@ -790,7 +1352,9 @@
   // (o nº 573: os campos da bancada — o Montar na fábrica — e os das
   // unidades e das cargas — o caminhão e a obra)
   function normalizar(c, m) {
-    if (m === 'montar') {
+    if (m === 'instalar') {
+      c.montados = c.montados || {};
+    } else if (m === 'montar') {
       c.em = c.em || {}; c.fechados = c.fechados || {}; c.dentro = c.dentro || {};
     } else {
       c.un = c.un || {}; c.como = c.como || {}; c.c = c.c || {}; c.cu = c.cu || {}; c.cargas = c.cargas || [];
@@ -811,7 +1375,8 @@
     if (conf.de) {
       gravarConf();
       resposta = { tipo: 'aviso', t: IkoIdioma.t('Lista nova: versão %{v}', { v: obra.versao }),
-                   p: IkoIdioma.t('As peças conferidas na versão %{de} continuam conferidas; as que mudaram voltaram para a lista.', { de: conf.de }) };
+                   p: m === 'instalar' ? IkoIdioma.t('Os módulos montados na versão %{de} que não mudaram continuam montados.', { de: conf.de })
+                     : IkoIdioma.t('As peças conferidas na versão %{de} continuam conferidas; as que mudaram voltaram para a lista.', { de: conf.de }) };
     }
   }
   // A conferência da versão de antes (a mais nova que o aparelho tem) passa
@@ -838,7 +1403,9 @@
       // nos módulos que não mudaram (obra.iguais)
       const iguais = (obra.iguais || {})[String(v)] || [];
       const vale = (u) => iguais.includes(String(u).replace(/G\d+$/, ''));
-      if (m === 'montar') {
+      if (m === 'instalar') {
+        Object.keys(velha.montados || {}).forEach((u) => { if (vale(u)) nova.montados[u] = velha.montados[u]; });
+      } else if (m === 'montar') {
         Object.keys(velha.em || {}).forEach((n) => { const k = para(n); if (k && vale(velha.em[n])) nova.em[k] = velha.em[n]; });
         Object.keys(nova.ok).forEach((k) => { if (!nova.em[k]) delete nova.ok[k]; });
         ['fechados', 'dentro'].forEach((f) => Object.keys(velha[f] || {}).forEach((u) => { if (vale(u)) nova[f][u] = velha[f][u]; }));
@@ -868,6 +1435,11 @@
   function contas(c, m) {
     const x = c || conf;
     const mm = m || momento;
+    // (o nº 578) no Montar na obra, os módulos: os montados e os por montar
+    if (mm === 'instalar') {
+      const ok = obra.modulos.filter((mod) => (x.montados || {})[mod[0]]).length;
+      return { ok: ok, av: 0, falta: obra.modulos.length - ok, total: obra.modulos.length };
+    }
     if (mm === 'montar') {
       const us = Object.keys(indexar().un);
       const fechadas = us.filter((u) => (x.fechados || {})[u]).length;
@@ -938,7 +1510,7 @@
                   p: IkoIdioma.t('O número %{n} não está na lista: confira o número digitado.', { n: n }) });
       return;
     }
-    if (momento === 'qual' || !conf) {
+    if (momento === 'qual' || momento === 'instalar' || !conf) {
       responder({ tipo: 'ok', som: 'ok', peca: p, qual: true, t: p[P.n] + ' · ' + p[P.nome], m: ondeEsta(p) });
       return;
     }
@@ -995,12 +1567,19 @@
       return;
     }
     const u = unidade(i, k);
+    // (o nº 578) com o montador, a etiqueta do módulo mostra onde ele vai —
+    // também o que sai em peças
+    if (!deUnidade(u) && !k && (momento === 'qual' || momento === 'instalar') && temMontador()) {
+      responder({ tipo: 'ok', som: 'ok', modulo: i, qual: true, t: (cod ? cod + ' · ' : '') + obra.modulos[i][1],
+                  m: nomeDoJeito(obra.modulos[i][3]) });
+      return;
+    }
     if (!deUnidade(u)) {
       responder({ tipo: 'aviso', som: 'erro', t: k ? IkoIdioma.t('Esta gaveta não sai montada') : IkoIdioma.t('O %{m} sai em peças', { m: cod }),
                   p: IkoIdioma.t('Confira as peças uma a uma.') });
       return;
     }
-    if (momento === 'qual' || !conf) { responder({ tipo: 'ok', som: 'ok', unidade: u, qual: true, t: nomeDaUnidade(u) }); return; }
+    if (momento === 'qual' || momento === 'instalar' || !conf) { responder({ tipo: 'ok', som: 'ok', unidade: u, qual: true, t: nomeDaUnidade(u) }); return; }
     // (a mesma etiqueta lida de novo sem nada no meio — a câmera parada
     // nela relê a cada 2,5 s, a pistola que lê duas vezes — só conta depois
     // de 4 s sem ela: abrir e fechar a unidade são duas bipadas de verdade)
@@ -1190,7 +1769,8 @@
       c.autocomplete = 'off';
       d.append(c);
       const b = el('div', 'linha-botoes');
-      const ok = el('button', 'principal', IkoIdioma.t('Conferir'));
+      // (o nº 578: no Que peça é esta? e no Montar na obra nada se confere)
+      const ok = el('button', 'principal', momento === 'qual' || momento === 'instalar' ? IkoIdioma.t('Ver') : IkoIdioma.t('Conferir'));
       const ir = () => { const t = c.value; fecharFolha(); bipar(t); };
       ok.addEventListener('click', ir);
       c.addEventListener('keydown', (e) => { if (e.key === 'Enter') ir(); });
@@ -1442,6 +2022,7 @@
   // ------------------------------------------------------------ o resumo (o WhatsApp da marcenaria)
   function nomeDoMomento(m) {
     if (m === 'montar') return IkoIdioma.t('Montar na fábrica');
+    if (m === 'instalar') return IkoIdioma.t('Montar na obra');
     return m === 'carregar' ? IkoIdioma.t('Carregar o caminhão') : m === 'obra' ? IkoIdioma.t('Chegou na obra') : IkoIdioma.t('Que peça é esta?');
   }
   // (o nº 573) O resumo da bancada: o que fechou e o que falta fechar
@@ -1516,6 +2097,7 @@
   }
   function resumo() {
     if (momento === 'montar') return resumoDaBancada();
+    if (momento === 'instalar') return resumoDaMontagem();
     if (conf.dividida && !conf.encerrada && conf.cargas.length) return resumoDaCarga(conf.cargas.length);
     const c = contas();
     const nome = guardado.ler('nome', '');
@@ -1575,7 +2157,12 @@
     }
     const fotos = pecas().filter((p) => estado(p) === 'av').map((p) => [p[P.n], fotoDe(p[P.n])]).filter((x) => x[1])
       .map(([n, url]) => arquivoDaFoto(url, 'peca-' + n + '.jpg'));
-    // com as fotos: o compartilhar do celular (escolhe o WhatsApp e a conversa)
+    await mandarAFabrica(texto, fotos);
+  }
+  // O texto (e as fotos) para o WhatsApp da marcenaria: com as fotos, o
+  // compartilhar do celular (escolhe o WhatsApp e a conversa); sem, a
+  // conversa dela direto (o número da obra)
+  async function mandarAFabrica(texto, fotos) {
     if (fotos.length && navigator.canShare && navigator.canShare({ files: fotos })) {
       try { await navigator.share({ text: texto, files: fotos }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
     }
@@ -1661,7 +2248,12 @@
       t.append(el('b', null, nomeDoMomento(mm)));
       b.append(t);
       let sub = IkoIdioma.t('começar');
-      if (x && (Object.keys(x.ok).length || Object.keys(x.av).length || Object.keys(x.un || {}).length)) {
+      if (mm === 'instalar') {
+        // (o nº 578) os módulos montados
+        const k = x ? contas(normalizar(x, mm), mm) : null;
+        if (k && k.ok) sub = k.falta ? IkoIdioma.t('%{n} de %{total} montados', { n: k.ok, total: k.total }) : IkoIdioma.t('tudo montado');
+        if (k && k.ok && !k.falta) b.classList.add('feito');
+      } else if (x && (Object.keys(x.ok).length || Object.keys(x.av).length || Object.keys(x.un || {}).length)) {
         const k = contas(normalizar(x, mm), mm);
         sub = k.falta ? IkoIdioma.t('faltam %{n} de %{total}', { n: k.falta, total: k.total }) : IkoIdioma.t('tudo conferido');
         if (!k.falta) b.classList.add('feito');
@@ -1700,11 +2292,12 @@
       if (!r.qual) c.append(el('div', 'p', p[P.n] + ' · ' + p[P.nome]));
       const mod = modulo(p);
       c.append(el('div', 'm', linhaDoModulo(p)));
-      if (mod[2]) c.append(el('div', 'm', mod[2]));
+      // (o nº 578: com o montador, o lugar vai em laranja no onde vai)
+      if (mod[2] && !(r.qual && temMontador() && r.tipo !== 'erro')) c.append(el('div', 'm', mod[2]));
       c.append(el('div', 'm', medidas(p) + ' · ' + (obra.materiais[p[P.mat]] || '')));
-      if (r.qual && p[P.chapa]) c.append(el('div', 'm', ondeCortou(p)));
+      if (r.qual && p[P.chapa] && momento !== 'instalar') c.append(el('div', 'm', ondeCortou(p)));
       if (r.m) c.append(el('div', 'm', r.m));
-      if (conf && momento !== 'qual' && r.tipo !== 'erro') {
+      if (conf && momento !== 'qual' && momento !== 'instalar' && r.tipo !== 'erro') {
         const b = el('div', 'linha-botoes');
         const av = el('button', null, conf.av[p[P.n]] ? IkoIdioma.t('Ver a avaria') : IkoIdioma.t('Avariada'));
         av.addEventListener('click', () => avariar(p));
@@ -1717,6 +2310,8 @@
     }
     // (o nº 573) o módulo ou a gaveta: como vai, onde e, na bancada, o que falta
     if (r.unidade && deUnidade(r.unidade)) c.append(daUnidadeNoCartao(r));
+    // (o nº 578) onde vai: a planta, o módulo, o que mais erra, o Perguntar e o Montado
+    if (r.qual && temMontador() && (r.peca || r.unidade || typeof r.modulo === 'number') && r.tipo !== 'erro') c.append(ondeVai(r));
     return c;
   }
   function daUnidadeNoCartao(r) {
@@ -1726,7 +2321,8 @@
     const d = el('div');
     if (!r.peca) {
       if (!r.qual) d.append(el('div', 'p', nomeDaUnidade(u)));
-      d.append(el('div', 'm', (x.k ? IkoIdioma.t('gaveta montada') : nomeDoJeito(mod[3])) + (mod[2] ? ' · ' + mod[2] : '')));
+      const lugar = mod[2] && !(r.qual && temMontador()) ? ' · ' + mod[2] : '';
+      d.append(el('div', 'm', (x.k ? IkoIdioma.t('gaveta montada') : nomeDoJeito(mod[3])) + lugar));
     }
     if (r.qual) {
       const n = x.pecas.length;
@@ -1771,13 +2367,16 @@
       const f = el('div', 'falta');
       f.append(el('span', 'n' + (k.falta ? '' : ' zero'), String(k.falta)));
       // (o nº 573: na bancada, as unidades por fechar; a carga dividida, o número da carga)
-      const de = el('span', 'de', momento === 'montar'
+      const de = el('span', 'de', momento === 'instalar'
+        ? (k.falta ? IkoIdioma.t('por montar de %{total} módulos', { total: k.total }) : IkoIdioma.t('nenhum por montar de %{total} módulos', { total: k.total }))
+        : momento === 'montar'
         ? (k.falta ? IkoIdioma.t('por fechar de %{total} (módulos e gavetas)', { total: k.total }) : IkoIdioma.t('nenhum por fechar de %{total}', { total: k.total }))
         : k.falta ? IkoIdioma.t('faltam de %{total}', { total: k.total }) : IkoIdioma.t('falta nenhuma de %{total}', { total: k.total }));
       f.append(de);
       if (momento !== 'montar' && conf.dividida) f.append(el('span', 'carga', IkoIdioma.t('carga %{n}', { n: cargaAtual() })));
       m.append(f);
       if (k.av) m.append(el('p', 'suave', k.av === 1 ? IkoIdioma.t('1 avariada (nas pendências)') : IkoIdioma.t('%{n} avariadas (nas pendências)', { n: k.av })));
+      if (momento === 'instalar') m.append(el('p', 'suave', IkoIdioma.t('Bipe a etiqueta: a página mostra onde a peça vai, na planta e no módulo.')));
     } else {
       m.append(el('p', 'suave', IkoIdioma.t('Bipe a etiqueta: a página diz que peça é, de que módulo e onde vai. Nada é conferido aqui.')));
     }
@@ -1796,7 +2395,7 @@
     if (!qual) {
       // (o nº 573) a carga dividida, decidida na hora: cada carga se fecha
       const dividida = momento !== 'montar' && conf.dividida;
-      if (momento !== 'montar' && !conf.dividida) {
+      if (momento !== 'montar' && momento !== 'instalar' && !conf.dividida) {
         const bDiv = el('button', null, IkoIdioma.t('Carga dividida'));
         bDiv.addEventListener('click', dividir);
         botoes.append(bDiv);
@@ -1822,6 +2421,7 @@
     if (resposta) m.append(cartaoDaResposta());
     if (qual) return;
     if (momento === 'montar') { listaDaBancada(m); return; }
+    if (momento === 'instalar') { listaDaMontagem(m); return; }
     // o que falta de cada módulo (o completo fecha em verde)
     m.append(el('div', 'titulo-lista', IkoIdioma.t('Os módulos')));
     obra.modulos.forEach((mod, i) => {
@@ -1872,6 +2472,7 @@
     topo(nomeDoMomento(momento), obra.projeto + ' · ' + IkoIdioma.t('obra %{codigo}', { codigo: obra.obra }), () => irPara('obra'));
     // (o nº 573) a bancada e a carga fechada que não é a última
     if (momento === 'montar') { fimDaBancada(m); return; }
+    if (momento === 'instalar') { fimDaMontagem(m); return; }
     if (conf.dividida && !conf.encerrada && conf.cargas.length) { fimDaCarga(m); return; }
     const k = contas();
     const nome = guardado.ler('nome', '');
